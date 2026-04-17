@@ -1,11 +1,13 @@
 import DashboardMetricPicker from './DashboardMetricPicker'
 import {
-  dashboardFormatDiffValue,
-  dashboardFormatMetricValue,
+  dashboardFormatPageDiffValue,
+  dashboardFormatPageMetricValue,
   dashboardFormatRate,
+  dashboardGetMetricOption,
+  dashboardIsPageCompactCurrencyMetric,
+  dashboardGetTrendClassName,
 } from '../utils/dashboardMetric'
 import type { DashboardMetricKey, DashboardSummaryCardData } from '../types'
-import { dashboardGetMetricOption } from '../utils/dashboardMetric'
 
 interface DashboardSummarySectionProps {
   cards: DashboardSummaryCardData[]
@@ -22,11 +24,11 @@ function DashboardSummarySection({
     <section className="dashboard-page__section dashboard-page__section--summary">
       <div className="dashboard-page__section-head">
         <div className="dashboard-page__section-heading-wrap">
-          <h2 className="dashboard-page__section-title">指标总览</h2>
+          <h2 className="dashboard-page__section-title">{'\u6307\u6807\u603b\u89c8'}</h2>
         </div>
 
         <DashboardMetricPicker
-          title="指标筛选"
+          title={'\u6458\u8981\u6307\u6807\u7b5b\u9009'}
           selectedMetrics={selectedMetrics}
           onConfirm={onMetricsChange}
         />
@@ -35,26 +37,50 @@ function DashboardSummarySection({
       <div className="dashboard-page__summary-grid">
         {cards.map((card) => {
           const metric = dashboardGetMetricOption(card.metricKey)
+          const isCompactCurrencyMetric = dashboardIsPageCompactCurrencyMetric(card.metricKey)
+          const summaryValueClassName = [
+            'dashboard-page__summary-value',
+            isCompactCurrencyMetric ? 'dashboard-page__summary-value--amount' : '',
+            metric.key === 'roi' ? 'dashboard-page__summary-value--ratio' : '',
+            !isCompactCurrencyMetric && metric.key !== 'roi'
+              ? 'dashboard-page__summary-value--count'
+              : '',
+          ]
+            .filter(Boolean)
+            .join(' ')
 
           return (
             <div key={card.metricKey} className="dashboard-page__summary-card">
-              <div className="dashboard-page__summary-label">{metric.label}</div>
+              <div className="dashboard-page__summary-head">
+                <span aria-hidden="true" className="dashboard-page__summary-eyebrow" />
+                <div className="dashboard-page__summary-label">{metric.label}</div>
+              </div>
 
-              <div className="dashboard-page__summary-value">
-                {dashboardFormatMetricValue(card.metricKey, card.current)}
+              <div className="dashboard-page__summary-body">
+                <div className={summaryValueClassName}>
+                  {dashboardFormatPageMetricValue(card.metricKey, card.current)}
+                </div>
               </div>
 
               <div className="dashboard-page__summary-foot">
                 <div className="dashboard-page__summary-meta">
-                  <span className="dashboard-page__summary-meta-key">差值</span>
-                  <span className="dashboard-page__summary-meta-value">
-                    {dashboardFormatDiffValue(card.metricKey, card.diff)}
+                  <span className="dashboard-page__summary-meta-key">{'\u5dee\u503c'}</span>
+                  <span
+                    className={`dashboard-page__summary-meta-value ${
+                      isCompactCurrencyMetric
+                        ? 'dashboard-page__summary-meta-value--amount'
+                        : ''
+                    } ${dashboardGetTrendClassName(card.diff)}`}
+                  >
+                    {dashboardFormatPageDiffValue(card.metricKey, card.diff)}
                   </span>
                 </div>
 
                 <div className="dashboard-page__summary-meta">
-                  <span className="dashboard-page__summary-meta-key">环比</span>
-                  <span className="dashboard-page__summary-meta-value">
+                  <span className="dashboard-page__summary-meta-key">{'\u73af\u6bd4'}</span>
+                  <span
+                    className={`dashboard-page__summary-meta-value ${dashboardGetTrendClassName(card.diffRate)}`}
+                  >
                     {dashboardFormatRate(card.diffRate)}
                   </span>
                 </div>

@@ -1,0 +1,231 @@
+.account-operations-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: #211922;
+}
+
+.account-operations-hero,
+.account-operations-toolbar,
+.account-operations-summary__card,
+.account-operations-panel,
+.account-operations-methodology {
+  border: 1px solid #e5e5e0;
+  border-radius: 20px;
+  background: #fffdf8;
+  box-shadow: 0 16px 32px rgba(33, 25, 34, 0.06);
+}
+
+.account-operations-hero,
+.account-operations-toolbar,
+.account-operations-panel,
+.account-operations-methodology {
+  padding: 20px 24px;
+}
+
+.account-operations-hero__eyebrow,
+.account-operations-toolbar__label,
+.account-operations-panel__desc,
+.account-operations-methodology__desc,
+.account-operations-empty {
+  color: #62625b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.account-operations-hero__title {
+  margin: 4px 0 8px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.account-operations-hero__desc {
+  margin: 0;
+  max-width: 780px;
+  color: #62625b;
+}
+
+.account-operations-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.account-operations-toolbar__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(220px, 1fr);
+  gap: 12px;
+}
+
+.account-operations-toolbar__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.account-operations-toolbar__actions,
+.account-operations-panel__header,
+.account-operations-chart__legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.account-operations-toolbar__actions {
+  justify-content: flex-end;
+}
+
+.account-operations-panel__header {
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.account-operations-panel__title,
+.account-operations-methodology__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.account-operations-select,
+.account-operations-primary-button,
+.account-operations-secondary-button {
+  min-height: 42px;
+  border-radius: 16px;
+  font: inherit;
+}
+
+.account-operations-select {
+  width: 100%;
+  padding: 0 14px;
+  border: 1px solid #d8d8d0;
+  background: #ffffff;
+  color: #211922;
+}
+
+.account-operations-primary-button,
+.account-operations-secondary-button {
+  padding: 0 16px;
+  border: 1px solid transparent;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.account-operations-primary-button {
+  background: #e60023;
+  color: #ffffff;
+}
+
+.account-operations-secondary-button {
+  background: #e5e5e0;
+  color: #211922;
+}
+
+.account-operations-summary {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.account-operations-summary__card {
+  padding: 18px 20px;
+}
+
+.account-operations-summary__label {
+  color: #62625b;
+  font-size: 12px;
+}
+
+.account-operations-summary__value {
+  margin-top: 8px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.account-operations-chart svg {
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #fffaf5, #ffffff);
+}
+
+.account-operations-chart__legend {
+  flex-wrap: wrap;
+  margin-top: 12px;
+  color: #62625b;
+  font-size: 12px;
+}
+
+.account-operations-chart__legend i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+
+.account-operations-chart__legend i.is-red {
+  background: #e60023;
+}
+
+.account-operations-chart__legend i.is-dark {
+  background: #211922;
+}
+
+.account-operations-chart__legend i.is-green {
+  background: #103c25;
+}
+
+.account-operations-chart__legend i.is-gray {
+  background: #91918c;
+}
+
+.account-operations-table-shell {
+  overflow: auto;
+}
+
+.account-operations-table {
+  width: 100%;
+  min-width: 960px;
+  border-collapse: collapse;
+}
+
+.account-operations-table--plans {
+  min-width: 1220px;
+}
+
+.account-operations-table th,
+.account-operations-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #efeee7;
+  text-align: left;
+  vertical-align: top;
+}
+
+.account-operations-table th {
+  background: #fffaf5;
+  color: #62625b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.account-operations-empty,
+.account-operations-state {
+  padding: 40px 24px;
+  text-align: center;
+  color: #62625b;
+}
+
+@media (max-width: 1280px) {
+  .account-operations-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .account-operations-toolbar__grid,
+  .account-operations-summary {
+    grid-template-columns: 1fr;
+  }
+}

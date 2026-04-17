@@ -1,0 +1,236 @@
+.material-recommendations-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: #211922;
+}
+
+.material-recommendations-hero,
+.material-recommendations-toolbar,
+.material-recommendations-summary__card,
+.material-recommendations-panel {
+  border: 1px solid #e5e5e0;
+  border-radius: 20px;
+  background: #fffdf8;
+  box-shadow: 0 16px 32px rgba(33, 25, 34, 0.06);
+}
+
+.material-recommendations-hero,
+.material-recommendations-toolbar,
+.material-recommendations-panel {
+  padding: 20px 24px;
+}
+
+.material-recommendations-hero__eyebrow,
+.material-recommendations-toolbar__label,
+.material-recommendations-panel__desc,
+.material-recommendations-card__meta,
+.material-recommendations-empty {
+  color: #62625b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.material-recommendations-hero__title {
+  margin: 4px 0 8px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.material-recommendations-hero__desc {
+  margin: 0;
+  max-width: 760px;
+  color: #62625b;
+}
+
+.material-recommendations-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.material-recommendations-toolbar__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.material-recommendations-toolbar__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.material-recommendations-toolbar__actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.material-recommendations-select,
+.material-recommendations-primary-button,
+.material-recommendations-secondary-button {
+  min-height: 42px;
+  border-radius: 16px;
+  font: inherit;
+}
+
+.material-recommendations-select {
+  width: 100%;
+  padding: 0 14px;
+  border: 1px solid #d8d8d0;
+  background: #ffffff;
+  color: #211922;
+}
+
+.material-recommendations-primary-button,
+.material-recommendations-secondary-button {
+  padding: 0 16px;
+  border: 1px solid transparent;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.material-recommendations-primary-button {
+  background: #e60023;
+  color: #ffffff;
+}
+
+.material-recommendations-secondary-button {
+  background: #e5e5e0;
+  color: #211922;
+}
+
+.material-recommendations-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.material-recommendations-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.material-recommendations-summary__card {
+  padding: 18px 20px;
+}
+
+.material-recommendations-summary__label {
+  color: #62625b;
+  font-size: 12px;
+}
+
+.material-recommendations-summary__value {
+  margin-top: 8px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.material-recommendations-panel__header,
+.material-recommendations-card__top,
+.material-recommendations-card__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.material-recommendations-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.material-recommendations-panel__eyebrow {
+  margin-bottom: 6px;
+  color: #62625b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.material-recommendations-panel__title,
+.material-recommendations-card__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.material-recommendations-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.material-recommendations-panel--online {
+  background:
+    linear-gradient(180deg, rgba(255, 250, 245, 0.98), rgba(255, 255, 255, 0.96));
+}
+
+.material-recommendations-panel--offline {
+  background:
+    linear-gradient(180deg, rgba(246, 246, 243, 0.98), rgba(255, 255, 255, 0.96));
+}
+
+.material-recommendations-card {
+  border: 1px solid #efeee7;
+  border-radius: 20px;
+  background: #ffffff;
+  padding: 18px;
+}
+
+.material-recommendations-badge {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #f6f6f3;
+  color: #62625b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.material-recommendations-badge.is-priority {
+  background: rgba(230, 0, 35, 0.1);
+  color: #e60023;
+}
+
+.material-recommendations-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 14px;
+  color: #211922;
+  font-size: 13px;
+}
+
+.material-recommendations-card__reason {
+  margin-top: 14px;
+}
+
+.material-recommendations-card__reason p {
+  margin: 6px 0 0;
+  color: #62625b;
+  line-height: 1.6;
+}
+
+.material-recommendations-card__actions {
+  margin-top: 16px;
+  justify-content: flex-start;
+}
+
+.material-recommendations-state {
+  padding: 40px 24px;
+  text-align: center;
+  color: #62625b;
+}
+
+@media (max-width: 1100px) {
+  .material-recommendations-toolbar__grid,
+  .material-recommendations-summary,
+  .material-recommendations-columns {
+    grid-template-columns: 1fr;
+  }
+}

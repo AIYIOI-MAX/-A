@@ -17,44 +17,67 @@ export type DashboardMetricKey =
   | 'duplicateLead'
   | 'profileCreate'
   | 'addV'
-  | 'repeatContact'
-  | 'invalidRate'
-  | 'duplicateRate'
-  | 'profileCost'
-  | 'visitRate'
   | 'firstVisit'
-  | 'firstDeal'
-  | 'dealRate'
-  | 'firstRevenue'
-  | 'first客单'
   | 'repeatVisit'
+  | 'firstDeal'
   | 'repeatDeal'
+  | 'firstRevenue'
   | 'repeatRevenue'
   | 'newRevenue'
-  | 'roi'
+  | 'profileCost'
   | 'costPerThousand'
   | 'costPerClick'
   | 'costPerFan'
   | 'costPerEntry'
   | 'costPerOpen'
-  | 'costPerPhone'
   | 'costPerLead'
+  | 'costPerValidLead'
   | 'costPerAddV'
   | 'costPerVisit'
   | 'clickRate'
   | 'entryRate'
   | 'openRate'
   | 'leadRate'
+  | 'invalidRatio'
   | 'profileRate'
   | 'addVRate'
-  | 'invalidRatio'
+  | 'duplicateRate'
+  | 'visitRate'
+  | 'firstDealRate'
+  | 'repeatDealRate'
+  | 'newCustomerDealRate'
+  | 'first客单'
+  | 'firstUnitPrice'
+  | 'repeatUnitPrice'
+  | 'newCustomerUnitPrice'
+  | 'roi'
+  | 'repeatContact'
+  | 'invalidRate'
+  | 'costPerPhone'
+  | 'dealRate'
 
 export type DashboardMetricType = 'number' | 'percent' | 'currency' | 'decimal'
+export type DashboardApiMode = 'live' | 'mock'
+export type DashboardCompareMode = 'previous_period' | 'month' | 'custom'
+export type DashboardMetricGroup =
+  | '投放指标'
+  | '客资指标'
+  | '上门指标'
+  | '成本指标'
+  | '数据指标'
+  | '效能指标'
+export type DashboardTrendTone = 'up' | 'down' | 'flat'
 
 export interface DashboardMetricOption {
   key: DashboardMetricKey
   label: string
   type: DashboardMetricType
+  group: DashboardMetricGroup
+}
+
+export interface DashboardMetricGroupConfig {
+  group: DashboardMetricGroup
+  metrics: DashboardMetricOption[]
 }
 
 export interface DashboardModuleOption {
@@ -89,6 +112,7 @@ export interface DashboardMetricValueSet {
 export interface DashboardSummaryCardData {
   metricKey: DashboardMetricKey
   current: number
+  compare: number
   diff: number
   diffRate: number
 }
@@ -113,8 +137,6 @@ export interface DashboardDetailTypeBlock {
   modules: DashboardDetailModule[]
 }
 
-export type DashboardCompareMode = 'month' | 'custom'
-
 export interface DashboardComparePeriodState {
   mode: DashboardCompareMode
   monthValue: string
@@ -133,4 +155,68 @@ export interface DashboardDetailFilters {
   comparePeriod: DashboardComparePeriodState
   selectedDetailMetrics: DashboardMetricKey[]
   expandedTypeKey: string | null
+}
+
+export interface DashboardDbCheck {
+  status: 'ok' | 'partial'
+  requiredTargetTables: number
+  availableTargetTables: number
+  existingTables?: string[]
+}
+
+export interface DashboardDateWindowPayload {
+  startDate: string
+  endDate: string
+}
+
+export interface DashboardMetaPayload {
+  typeOptions: DashboardTypeOption[]
+  apiMode: DashboardApiMode
+  dbCheck: DashboardDbCheck
+}
+
+export interface DashboardSummaryCardPayload {
+  metricKey: DashboardMetricKey
+  value: number
+  compareValue: number
+  diffValue: number
+  diffRate: number
+}
+
+export interface DashboardSummaryPayload {
+  selectedDate: DashboardDateWindowPayload
+  compareDate: DashboardDateWindowPayload
+  selectedType: string
+  selectedModule: string
+  summaryCards: DashboardSummaryCardPayload[]
+  apiMode: DashboardApiMode
+  dbCheck: DashboardDbCheck
+}
+
+export interface DashboardPeriodPayload {
+  periodKey: 'current' | 'compare' | 'diff' | 'diffRate'
+  metrics: DashboardMetricValueSet
+}
+
+export interface DashboardDetailRowPayload {
+  moduleKey: string
+  moduleLabel: string
+  periods: DashboardPeriodPayload[]
+}
+
+export interface DashboardTypeBlockPayload {
+  typeKey: string
+  typeLabel: string
+  summaryPeriods: DashboardPeriodPayload[]
+  rows: DashboardDetailRowPayload[]
+}
+
+export interface DashboardDetailPayload {
+  selectedDate: DashboardDateWindowPayload
+  compareDate: DashboardDateWindowPayload
+  selectedType: string
+  selectedModule: string
+  typeBlocks: DashboardTypeBlockPayload[]
+  apiMode: DashboardApiMode
+  dbCheck: DashboardDbCheck
 }

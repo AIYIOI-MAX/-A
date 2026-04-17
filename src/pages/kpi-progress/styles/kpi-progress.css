@@ -1,0 +1,172 @@
+.kpi-progress-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: #211922;
+}
+
+.kpi-progress-hero,
+.kpi-progress-toolbar,
+.kpi-progress-panel {
+  border: 1px solid #e5e5e0;
+  border-radius: 20px;
+  background: #fffdf8;
+  box-shadow: 0 16px 32px rgba(33, 25, 34, 0.06);
+}
+
+.kpi-progress-hero,
+.kpi-progress-toolbar,
+.kpi-progress-panel {
+  padding: 20px 24px;
+}
+
+.kpi-progress-hero__eyebrow,
+.kpi-progress-toolbar__label,
+.kpi-progress-panel__desc,
+.kpi-progress-sub {
+  color: #62625b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.kpi-progress-hero__title {
+  margin: 4px 0 8px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.kpi-progress-hero__desc {
+  margin: 0;
+  color: #62625b;
+  max-width: 760px;
+}
+
+.kpi-progress-toolbar__grid,
+.kpi-progress-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.kpi-progress-form {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.kpi-progress-toolbar__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kpi-progress-toolbar__field--wide {
+  grid-column: span 2;
+}
+
+.kpi-progress-toolbar__actions,
+.kpi-progress-panel__actions,
+.kpi-progress-panel__header,
+.kpi-progress-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kpi-progress-toolbar__actions,
+.kpi-progress-panel__actions {
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.kpi-progress-panel__header {
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.kpi-progress-panel__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.kpi-progress-input,
+.kpi-progress-select,
+.kpi-progress-primary-button,
+.kpi-progress-secondary-button {
+  min-height: 42px;
+  border-radius: 16px;
+  font: inherit;
+}
+
+.kpi-progress-input,
+.kpi-progress-select {
+  width: 100%;
+  padding: 0 14px;
+  border: 1px solid #d8d8d0;
+  background: #ffffff;
+  color: #211922;
+}
+
+.kpi-progress-primary-button,
+.kpi-progress-secondary-button {
+  padding: 0 16px;
+  border: 1px solid transparent;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.kpi-progress-primary-button {
+  background: #e60023;
+  color: #ffffff;
+}
+
+.kpi-progress-secondary-button {
+  background: #e5e5e0;
+  color: #211922;
+}
+
+.kpi-progress-table-shell {
+  overflow: auto;
+}
+
+.kpi-progress-table {
+  width: 100%;
+  min-width: 820px;
+  border-collapse: collapse;
+}
+
+.kpi-progress-table th,
+.kpi-progress-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #efeee7;
+  text-align: left;
+}
+
+.kpi-progress-table th {
+  background: #fffaf5;
+  color: #62625b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.kpi-progress-state {
+  padding: 40px 24px;
+  text-align: center;
+  color: #62625b;
+}
+
+@media (max-width: 1100px) {
+  .kpi-progress-toolbar__grid,
+  .kpi-progress-form {
+    grid-template-columns: 1fr;
+  }
+
+  .kpi-progress-toolbar__field--wide {
+    grid-column: auto;
+  }
+
+  .kpi-progress-panel__header,
+  .kpi-progress-summary {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

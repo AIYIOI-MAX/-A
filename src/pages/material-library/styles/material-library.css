@@ -1,0 +1,217 @@
+.material-library-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: #211922;
+}
+
+.material-library-hero,
+.material-library-toolbar,
+.material-library-panel {
+  border: 1px solid #e5e5e0;
+  border-radius: 20px;
+  background: #fffdf8;
+  box-shadow: 0 16px 32px rgba(33, 25, 34, 0.06);
+}
+
+.material-library-hero {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px;
+  background: linear-gradient(135deg, rgba(255, 253, 248, 0.98), rgba(246, 246, 243, 0.96));
+}
+
+.material-library-hero__eyebrow,
+.material-library-toolbar__label,
+.material-library-toolbar__hint,
+.material-library-table__sub,
+.material-library-pagination__meta {
+  color: #62625b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.material-library-hero__title {
+  margin: 4px 0 8px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.material-library-hero__desc {
+  margin: 0;
+  max-width: 720px;
+  color: #62625b;
+}
+
+.material-library-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px;
+}
+
+.material-library-toolbar__grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.material-library-toolbar__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.material-library-toolbar__field--compact {
+  max-width: 140px;
+}
+
+.material-library-toolbar__actions,
+.material-library-pagination,
+.material-library-pagination__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.material-library-toolbar__actions {
+  justify-content: flex-end;
+}
+
+.material-library-input,
+.material-library-select,
+.material-library-textarea {
+  width: 100%;
+  border: 1px solid #d8d8d0;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #211922;
+  font: inherit;
+}
+
+.material-library-input,
+.material-library-select {
+  min-height: 42px;
+  padding: 0 14px;
+}
+
+.material-library-textarea {
+  min-height: 84px;
+  padding: 12px 14px;
+  resize: vertical;
+}
+
+.material-library-input:focus,
+.material-library-select:focus,
+.material-library-textarea:focus {
+  border-color: #e60023;
+  box-shadow: 0 0 0 4px rgba(230, 0, 35, 0.12);
+  outline: none;
+}
+
+.material-library-primary-button,
+.material-library-secondary-button {
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 16px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.material-library-primary-button {
+  background: #e60023;
+  color: #ffffff;
+}
+
+.material-library-secondary-button {
+  background: #e5e5e0;
+  color: #211922;
+}
+
+.material-library-primary-button:disabled,
+.material-library-secondary-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.material-library-panel--table {
+  padding: 0;
+  overflow: hidden;
+}
+
+.material-library-table-shell {
+  overflow: auto;
+}
+
+.material-library-table {
+  width: 100%;
+  min-width: 1180px;
+  border-collapse: collapse;
+}
+
+.material-library-table th,
+.material-library-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #efeee7;
+  vertical-align: top;
+  text-align: left;
+}
+
+.material-library-table th {
+  position: sticky;
+  top: 0;
+  background: #fffaf5;
+  color: #62625b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.material-library-table__title {
+  font-weight: 700;
+}
+
+.material-library-pagination {
+  justify-content: space-between;
+}
+
+.material-library-pagination__page {
+  min-width: 72px;
+  text-align: center;
+  color: #211922;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.material-library-state {
+  padding: 40px 24px;
+  text-align: center;
+  color: #62625b;
+}
+
+@media (max-width: 1100px) {
+  .material-library-toolbar__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .material-library-hero,
+  .material-library-toolbar {
+    padding: 18px;
+  }
+
+  .material-library-toolbar__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .material-library-toolbar__actions,
+  .material-library-pagination {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
