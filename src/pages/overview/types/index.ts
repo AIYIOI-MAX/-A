@@ -93,6 +93,17 @@ export interface OverviewFilters {
   shortcut: OverviewShortcutKey
 }
 
+export interface OverviewFilterModuleOption {
+  value: string
+  label: string
+}
+
+export interface OverviewFilterTypeOption {
+  value: string
+  label: string
+  modules: OverviewFilterModuleOption[]
+}
+
 export interface OverviewMetricSnapshot {
   spend: OverviewMetricValue
   impressions: OverviewMetricValue
@@ -425,6 +436,9 @@ export interface OverviewMaterialRecord {
 }
 
 export interface OverviewMaterialDetail extends OverviewMaterialRecord {
+  manualType: string | null
+  copywriterName: string | null
+  editorName: string | null
   actualOnlineDays: number
   historicalPlanCount: number
   historicalMaterialIdCount: number

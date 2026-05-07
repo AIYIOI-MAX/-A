@@ -6,3 +6,13 @@ exports
 *.log
 __pycache__/
 *.pyc
+.pycache_tmp/
+.pycache_*/
+tmp_import_inspect/
+
+# Local generated artifacts
+output/
+.playwright-cli/
+.codex/
+figma-audit-*/
+figma-screenshot-analysis-*.md

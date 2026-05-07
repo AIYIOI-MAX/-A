@@ -2,11 +2,7 @@ import type {
   MaterialRecommendationsFilters,
   MaterialRecommendationsResponse,
 } from '../types'
-
-const API_BASE_URL =
-  import.meta.env.VITE_OVERVIEW_API_BASE_URL
-  ?? import.meta.env.VITE_DASHBOARD_API_BASE_URL
-  ?? 'http://127.0.0.1:8000'
+import { buildApiUrl } from '../../../shared/api/runtime'
 
 interface ApiEnvelope<T> {
   code: number
@@ -15,13 +11,7 @@ interface ApiEnvelope<T> {
 }
 
 function buildUrl(path: string, params: Record<string, string | undefined>) {
-  const url = new URL(path, API_BASE_URL)
-  Object.entries(params).forEach(([key, value]) => {
-    if (value) {
-      url.searchParams.set(key, value)
-    }
-  })
-  return url.toString()
+  return buildApiUrl(path, params)
 }
 
 export async function fetchMaterialRecommendations(

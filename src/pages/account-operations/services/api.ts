@@ -1,12 +1,10 @@
 import type {
   AccountOperationsFilters,
+  AccountOperationsFocusPayload,
+  AccountOperationsFocusState,
   AccountOperationsPayload,
 } from '../types'
-
-const API_BASE_URL =
-  import.meta.env.VITE_OVERVIEW_API_BASE_URL
-  ?? import.meta.env.VITE_DASHBOARD_API_BASE_URL
-  ?? 'http://127.0.0.1:8000'
+import { buildApiUrl } from '../../../shared/api/runtime'
 
 interface ApiEnvelope<T> {
   code: number
@@ -15,23 +13,11 @@ interface ApiEnvelope<T> {
 }
 
 function buildUrl(path: string, params: Record<string, string | undefined>) {
-  const url = new URL(path, API_BASE_URL)
-  Object.entries(params).forEach(([key, value]) => {
-    if (value) {
-      url.searchParams.set(key, value)
-    }
-  })
-  return url.toString()
+  return buildApiUrl(path, params)
 }
 
-export async function fetchAccountOperations(filters: AccountOperationsFilters) {
-  const response = await fetch(
-    buildUrl('/api/account-operations', {
-      startDate: filters.startDate,
-      endDate: filters.endDate,
-      selectedAccount: filters.selectedAccount,
-    }),
-  )
+async function requestAccountOperations(params: Record<string, string | undefined>) {
+  const response = await fetch(buildUrl('/api/account-operations', params))
   const payload = (await response.json().catch(() => null)) as ApiEnvelope<AccountOperationsPayload> | null
 
   if (!response.ok || !payload || payload.code !== 0) {
@@ -39,4 +25,32 @@ export async function fetchAccountOperations(filters: AccountOperationsFilters) 
   }
 
   return payload.data
+}
+
+export function fetchAccountOperationsOverview(filters: AccountOperationsFilters) {
+  return requestAccountOperations({
+    startDate: filters.startDate,
+    endDate: filters.endDate,
+    selectedType: filters.selectedType,
+    selectedModule: filters.selectedModule,
+    selectedAccount: filters.selectedAccount,
+  })
+}
+
+export async function fetchAccountOperationsFocus(
+  filters: AccountOperationsFilters,
+  focus: AccountOperationsFocusState,
+) {
+  const payload = await requestAccountOperations({
+    startDate: filters.startDate,
+    endDate: filters.endDate,
+    selectedType: filters.selectedType,
+    selectedModule: filters.selectedModule,
+    selectedAccount: filters.selectedAccount,
+    focusAccount: focus.accountName ?? undefined,
+    focusPlanIdentifier: focus.planIdentifier ?? undefined,
+    focusMaterialName: focus.materialName ?? undefined,
+  })
+
+  return payload.focus as AccountOperationsFocusPayload
 }

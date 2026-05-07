@@ -29,6 +29,7 @@ interface DashboardFilterSectionProps {
 }
 
 type DashboardEditorTarget = 'current' | 'compare' | null
+type DashboardFilterSelectTarget = 'type' | 'module' | null
 
 function formatDate(date: Date) {
   const year = date.getFullYear()
@@ -232,6 +233,7 @@ function DashboardFilterSection({
   onComparePeriodChange,
 }: DashboardFilterSectionProps) {
   const [activeEditor, setActiveEditor] = useState<DashboardEditorTarget>(null)
+  const [activeSelect, setActiveSelect] = useState<DashboardFilterSelectTarget>(null)
   const [tempRange, setTempRange] = useState<DashboardDateRange>(dateRange)
   const [tempCompareRange, setTempCompareRange] = useState<DashboardDateRange>(
     getEffectiveCompareRange(comparePeriod, dateRange),
@@ -251,6 +253,8 @@ function DashboardFilterSection({
 
   const currentPanelRef = useRef<HTMLDivElement | null>(null)
   const comparePanelRef = useRef<HTMLDivElement | null>(null)
+  const typeSelectRef = useRef<HTMLDivElement | null>(null)
+  const moduleSelectRef = useRef<HTMLDivElement | null>(null)
 
   const safeTypeOptions =
     typeOptions.length > 0 ? typeOptions : DASHBOARD_EMPTY_TYPE_OPTIONS
@@ -265,46 +269,31 @@ function DashboardFilterSection({
   )
 
   useEffect(() => {
-    if (activeEditor !== 'current') {
-      setTempRange(dateRange)
-      const months = getPanelMonths(dateRange)
-      setCurrentLeftMonth(months.leftMonth)
-      setCurrentRightMonth(months.rightMonth)
-    }
-  }, [activeEditor, dateRange])
-
-  useEffect(() => {
-    if (activeEditor !== 'compare') {
-      const compareRange = getEffectiveCompareRange(comparePeriod, dateRange)
-      setTempCompareRange(compareRange)
-      const months = getPanelMonths(compareRange)
-      setCompareLeftMonth(months.leftMonth)
-      setCompareRightMonth(months.rightMonth)
-    }
-  }, [activeEditor, comparePeriod, dateRange])
-
-  useEffect(() => {
     function handlePointerDown(event: MouseEvent) {
       const target = event.target as Node
 
       if (
         !currentPanelRef.current?.contains(target) &&
-        !comparePanelRef.current?.contains(target)
+        !comparePanelRef.current?.contains(target) &&
+        !typeSelectRef.current?.contains(target) &&
+        !moduleSelectRef.current?.contains(target)
       ) {
         setActiveEditor(null)
+        setActiveSelect(null)
       }
     }
 
-    if (activeEditor) {
+    if (activeEditor || activeSelect) {
       document.addEventListener('mousedown', handlePointerDown)
     }
 
     return () => {
       document.removeEventListener('mousedown', handlePointerDown)
     }
-  }, [activeEditor])
+  }, [activeEditor, activeSelect])
 
   function openCurrentEditor() {
+    setActiveSelect(null)
     setTempRange(dateRange)
     const months = getPanelMonths(dateRange)
     setCurrentLeftMonth(months.leftMonth)
@@ -313,12 +302,18 @@ function DashboardFilterSection({
   }
 
   function openCompareEditor() {
+    setActiveSelect(null)
     const compareRange = getEffectiveCompareRange(comparePeriod, dateRange)
     setTempCompareRange(compareRange)
     const months = getPanelMonths(compareRange)
     setCompareLeftMonth(months.leftMonth)
     setCompareRightMonth(months.rightMonth)
     setActiveEditor('compare')
+  }
+
+  function handleSelectToggle(target: Exclude<DashboardFilterSelectTarget, null>) {
+    setActiveEditor(null)
+    setActiveSelect((current) => (current === target ? null : target))
   }
 
   function handleCurrentQuickChange(value: DashboardDateRange['quickValue']) {
@@ -578,41 +573,79 @@ function DashboardFilterSection({
     )
   }
 
+  function renderFilterSelect(
+    target: Exclude<DashboardFilterSelectTarget, null>,
+    label: string,
+    value: string,
+    options: Array<{ value: string; label: string }>,
+    onChange: (value: string) => void,
+  ) {
+    const selectedOption = options.find((item) => item.value === value) ?? options[0]
+    const open = activeSelect === target
+
+    return (
+      <div
+        className={`dashboard-page__toolbar-item dashboard-page__toolbar-item--select dashboard-page__toolbar-item--${target}`}
+        ref={target === 'type' ? typeSelectRef : moduleSelectRef}
+      >
+        <span className="dashboard-page__toolbar-item-key">{label}</span>
+
+        <button
+          type="button"
+          className={`dashboard-page__filter-select-trigger ${
+            open ? 'dashboard-page__filter-select-trigger--open' : ''
+          }`}
+          aria-haspopup="listbox"
+          aria-expanded={open}
+          onClick={() => handleSelectToggle(target)}
+        >
+          <span className="dashboard-page__filter-select-value">
+            {selectedOption?.label ?? value}
+          </span>
+          <span className="dashboard-page__filter-select-arrow">▼</span>
+        </button>
+
+        {open ? (
+          <div className="dashboard-page__filter-select-menu" role="listbox">
+            {options.map((item) => {
+              const selected = item.value === value
+
+              return (
+                <button
+                  key={item.value}
+                  type="button"
+                  role="option"
+                  aria-selected={selected}
+                  className={`dashboard-page__filter-select-option ${
+                    selected ? 'dashboard-page__filter-select-option--selected' : ''
+                  }`}
+                  onClick={() => {
+                    onChange(item.value)
+                    setActiveSelect(null)
+                  }}
+                >
+                  <span>{item.label}</span>
+                  {selected ? (
+                    <span className="dashboard-page__filter-select-check">✓</span>
+                  ) : null}
+                </button>
+              )
+            })}
+          </div>
+        ) : null}
+      </div>
+    )
+  }
+
   return (
     <section className="dashboard-page__toolbar-section">
       <div className="dashboard-page__toolbar-bar">
         <div className="dashboard-page__toolbar-title">筛选条件</div>
 
         <div className="dashboard-page__toolbar-items">
-          <label className="dashboard-page__toolbar-item">
-            <span className="dashboard-page__toolbar-item-key">类型</span>
-            <select
-              value={selectedType}
-              onChange={(event) => onTypeChange(event.target.value)}
-              className="dashboard-page__select dashboard-page__select--toolbar"
-            >
-              {safeTypeOptions.map((item) => (
-                <option key={item.value} value={item.value}>
-                  {item.label}
-                </option>
-              ))}
-            </select>
-          </label>
+          {renderFilterSelect('type', '类型', selectedType, safeTypeOptions, onTypeChange)}
 
-          <label className="dashboard-page__toolbar-item">
-            <span className="dashboard-page__toolbar-item-key">模块</span>
-            <select
-              value={selectedModule}
-              onChange={(event) => onModuleChange(event.target.value)}
-              className="dashboard-page__select dashboard-page__select--toolbar"
-            >
-              {typeOption.modules.map((item) => (
-                <option key={item.value} value={item.value}>
-                  {item.label}
-                </option>
-              ))}
-            </select>
-          </label>
+          {renderFilterSelect('module', '模块', selectedModule, typeOption.modules, onModuleChange)}
 
           <div
             className="dashboard-page__toolbar-item dashboard-page__toolbar-item--compare-entry"

@@ -917,8 +917,8 @@ def query_grouped_base_metrics(
                 0 AS addV,
                 COUNT(DISTINCT CASE WHEN vr.is_first_visit_arrived_flag = 1 THEN vr.visit_source_row_id END) AS firstVisit,
                 COUNT(DISTINCT CASE WHEN vr.is_return_visit_arrived_flag = 1 THEN vr.visit_source_row_id END) AS repeatVisit,
-                COUNT(DISTINCT CASE WHEN vr.is_first_visit_revenue_flag = 1 THEN vr.visit_source_row_id END) AS firstDeal,
-                COUNT(DISTINCT CASE WHEN vr.is_return_visit_revenue_flag = 1 THEN vr.visit_source_row_id END) AS repeatDeal,
+                COUNT(DISTINCT CASE WHEN vr.is_first_visit_revenue_flag = 1 AND COALESCE(vr.received_amount_num, 0) > 0 THEN vr.visit_source_row_id END) AS firstDeal,
+                COUNT(DISTINCT CASE WHEN vr.is_return_visit_revenue_flag = 1 AND COALESCE(vr.received_amount_num, 0) > 0 THEN vr.visit_source_row_id END) AS repeatDeal,
                 SUM(CASE WHEN vr.is_new_customer_revenue_flag = 1 THEN COALESCE(vr.received_amount_num, 0) ELSE 0 END) AS newRevenue,
                 SUM(CASE WHEN vr.is_first_visit_revenue_flag = 1 THEN COALESCE(vr.received_amount_num, 0) ELSE 0 END) AS firstRevenue,
                 SUM(CASE WHEN vr.is_return_visit_revenue_flag = 1 THEN COALESCE(vr.received_amount_num, 0) ELSE 0 END) AS repeatRevenue

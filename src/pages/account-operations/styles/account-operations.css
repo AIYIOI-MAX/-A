@@ -229,3 +229,1357 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* P-11 DataDisplay visual alignment */
+.account-operations-page {
+  --ao-text: #172033;
+  --ao-muted: #5b6678;
+  --ao-border: #dde3ea;
+  --ao-border-soft: #e7ebf1;
+  --ao-primary: #365fd6;
+  --ao-primary-hover: #2f54c7;
+  --ao-success: #3d7a68;
+  --ao-warning: #a8762b;
+  --ao-risk: #b05f7a;
+  --ao-purple: #6d5da8;
+  color: var(--ao-text);
+}
+
+.account-operations-hero,
+.account-operations-toolbar,
+.account-operations-summary__card,
+.account-operations-panel,
+.account-operations-methodology,
+.account-operations-modal,
+.account-operations-drawer,
+.account-operations-detail-card {
+  border-color: var(--ao-border);
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.05);
+}
+
+.account-operations-hero__eyebrow,
+.account-operations-toolbar__label,
+.account-operations-panel__desc,
+.account-operations-methodology__desc,
+.account-operations-empty,
+.account-operations-hero__desc,
+.account-operations-summary__label,
+.account-operations-chart__legend,
+.account-operations-state {
+  color: var(--ao-muted);
+}
+
+.account-operations-hero__title,
+.account-operations-panel__title,
+.account-operations-methodology__title,
+.account-operations-summary__value {
+  color: var(--ao-text);
+  letter-spacing: 0;
+}
+
+.account-operations-select,
+.account-operations-primary-button,
+.account-operations-secondary-button,
+.account-operations-filter-select__trigger {
+  border-radius: 8px;
+}
+
+.account-operations-select,
+.account-operations-filter-select__trigger {
+  border-color: var(--ao-border);
+  background: #ffffff;
+  color: var(--ao-text);
+}
+
+.account-operations-select:focus,
+.account-operations-filter-select__trigger:focus-visible {
+  border-color: var(--ao-primary);
+  box-shadow: 0 0 0 3px rgba(54, 95, 214, 0.14);
+  outline: none;
+}
+
+.account-operations-primary-button {
+  border-color: var(--ao-primary);
+  background: var(--ao-primary);
+}
+
+.account-operations-primary-button:hover:not(:disabled) {
+  border-color: var(--ao-primary-hover);
+  background: var(--ao-primary-hover);
+}
+
+.account-operations-secondary-button {
+  border-color: var(--ao-border);
+  background: #f8fafc;
+  color: var(--ao-text);
+}
+
+.account-operations-secondary-button:hover:not(:disabled) {
+  background: #eef3fb;
+}
+
+.account-operations-chart svg {
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.account-operations-chart__legend i.is-red {
+  background: var(--ao-risk);
+}
+
+.account-operations-chart__legend i.is-dark {
+  background: var(--ao-primary);
+}
+
+.account-operations-chart__legend i.is-green {
+  background: var(--ao-success);
+}
+
+.account-operations-chart__legend i.is-gray {
+  background: #8a94a6;
+}
+
+.account-operations-table th {
+  background: #f8fafc;
+  color: var(--ao-muted);
+}
+
+.account-operations-table th,
+.account-operations-table td {
+  border-bottom-color: var(--ao-border-soft);
+}
+
+.account-operations-hero__body,
+.account-operations-toolbar__topline,
+.account-operations-section__header,
+.account-operations-drawer__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.account-operations-hero__main,
+.account-operations-drawer__header-main {
+  min-width: 0;
+}
+
+.account-operations-hero__meta-list,
+.account-operations-toolbar__presets,
+.account-operations-inline-metrics,
+.account-operations-kpi-strip,
+.account-operations-scope,
+.account-operations-summary-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.account-operations-hero__meta-chip,
+.account-operations-toolbar__preset,
+.account-operations-section__meta,
+.account-operations-summary-card__label,
+.account-operations-kpi-card__label,
+.account-operations-window-overview__meta,
+.account-operations-empty-state {
+  color: var(--ao-muted);
+}
+
+.account-operations-hero__meta-chip,
+.account-operations-toolbar__preset,
+.account-operations-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--ao-border-soft);
+  border-radius: 6px;
+  background: #f8fafc;
+  color: var(--ao-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.account-operations-toolbar__eyebrow,
+.account-operations-section__eyebrow,
+.account-operations-drawer__eyebrow {
+  color: var(--ao-primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.account-operations-toolbar__title,
+.account-operations-section__title,
+.account-operations-subsection__title,
+.account-operations-drawer__title,
+.account-operations-summary-card__value,
+.account-operations-kpi-card__value,
+.account-operations-window-overview__value {
+  color: var(--ao-text);
+  letter-spacing: 0;
+}
+
+.account-operations-toolbar__layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 1.2fr) minmax(0, 2fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.account-operations-toolbar__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.account-operations-toolbar__field,
+.account-operations-toolbar__date {
+  min-width: 0;
+}
+
+.account-operations-toolbar__preset {
+  border: 0;
+  cursor: pointer;
+}
+
+.account-operations-toolbar__preset:hover,
+.account-operations-toolbar__preset.is-active {
+  background: #e8eeff;
+  color: var(--ao-primary);
+}
+
+.account-operations-filter-select {
+  position: relative;
+}
+
+.account-operations-filter-select__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--ao-border);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.account-operations-filter-select__arrow {
+  color: var(--ao-muted);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.account-operations-filter-select__menu {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 100%;
+  max-height: 260px;
+  overflow: auto;
+  padding: 6px;
+  border: 1px solid var(--ao-border);
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 16px 38px rgba(15, 23, 42, 0.12);
+}
+
+.account-operations-filter-select__option {
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ao-text);
+  text-align: left;
+}
+
+.account-operations-filter-select__option:hover,
+.account-operations-filter-select__option.is-selected {
+  background: #e8eeff;
+  color: var(--ao-primary);
+}
+
+.account-operations-note,
+.account-operations-section,
+.account-operations-subsection,
+.account-operations-summary-card,
+.account-operations-kpi-card,
+.account-operations-window-overview__card,
+.account-operations-window-card,
+.account-operations-comparison-card,
+.account-operations-plan-card,
+.account-operations-event-card,
+.account-operations-impact-card,
+.account-operations-workbench__rail,
+.account-operations-detail-shell__intro {
+  border: 1px solid var(--ao-border);
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.04);
+}
+
+.account-operations-section,
+.account-operations-subsection,
+.account-operations-note,
+.account-operations-detail-shell__intro {
+  padding: 18px;
+}
+
+.account-operations-stack,
+.account-operations-detail-shell,
+.account-operations-plan-pools,
+.account-operations-event-list {
+  display: grid;
+  gap: 16px;
+}
+
+.account-operations-dashboard-grid,
+.account-operations-workbench,
+.account-operations-columns,
+.account-operations-window-overview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.account-operations-workbench {
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
+}
+
+.account-operations-summary-card,
+.account-operations-kpi-card,
+.account-operations-window-overview__card,
+.account-operations-window-card,
+.account-operations-comparison-card,
+.account-operations-plan-card,
+.account-operations-event-card,
+.account-operations-impact-card {
+  padding: 14px 16px;
+}
+
+.account-operations-table-shell {
+  overflow: auto;
+  border: 1px solid var(--ao-border);
+  border-radius: 8px;
+}
+
+.account-operations-link-button {
+  color: var(--ao-primary);
+  font-weight: 700;
+}
+
+.account-operations-age-list__bar,
+.account-operations-card__bar {
+  background: #e8eeff;
+}
+
+.account-operations-drawer__backdrop,
+.account-operations-modal__backdrop {
+  background: rgba(23, 32, 51, 0.32);
+}
+
+.account-operations-drawer__panel,
+.account-operations-modal__viewport {
+  border-left: 1px solid var(--ao-border);
+  background: #f6f8fb;
+}
+
+@media (max-width: 1180px) {
+  .account-operations-hero__body,
+  .account-operations-toolbar__topline {
+    flex-direction: column;
+  }
+
+  .account-operations-toolbar__layout,
+  .account-operations-dashboard-grid,
+  .account-operations-workbench,
+  .account-operations-columns,
+  .account-operations-window-overview {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Inspection compact pass */
+.account-operations-page {
+  gap: 12px;
+}
+
+.account-operations-hero,
+.account-operations-toolbar,
+.account-operations-panel,
+.account-operations-methodology {
+  padding: 16px 18px;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.045);
+}
+
+.account-operations-hero__title {
+  margin: 3px 0 6px;
+  font-size: 24px;
+  line-height: 1.15;
+}
+
+.account-operations-hero__desc {
+  max-width: 680px;
+  line-height: 1.45;
+}
+
+.account-operations-toolbar {
+  gap: 10px;
+}
+
+.account-operations-toolbar__layout {
+  grid-template-columns: minmax(280px, 0.95fr) minmax(0, 2.2fr);
+  gap: 12px;
+}
+
+.account-operations-toolbar__grid {
+  gap: 10px;
+}
+
+.account-operations-select,
+.account-operations-primary-button,
+.account-operations-secondary-button,
+.account-operations-filter-select__trigger {
+  min-height: 36px;
+}
+
+.account-operations-filter-select__menu {
+  top: calc(100% + 6px);
+  max-height: 220px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
+}
+
+.account-operations-summary {
+  gap: 10px;
+}
+
+.account-operations-summary__card,
+.account-operations-summary-card,
+.account-operations-kpi-card,
+.account-operations-window-overview__card,
+.account-operations-window-card,
+.account-operations-comparison-card,
+.account-operations-plan-card,
+.account-operations-event-card,
+.account-operations-impact-card {
+  padding: 12px 14px;
+}
+
+.account-operations-summary__value,
+.account-operations-summary-card__value,
+.account-operations-kpi-card__value,
+.account-operations-window-overview__value {
+  font-size: 22px;
+}
+
+.account-operations-section,
+.account-operations-subsection,
+.account-operations-note,
+.account-operations-detail-shell__intro {
+  padding: 14px;
+}
+
+.account-operations-stack,
+.account-operations-detail-shell,
+.account-operations-plan-pools,
+.account-operations-event-list,
+.account-operations-dashboard-grid,
+.account-operations-workbench,
+.account-operations-columns,
+.account-operations-window-overview {
+  gap: 12px;
+}
+
+.account-operations-table th,
+.account-operations-table td {
+  padding: 10px 12px;
+  font-size: 13px;
+}
+
+.account-operations-empty,
+.account-operations-state,
+.account-operations-empty-state {
+  min-height: 120px;
+  padding: 24px 18px;
+}
+
+/* P-11 token pass and select layout fix */
+.account-operations-page {
+  --ao-text: var(--adm-dd-text);
+  --ao-muted: var(--adm-dd-text-muted);
+  --ao-border: var(--adm-dd-border);
+  --ao-border-soft: var(--adm-dd-border-soft);
+  --ao-primary: var(--adm-dd-primary);
+  --ao-primary-hover: var(--adm-dd-primary-hover);
+  --ao-success: var(--adm-dd-success);
+  --ao-warning: var(--adm-dd-warning);
+  --ao-risk: var(--adm-dd-risk);
+  gap: var(--adm-dd-page-gap);
+}
+
+.account-operations-hero,
+.account-operations-toolbar,
+.account-operations-summary__card,
+.account-operations-panel,
+.account-operations-methodology,
+.account-operations-modal,
+.account-operations-drawer,
+.account-operations-detail-card,
+.account-operations-subsection,
+.account-operations-summary-card,
+.account-operations-kpi-card,
+.account-operations-window-overview__card {
+  border-color: var(--adm-dd-border);
+  border-radius: var(--adm-dd-radius);
+  background: var(--adm-dd-surface);
+  box-shadow: var(--adm-dd-shadow-card);
+}
+
+.account-operations-hero,
+.account-operations-toolbar,
+.account-operations-panel,
+.account-operations-methodology {
+  padding: var(--adm-dd-card-padding);
+}
+
+.account-operations-hero__title,
+.account-operations-toolbar__title,
+.account-operations-panel__title,
+.account-operations-summary__value,
+.account-operations-summary-card__value,
+.account-operations-kpi-card__value,
+.account-operations-window-overview__value {
+  letter-spacing: 0;
+}
+
+.account-operations-select,
+.account-operations-primary-button,
+.account-operations-secondary-button,
+.account-operations-filter-select__trigger,
+.account-operations-page .shared-date-picker__trigger {
+  min-height: var(--adm-dd-control-height);
+  border-radius: var(--adm-dd-radius);
+}
+
+.account-operations-primary-button {
+  border-color: var(--adm-dd-primary);
+  background: var(--adm-dd-primary);
+  color: #ffffff;
+}
+
+.account-operations-primary-button:hover:not(:disabled) {
+  border-color: var(--adm-dd-primary-hover);
+  background: var(--adm-dd-primary-hover);
+}
+
+.account-operations-secondary-button {
+  border-color: var(--adm-dd-border);
+  background: var(--adm-dd-surface-subtle);
+  color: var(--adm-dd-text);
+}
+
+.account-operations-filter-select {
+  position: relative;
+}
+
+.account-operations-filter-select__menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: max(100%, 240px);
+  min-width: 100%;
+  max-width: min(360px, calc(100vw - 24px));
+  padding: 6px;
+  border: 1px solid var(--adm-dd-border);
+  border-radius: var(--adm-dd-radius);
+  background: var(--adm-dd-surface);
+  box-shadow: var(--adm-dd-shadow-popover);
+}
+
+.account-operations-filter-select__option {
+  display: block;
+  width: 100%;
+  min-height: 32px;
+  padding: 6px 8px;
+  border-radius: var(--adm-dd-radius-inner);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.account-operations-filter-select__option:hover,
+.account-operations-filter-select__option.is-selected {
+  background: var(--adm-dd-active);
+  color: var(--adm-dd-primary);
+}
+
+.account-operations-summary,
+.account-operations-summary-grid,
+.account-operations-kpi-strip {
+  gap: 8px;
+}
+
+.account-operations-summary__card,
+.account-operations-summary-card,
+.account-operations-kpi-card,
+.account-operations-window-overview__card {
+  min-height: 72px;
+  padding: 10px 12px;
+}
+
+.account-operations-table {
+  min-width: 860px;
+}
+
+.account-operations-table--plans {
+  min-width: 1040px;
+}
+
+.account-operations-table th,
+.account-operations-table td {
+  padding: var(--adm-dd-cell-padding);
+}
+
+.account-operations-table th {
+  background: var(--adm-dd-surface-subtle);
+  color: var(--adm-dd-text-muted);
+}
+
+.account-operations-empty,
+.account-operations-state,
+.account-operations-empty-state {
+  min-height: 104px;
+  padding: 18px 16px;
+}
+
+.account-operations-drawer__panel,
+.account-operations-modal__viewport {
+  background: var(--adm-dd-bg);
+}
+
+.account-operations-methodology__desc {
+  line-height: 1.45;
+}
+
+/* P-10 Studio Inputs final alignment */
+.account-operations-page {
+  --ao-text: #172033;
+  --ao-muted: #4e5f7a;
+  --ao-border: #d8e0ec;
+  --ao-border-soft: #e7edf5;
+  --ao-primary: #176bff;
+  --ao-primary-hover: #0f56d9;
+  --ao-focus: #2b7fff;
+  --ao-success: #12a170;
+  --ao-warning: #f59e0b;
+  --ao-risk: #e5484d;
+  --adm-dd-bg: #f3f7fc;
+  --adm-dd-surface: #ffffff;
+  --adm-dd-surface-subtle: #f7faff;
+  --adm-dd-border: #d8e0ec;
+  --adm-dd-border-soft: #e7edf5;
+  --adm-dd-text: #172033;
+  --adm-dd-text-muted: #4e5f7a;
+  --adm-dd-primary: #176bff;
+  --adm-dd-primary-hover: #0f56d9;
+  --adm-dd-success: #12a170;
+  --adm-dd-warning: #f59e0b;
+  --adm-dd-risk: #e5484d;
+  --adm-dd-active: rgba(23, 107, 255, 0.1);
+  --adm-dd-radius: 8px;
+  --adm-dd-radius-inner: 6px;
+  --adm-dd-page-gap: 12px;
+  --adm-dd-card-padding: 14px 16px;
+  --adm-dd-panel-padding: 14px 16px;
+  --adm-dd-control-height: 34px;
+  --adm-dd-cell-padding: 8px 10px;
+  --adm-dd-shadow-card: 0 6px 16px rgba(23, 32, 51, 0.04);
+  --adm-dd-shadow-popover: 0 12px 28px rgba(23, 32, 51, 0.12);
+  background: #f3f7fc;
+  color: #172033;
+  letter-spacing: 0;
+}
+
+.account-operations-page :where(*) {
+  letter-spacing: 0;
+}
+
+.account-operations-hero,
+.account-operations-toolbar,
+.account-operations-summary__card,
+.account-operations-panel,
+.account-operations-methodology,
+.account-operations-modal,
+.account-operations-drawer,
+.account-operations-detail-card,
+.account-operations-note,
+.account-operations-section,
+.account-operations-subsection,
+.account-operations-summary-card,
+.account-operations-kpi-card,
+.account-operations-window-overview__card,
+.account-operations-window-card,
+.account-operations-comparison-card,
+.account-operations-plan-card,
+.account-operations-event-card,
+.account-operations-impact-card,
+.account-operations-workbench__rail,
+.account-operations-detail-shell__intro,
+.account-operations-table-shell {
+  border-color: #d8e0ec;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 6px 16px rgba(23, 32, 51, 0.04);
+}
+
+.account-operations-hero,
+.account-operations-toolbar,
+.account-operations-panel,
+.account-operations-methodology {
+  padding: 14px 16px;
+}
+
+.account-operations-summary-card,
+.account-operations-kpi-card,
+.account-operations-window-overview__card,
+.account-operations-summary__card {
+  min-height: 72px;
+  padding: 10px 12px;
+}
+
+.account-operations-hero__eyebrow,
+.account-operations-toolbar__label,
+.account-operations-panel__desc,
+.account-operations-methodology__desc,
+.account-operations-empty,
+.account-operations-hero__desc,
+.account-operations-summary__label,
+.account-operations-summary-card__label,
+.account-operations-kpi-card__label,
+.account-operations-window-overview__meta,
+.account-operations-chart__legend,
+.account-operations-state,
+.account-operations-empty-state {
+  color: #4e5f7a;
+}
+
+.account-operations-hero__title,
+.account-operations-toolbar__title,
+.account-operations-panel__title,
+.account-operations-methodology__title,
+.account-operations-section__title,
+.account-operations-subsection__title,
+.account-operations-drawer__title,
+.account-operations-summary__value,
+.account-operations-summary-card__value,
+.account-operations-kpi-card__value,
+.account-operations-window-overview__value {
+  color: #172033;
+}
+
+.account-operations-select,
+.account-operations-primary-button,
+.account-operations-secondary-button,
+.account-operations-filter-select__trigger,
+.account-operations-page .shared-date-picker__trigger {
+  min-height: 34px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.account-operations-select,
+.account-operations-filter-select__trigger,
+.account-operations-page .shared-date-picker__trigger {
+  border-color: #d8e0ec;
+  background: #ffffff;
+  color: #172033;
+}
+
+.account-operations-select:focus,
+.account-operations-filter-select__trigger:focus-visible,
+.account-operations-page .shared-date-picker__trigger:focus-visible,
+.account-operations-primary-button:focus-visible,
+.account-operations-secondary-button:focus-visible {
+  border-color: #2b7fff;
+  box-shadow: 0 0 0 3px rgba(43, 127, 255, 0.18);
+  outline: none;
+}
+
+.account-operations-primary-button {
+  border-color: #176bff;
+  background: #176bff;
+  color: #ffffff;
+}
+
+.account-operations-primary-button:hover:not(:disabled) {
+  border-color: #0f56d9;
+  background: #0f56d9;
+}
+
+.account-operations-secondary-button {
+  border-color: #d8e0ec;
+  background: #ffffff;
+  color: #172033;
+}
+
+.account-operations-secondary-button:hover:not(:disabled),
+.account-operations-toolbar__preset:hover,
+.account-operations-toolbar__preset.is-active,
+.account-operations-filter-select__option:hover,
+.account-operations-filter-select__option.is-selected {
+  background: rgba(23, 107, 255, 0.1);
+  color: #176bff;
+}
+
+.account-operations-filter-select__menu {
+  border-color: #d8e0ec;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 12px 28px rgba(23, 32, 51, 0.12);
+}
+
+.account-operations-chart svg {
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.account-operations-chart__legend i.is-red {
+  background: #e5484d;
+}
+
+.account-operations-chart__legend i.is-dark {
+  background: #176bff;
+}
+
+.account-operations-chart__legend i.is-green {
+  background: #12a170;
+}
+
+.account-operations-chart__legend i.is-gray {
+  background: #4e5f7a;
+}
+
+.account-operations-table th,
+.account-operations-table td {
+  padding: 8px 10px;
+  border-bottom-color: #e7edf5;
+  color: #172033;
+}
+
+.account-operations-table th {
+  background: #f7faff;
+  color: #4e5f7a;
+}
+
+.account-operations-age-list__bar,
+.account-operations-card__bar {
+  background: rgba(23, 107, 255, 0.1);
+}
+
+.account-operations-drawer__panel,
+.account-operations-modal__viewport {
+  background: #f3f7fc;
+}
+
+/* Browser-test fix: render detail and methodology panels as real overlays. */
+.account-operations-drawer,
+.account-operations-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-end;
+  min-width: 0;
+  background: transparent;
+}
+
+.account-operations-drawer__backdrop,
+.account-operations-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: rgba(23, 32, 51, 0.32);
+  cursor: pointer;
+}
+
+.account-operations-drawer__panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(760px, calc(100vw - 48px));
+  max-width: 100%;
+  height: 100%;
+  max-height: 100dvh;
+  flex-direction: column;
+  overflow: hidden;
+  border-left: 1px solid #d8e0ec;
+  background: #f3f7fc;
+  box-shadow: -18px 0 42px rgba(23, 32, 51, 0.14);
+}
+
+.account-operations-drawer__header {
+  flex: 0 0 auto;
+  padding: 14px 16px;
+  border-bottom: 1px solid #d8e0ec;
+  background: #ffffff;
+}
+
+.account-operations-drawer__content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 14px 16px 18px;
+}
+
+.account-operations-modal {
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.account-operations-modal__viewport {
+  position: relative;
+  z-index: 1;
+  max-height: calc(100dvh - 48px);
+  overflow: auto;
+  border: 1px solid #d8e0ec;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 18px 42px rgba(23, 32, 51, 0.16);
+}
+
+/* professional backend refresh */
+.account-operations-page {
+  --backend-bg: #f4f6f9;
+  --backend-surface: #ffffff;
+  --backend-surface-subtle: #f8fafc;
+  --backend-border: #d9e1ea;
+  --backend-border-soft: #e8edf3;
+  --backend-text: #172033;
+  --backend-muted: #5b6678;
+  --backend-primary: #1f6feb;
+  --backend-primary-hover: #1857c7;
+  --backend-success: #207a57;
+  --backend-warning: #8a6116;
+  --backend-danger: #c2413d;
+  --backend-radius: 6px;
+  --backend-focus: 0 0 0 3px rgba(31, 111, 235, 0.16);
+  background: var(--backend-bg);
+  color: var(--backend-text);
+  gap: 12px;
+}
+
+.account-operations-page :where(*) {
+  box-sizing: border-box;
+  letter-spacing: 0;
+}
+
+.account-operations-hero {
+  padding: 4px 0 12px;
+  border: 0;
+  border-bottom: 1px solid var(--backend-border);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.account-operations-hero__eyebrow,
+.account-operations-toolbar__eyebrow,
+.account-operations-section__eyebrow,
+.account-operations-drawer__eyebrow {
+  color: var(--backend-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.account-operations-hero__title {
+  margin: 2px 0 4px;
+  color: var(--backend-text);
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.account-operations-hero__desc {
+  max-width: 840px;
+  color: var(--backend-muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.account-operations-toolbar,
+.account-operations-summary__card,
+.account-operations-panel,
+.account-operations-methodology,
+.account-operations-modal,
+.account-operations-drawer,
+.account-operations-detail-card,
+.account-operations-note,
+.account-operations-section,
+.account-operations-subsection,
+.account-operations-summary-card,
+.account-operations-kpi-card,
+.account-operations-window-overview__card,
+.account-operations-window-card,
+.account-operations-comparison-card,
+.account-operations-plan-card,
+.account-operations-event-card,
+.account-operations-impact-card,
+.account-operations-workbench__rail,
+.account-operations-detail-shell__intro,
+.account-operations-table-shell,
+.account-operations-hero__summary {
+  border: 1px solid var(--backend-border);
+  border-radius: var(--backend-radius);
+  background: var(--backend-surface);
+  box-shadow: none;
+}
+
+.account-operations-toolbar,
+.account-operations-panel,
+.account-operations-methodology,
+.account-operations-note,
+.account-operations-section,
+.account-operations-subsection,
+.account-operations-detail-shell__intro {
+  padding: 12px;
+}
+
+.account-operations-hero__summary,
+.account-operations-summary__card,
+.account-operations-summary-card,
+.account-operations-kpi-card,
+.account-operations-window-overview__card,
+.account-operations-window-card,
+.account-operations-comparison-card,
+.account-operations-plan-card,
+.account-operations-event-card,
+.account-operations-impact-card {
+  min-height: 0;
+  padding: 10px 12px;
+}
+
+.account-operations-toolbar {
+  gap: 10px;
+}
+
+.account-operations-toolbar__layout,
+.account-operations-toolbar__grid,
+.account-operations-summary,
+.account-operations-summary-grid,
+.account-operations-kpi-strip,
+.account-operations-stack,
+.account-operations-detail-shell,
+.account-operations-plan-pools,
+.account-operations-event-list,
+.account-operations-dashboard-grid,
+.account-operations-workbench,
+.account-operations-columns,
+.account-operations-window-overview {
+  gap: 10px;
+}
+
+.account-operations-toolbar__label,
+.account-operations-panel__desc,
+.account-operations-methodology__desc,
+.account-operations-empty,
+.account-operations-hero__desc,
+.account-operations-summary__label,
+.account-operations-summary-card__label,
+.account-operations-kpi-card__label,
+.account-operations-window-overview__meta,
+.account-operations-chart__legend,
+.account-operations-state,
+.account-operations-empty-state,
+.account-operations-section__meta,
+.account-operations-plan-pool__desc,
+.account-operations-plan-card__account,
+.account-operations-plan-card__meta,
+.account-operations-event-card__meta,
+.account-operations-impact-card__date,
+.account-operations-impact-card__note {
+  color: var(--backend-muted);
+}
+
+.account-operations-toolbar__title,
+.account-operations-panel__title,
+.account-operations-methodology__title,
+.account-operations-section__title,
+.account-operations-subsection__title,
+.account-operations-drawer__title,
+.account-operations-summary__value,
+.account-operations-summary-card__value,
+.account-operations-kpi-card__value,
+.account-operations-window-overview__value,
+.account-operations-hero__summary-value,
+.account-operations-plan-card__title,
+.account-operations-event-card__title,
+.account-operations-impact-card__title {
+  color: var(--backend-text);
+}
+
+.account-operations-select,
+.account-operations-primary-button,
+.account-operations-secondary-button,
+.account-operations-filter-select__trigger,
+.account-operations-page .shared-date-picker__trigger,
+.account-operations-link-button {
+  min-height: 34px;
+  border-radius: var(--backend-radius);
+  font-size: 13px;
+}
+
+.account-operations-select,
+.account-operations-filter-select__trigger,
+.account-operations-page .shared-date-picker__trigger {
+  border: 1px solid var(--backend-border);
+  background: var(--backend-surface);
+  color: var(--backend-text);
+}
+
+.account-operations-select:focus,
+.account-operations-filter-select__trigger:focus-visible,
+.account-operations-page .shared-date-picker__trigger:focus-visible,
+.account-operations-primary-button:focus-visible,
+.account-operations-secondary-button:focus-visible,
+.account-operations-link-button:focus-visible {
+  border-color: var(--backend-primary);
+  box-shadow: var(--backend-focus);
+  outline: none;
+}
+
+.account-operations-primary-button,
+.account-operations-secondary-button,
+.account-operations-link-button {
+  padding: 0 12px;
+  box-shadow: none;
+  font-weight: 600;
+}
+
+.account-operations-primary-button {
+  border-color: var(--backend-primary);
+  background: var(--backend-primary);
+  color: #ffffff;
+}
+
+.account-operations-primary-button:hover:not(:disabled) {
+  border-color: var(--backend-primary-hover);
+  background: var(--backend-primary-hover);
+}
+
+.account-operations-secondary-button,
+.account-operations-link-button {
+  border: 1px solid var(--backend-border);
+  background: var(--backend-surface);
+  color: var(--backend-text);
+}
+
+.account-operations-secondary-button:hover:not(:disabled),
+.account-operations-link-button:hover:not(:disabled),
+.account-operations-toolbar__preset:hover,
+.account-operations-toolbar__preset.is-active {
+  border-color: var(--backend-primary);
+  background: #eef5ff;
+  color: var(--backend-primary);
+}
+
+.account-operations-hero__meta-chip,
+.account-operations-toolbar__preset,
+.account-operations-badge,
+.account-operations-scope__tag {
+  min-height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--backend-border-soft);
+  border-radius: var(--backend-radius);
+  background: var(--backend-surface-subtle);
+  color: var(--backend-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.account-operations-filter-select__menu {
+  border-color: var(--backend-border);
+  border-radius: var(--backend-radius);
+  background: var(--backend-surface);
+  box-shadow: 0 10px 24px rgba(23, 32, 51, 0.12);
+}
+
+.account-operations-filter-select__option:hover,
+.account-operations-filter-select__option.is-selected {
+  background: #eef5ff;
+  color: var(--backend-primary);
+}
+
+.account-operations-table {
+  min-width: 900px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--backend-surface);
+}
+
+.account-operations-table--plans {
+  min-width: 1080px;
+}
+
+.account-operations-table th,
+.account-operations-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--backend-border-soft);
+  color: var(--backend-text);
+  font-size: 13px;
+  line-height: 1.45;
+  vertical-align: middle;
+}
+
+.account-operations-table th {
+  background: var(--backend-surface-subtle);
+  color: var(--backend-muted);
+  font-size: 12px;
+}
+
+.account-operations-table tbody tr:hover td {
+  background: #fbfdff;
+}
+
+.account-operations-table .is-right,
+.account-operations-table td.is-right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.account-operations-empty,
+.account-operations-state,
+.account-operations-empty-state {
+  min-height: 104px;
+  padding: 18px 16px;
+  border: 1px dashed var(--backend-border);
+  border-radius: var(--backend-radius);
+  background: var(--backend-surface-subtle);
+}
+
+.account-operations-chart svg {
+  border: 1px solid var(--backend-border-soft);
+  border-radius: var(--backend-radius);
+  background: var(--backend-surface);
+}
+
+.account-operations-age-list__bar,
+.account-operations-card__bar {
+  background: #eef5ff;
+}
+
+.account-operations-drawer__backdrop,
+.account-operations-modal__backdrop {
+  background: rgba(23, 32, 51, 0.36);
+}
+
+.account-operations-drawer__panel,
+.account-operations-modal__viewport {
+  border-color: var(--backend-border);
+  background: var(--backend-bg);
+  box-shadow: 0 16px 36px rgba(23, 32, 51, 0.16);
+}
+
+.account-operations-drawer__header {
+  padding: 12px;
+  border-bottom: 1px solid var(--backend-border);
+  background: var(--backend-surface);
+}
+
+.account-operations-drawer__content {
+  padding: 12px;
+}
+
+.account-operations-modal__viewport {
+  border-radius: var(--backend-radius);
+  background: var(--backend-surface);
+}
+
+@media (max-width: 960px) {
+  .account-operations-toolbar,
+  .account-operations-panel,
+  .account-operations-methodology,
+  .account-operations-note,
+  .account-operations-section,
+  .account-operations-subsection,
+  .account-operations-detail-shell__intro {
+    padding: 10px;
+  }
+}
+
+/* professional backend polish */
+.account-operations-hero__eyebrow,
+.account-operations-toolbar__eyebrow,
+.account-operations-section__eyebrow,
+.account-operations-drawer__eyebrow {
+  display: none !important;
+}
+
+.account-operations-hero__desc {
+  display: none !important;
+}
+
+.account-operations-hero {
+  align-items: center;
+}
+
+.account-operations-hero__title {
+  margin: 0;
+  font-size: 22px;
+  line-height: 30px;
+}
+
+.account-operations-toolbar__title {
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.account-operations-toolbar__layout {
+  gap: 10px;
+}
+
+.account-operations-toolbar__grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.account-operations-toolbar__hint {
+  color: var(--backend-muted);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.account-operations-panel__header {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--backend-border-soft);
+}
+
+/* viewport-safe popovers */
+.account-operations-filter-select__menu,
+.account-operations-page .shared-date-picker__popover {
+  right: 0;
+  left: auto;
+  max-width: min(360px, calc(100vw - 32px));
+}
+
+@media (max-width: 640px) {
+  .account-operations-filter-select__menu,
+  .account-operations-page .shared-date-picker__popover {
+    right: auto;
+    left: 0;
+  }
+}

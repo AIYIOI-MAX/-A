@@ -1,0 +1,320 @@
+.material-recommendations-evidence__quick-metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--mr-border-soft);
+}
+
+.material-recommendations-evidence__quick-metrics span {
+  min-height: 0;
+  justify-content: start;
+  padding: 0 14px;
+  border: 0;
+  border-right: 1px solid var(--mr-border-soft);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none !important;
+}
+
+.material-recommendations-evidence__quick-metrics span:first-child {
+  padding-left: 0;
+}
+
+.material-recommendations-evidence__quick-metrics span:last-child {
+  padding-right: 0;
+  border-right: 0;
+}
+
+.material-recommendations-evidence__quick-metrics span.is-warning,
+.material-recommendations-evidence__quick-metrics span.is-muted {
+  border-color: var(--mr-border-soft);
+  background: transparent;
+}
+
+.material-recommendations-evidence__quick-metrics strong {
+  font-size: 14px;
+  line-height: 1.15;
+}
+
+.material-recommendations-decision-card {
+  grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+  align-items: start;
+  gap: 8px 18px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+  background: #fff;
+}
+
+.material-recommendations-decision-card__head,
+.material-recommendations-decision-card__reason {
+  grid-column: 1;
+}
+
+.material-recommendations-decision-card__facts {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: grid;
+  align-self: start;
+  gap: 12px;
+  padding: 10px 0 10px 16px;
+  border: 0;
+  border-left: 1px solid rgba(183, 137, 70, 0.22);
+  background: transparent;
+}
+
+.material-recommendations-decision-card__fact-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px 14px;
+}
+
+.material-recommendations-decision-card__fact-group h4 {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--mr-title);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.material-recommendations-decision-card__fact-group + .material-recommendations-decision-card__fact-group {
+  padding-top: 11px;
+  border-top: 1px solid rgba(183, 137, 70, 0.14);
+}
+
+.material-recommendations-decision-card__fact-group--quiet strong {
+  color: var(--mr-muted-strong);
+  font-weight: 650;
+}
+
+.material-recommendations-decision-card__fact-group--quiet em {
+  color: var(--mr-muted);
+}
+
+.material-recommendations-decision-card__note {
+  margin: 4px 0 0 !important;
+  color: var(--mr-muted);
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+}
+
+.material-recommendations-decision-card__handling {
+  display: inline-flex;
+  width: fit-content;
+  margin-top: 5px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--mr-accent-strong);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.material-recommendations-decision-card__reason {
+  color: var(--mr-muted-strong);
+  font-size: 13px;
+  line-height: 1.72;
+}
+
+.material-recommendations-decision-card__steps {
+  display: grid;
+  gap: 6px;
+  padding: 9px 0 0;
+  border: 0;
+  border-top: 1px solid rgba(183, 137, 70, 0.14);
+  border-radius: 0;
+  background: transparent;
+}
+
+.material-recommendations-decision-card__steps ol {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  counter-reset: decision-step;
+  list-style: none;
+}
+
+.material-recommendations-decision-card__steps li {
+  position: relative;
+  padding-left: 18px;
+  counter-increment: decision-step;
+  color: var(--mr-muted-strong);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.material-recommendations-decision-card__steps li::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--mr-accent);
+  font-size: 12px;
+  font-weight: 700;
+  content: counter(decision-step) ".";
+}
+
+.material-recommendations-decision-card__steps li strong {
+  display: block;
+  color: var(--mr-title);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.material-recommendations-decision-card__steps li span {
+  display: block;
+  margin-top: 1px;
+  color: var(--mr-muted-strong);
+}
+
+.material-recommendations-decision-card__risks {
+  display: grid;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.material-recommendations-risk-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 0.56fr);
+  gap: 8px 14px;
+  align-items: start;
+  padding: 8px 0 8px 10px;
+  border: 0;
+  border-left: 2px solid rgba(183, 137, 70, 0.28);
+  border-radius: 0;
+  background: transparent;
+}
+
+.material-recommendations-risk-item strong {
+  color: var(--mr-title);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.material-recommendations-risk-item p {
+  margin: 3px 0 0;
+  color: var(--mr-muted-strong);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.material-recommendations-risk-item small {
+  color: var(--mr-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.material-recommendations-risk-item--blocker {
+  border-left-color: #9f3f2f;
+}
+
+.material-recommendations-risk-item--warning {
+  border-left-color: var(--mr-accent);
+}
+
+.material-recommendations-risk-item--info {
+  border-left-color: rgba(151, 137, 115, 0.26);
+  background: transparent;
+}
+
+.material-recommendations-decision-card__more-risk {
+  color: var(--mr-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.material-recommendations-risk-list {
+  display: grid;
+  gap: 8px;
+}
+
+.material-recommendations-action-badge--risk {
+  border-color: rgba(159, 63, 47, 0.28) !important;
+  background: #fff !important;
+  color: #8a372a !important;
+}
+
+.material-recommendations-decision-card__facts strong {
+  white-space: normal;
+}
+
+.material-recommendations-decision-card__facts small {
+  color: var(--mr-muted);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.material-recommendations-review-points--quiet li {
+  color: var(--mr-muted);
+}
+
+.material-recommendations-review-points li strong {
+  color: var(--mr-title);
+  font-weight: 700;
+}
+
+.material-recommendations-item__metrics strong.is-warning {
+  color: var(--mr-accent-strong);
+}
+
+.material-recommendations-item__metrics strong.is-muted {
+  color: var(--mr-muted);
+}
+
+.material-recommendations-evidence__section--muted {
+  background: transparent;
+}
+
+.material-recommendations-evidence-tab {
+  padding-right: 10px;
+  padding-left: 10px;
+}
+
+.material-recommendations-evidence__section--primary {
+  padding: 16px 0 14px;
+}
+
+.material-recommendations-evidence__section--primary h3 {
+  font-size: 14px;
+}
+
+.material-recommendations-evidence__section--muted {
+  padding-top: 10px;
+}
+
+.material-recommendations-evidence__section--muted h3 {
+  color: var(--mr-muted-strong);
+  font-size: 12px;
+}
+
+@media (max-width: 1180px) {
+  .material-recommendations-evidence__quick-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .material-recommendations-decision-card {
+    grid-template-columns: 1fr;
+  }
+
+  .material-recommendations-decision-card__facts {
+    grid-column: 1;
+    grid-row: auto;
+    padding: 0;
+    border-left: 0;
+  }
+
+  .material-recommendations-risk-item {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .material-recommendations-evidence__quick-metrics {
+    grid-template-columns: 1fr;
+  }
+}

@@ -14,6 +14,7 @@ STOP_SCORE_THRESHOLD = 60
 STOP_HIGH_PRIORITY_SCORE_THRESHOLD = 50
 RETRY_SCORE_THRESHOLD = 75
 RETRY_HIGH_PRIORITY_SCORE_THRESHOLD = 85
+RECOMMENDATION_HISTORY_START_DATE = "2000-01-01"
 STOP_KEYWORDS = ("停投", "暂停", "停止")
 RETRY_KEYWORDS = ("复投", "重启", "恢复")
 
@@ -61,7 +62,7 @@ def _build_reason(item: dict[str, Any], mode: str) -> str:
         return "暂无建议原因。"
 
     prefix = "建议停投" if mode == "stop" else "建议复投"
-    return f"{prefix}，" + "；".join(parts)
+    return f"{prefix}：{'；'.join(parts)}"
 
 
 def _is_stop_suggestion(item: dict[str, Any]) -> bool:
@@ -125,15 +126,25 @@ def _build_suggestion_item(item: dict[str, Any], mode: str) -> dict[str, Any]:
         "primaryMaterialName": _normalize_optional_text(item.get("primaryMaterialName")),
         "typeName": _normalize_optional_text(item.get("typeName")),
         "moduleName": _normalize_optional_text(item.get("moduleName")),
+        "firstOnlineDate": _normalize_optional_text(item.get("firstOnlineDate")),
+        "lastOnlineDate": _normalize_optional_text(item.get("lastOnlineDate")),
+        "currentRoundStartDate": _normalize_optional_text(item.get("currentRoundStartDate")),
+        "historicalPlanCount": int(item.get("historicalPlanCount") or 0),
         "status": _normalize_optional_text(item.get("status")),
         "tag": _normalize_optional_text(item.get("tag")),
         "finalScore": _to_float(item.get("finalScore")),
         "decisionAction": _normalize_optional_text(item.get("decisionAction")),
         "decisionConclusion": _normalize_optional_text(item.get("decisionConclusion")),
         "spend": _to_float(item.get("spend")),
+        "messageOpen": _to_float(item.get("messageOpen")),
         "messageLead": _to_float(item.get("messageLead")),
+        "invalidLead": _to_float(item.get("invalidLead")),
         "validLead": _to_float(item.get("validLead")),
+        "profileCreate": _to_float(item.get("profileCreate")),
         "firstVisit": _to_float(item.get("firstVisit")),
+        "firstDeal": _to_float(item.get("firstDeal")),
+        "firstUnitPrice": _to_float(item.get("firstUnitPrice")),
+        "newRevenue": _to_float(item.get("newRevenue")),
         "roi": _to_float(item.get("roi")),
         "isHighPriority": _is_high_priority(item, mode),
         "suggestionReason": _build_reason(item, mode),
@@ -159,15 +170,17 @@ def get_material_recommendations(
     selected_type: str = "all",
     selected_module: str = "all",
 ) -> dict[str, Any]:
+    effective_end_date = judgment_date or end_date
+
     try:
         materials = get_overview_materials(
             engine=engine,
-            start_date=start_date,
-            end_date=end_date,
+            start_date=RECOMMENDATION_HISTORY_START_DATE,
+            end_date=effective_end_date,
             selected_type=selected_type,
             selected_module=selected_module,
             keyword=None,
-            reference_date=judgment_date,
+            reference_date=effective_end_date,
         )
     except OverviewQueryError as exc:
         raise FeatureQueryError(str(exc)) from exc
@@ -187,7 +200,9 @@ def get_material_recommendations(
         [_build_suggestion_item(item, "retry") for item in materials if _is_retry_suggestion(item)],
         key=_sort_key,
     )
-    high_priority_count = sum(1 for item in [*stop_suggestions, *retry_suggestions] if item["isHighPriority"])
+    high_priority_count = sum(
+        1 for item in [*stop_suggestions, *retry_suggestions] if item["isHighPriority"]
+    )
 
     return {
         "summary": {

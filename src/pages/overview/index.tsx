@@ -30,7 +30,6 @@ function OverviewPage() {
     moduleOptions,
     updateFilter,
     updateDateRange,
-    updateJudgmentDate,
     updateSort,
     applyMetricScheme,
     applyTemporaryMetricScheme,
@@ -65,7 +64,6 @@ function OverviewPage() {
           moduleOptions={moduleOptions}
           onFilterChange={updateFilter}
           onDateRangeChange={updateDateRange}
-          onJudgmentDateChange={updateJudgmentDate}
           onReset={resetFilters}
           onQuery={retry}
         />

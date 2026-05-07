@@ -29,7 +29,25 @@ type DateRangePickerProps = {
   onApply: (value: { startDate: string; endDate: string }) => void
   secondaryButtonClassName?: string
   primaryButtonClassName?: string
+  variant?: 'default' | 'dashboard'
 }
+
+type QuickPresetValue =
+  | 'yesterday'
+  | 'last3Days'
+  | 'last7Days'
+  | 'thisMonth'
+  | 'lastMonth'
+  | 'custom'
+
+const DASHBOARD_QUICK_PRESETS: Array<{ value: QuickPresetValue; label: string }> = [
+  { value: 'yesterday', label: '\u6628\u5929' },
+  { value: 'last3Days', label: '\u8fd1\u4e09\u5929' },
+  { value: 'last7Days', label: '\u8fd1\u4e03\u5929' },
+  { value: 'thisMonth', label: '\u672c\u6708' },
+  { value: 'lastMonth', label: '\u4e0a\u6708' },
+  { value: 'custom', label: '\u81ea\u5b9a\u4e49' },
+]
 
 function getMonthLabel(monthDate: Date) {
   return `${monthDate.getFullYear()}年${monthDate.getMonth() + 1}月`
@@ -42,6 +60,46 @@ function buildRangeValue(startDate: string, endDate: string): SharedDateRangeVal
   }
 }
 
+function buildQuickPresetRange(
+  value: QuickPresetValue,
+  baseRange: SharedDateRangeValue,
+): SharedDateRangeValue {
+  if (value === 'custom') {
+    return baseRange
+  }
+
+  const today = new Date()
+  const start = new Date(today)
+  const end = new Date(today)
+
+  if (value === 'yesterday') {
+    start.setDate(today.getDate() - 1)
+    end.setDate(today.getDate() - 1)
+  }
+
+  if (value === 'last3Days') {
+    start.setDate(today.getDate() - 2)
+  }
+
+  if (value === 'last7Days') {
+    start.setDate(today.getDate() - 6)
+  }
+
+  if (value === 'thisMonth') {
+    start.setDate(1)
+  }
+
+  if (value === 'lastMonth') {
+    start.setMonth(today.getMonth() - 1, 1)
+    end.setDate(0)
+  }
+
+  return {
+    startDate: formatDateValue(start),
+    endDate: formatDateValue(end),
+  }
+}
+
 function DateRangePicker({
   label,
   startDate,
@@ -49,30 +107,21 @@ function DateRangePicker({
   onApply,
   secondaryButtonClassName = 'overview-link-button',
   primaryButtonClassName = 'overview-primary-button',
+  variant = 'default',
 }: DateRangePickerProps) {
   const [open, setOpen] = useState(false)
   const [tempRange, setTempRange] = useState<SharedDateRangeValue>(() =>
     buildRangeValue(startDate, endDate),
   )
+  const [quickPreset, setQuickPreset] = useState<QuickPresetValue>('custom')
   const [leftMonth, setLeftMonth] = useState(() => getPanelMonths({ startDate, endDate }).leftMonth)
   const [rightMonth, setRightMonth] = useState(() => getPanelMonths({ startDate, endDate }).rightMonth)
   const containerRef = useRef<HTMLDivElement | null>(null)
   const popoverRef = useRef<HTMLDivElement | null>(null)
   const [popoverStyle, setPopoverStyle] = useState<CSSProperties>()
+  const dashboardVariant = variant === 'dashboard'
 
   const rangeText = useMemo(() => formatRangeText({ startDate, endDate }), [endDate, startDate])
-
-  useEffect(() => {
-    if (open) {
-      return
-    }
-
-    const nextRange = buildRangeValue(startDate, endDate)
-    setTempRange(nextRange)
-    const months = getPanelMonths(nextRange)
-    setLeftMonth(months.leftMonth)
-    setRightMonth(months.rightMonth)
-  }, [endDate, open, startDate])
 
   useEffect(() => {
     if (!open) {
@@ -94,7 +143,6 @@ function DateRangePicker({
 
   useLayoutEffect(() => {
     if (!open) {
-      setPopoverStyle(undefined)
       return undefined
     }
 
@@ -144,11 +192,13 @@ function DateRangePicker({
     const months = getPanelMonths(nextRange)
     setLeftMonth(months.leftMonth)
     setRightMonth(months.rightMonth)
+    setQuickPreset('custom')
     setOpen(true)
   }
 
   function handleDayClick(day: Date) {
     const dayValue = formatDateValue(day)
+    setQuickPreset('custom')
 
     setTempRange((current) => {
       if (!current.startDate || (current.startDate && current.endDate)) {
@@ -173,10 +223,20 @@ function DateRangePicker({
   }
 
   function updateRangeValue(key: keyof SharedDateRangeValue, value: string) {
+    setQuickPreset('custom')
     setTempRange((current) => ({
       ...current,
       [key]: value,
     }))
+  }
+
+  function handleQuickPresetClick(value: QuickPresetValue) {
+    setQuickPreset(value)
+    const nextRange = buildQuickPresetRange(value, tempRange)
+    setTempRange(nextRange)
+    const months = getPanelMonths(nextRange)
+    setLeftMonth(months.leftMonth)
+    setRightMonth(months.rightMonth)
   }
 
   function handleApply() {
@@ -273,6 +333,39 @@ function DateRangePicker({
     )
   }
 
+  function renderCalendarGrid() {
+    return (
+      <div className="shared-date-picker__calendar-grid">
+        {renderMonthPanel(leftMonth, 'left', setLeftMonth)}
+        {renderMonthPanel(rightMonth, 'right', setRightMonth)}
+      </div>
+    )
+  }
+
+  function renderFooter() {
+    return (
+      <div className="shared-date-picker__footer">
+        <button
+          type="button"
+          className={secondaryButtonClassName}
+          aria-label={'\u53d6\u6d88'}
+          onClick={() => setOpen(false)}
+        >
+          鍙栨秷
+        </button>
+        <button
+          type="button"
+          className={primaryButtonClassName}
+          aria-label={'\u5e94\u7528'}
+          onClick={handleApply}
+          disabled={!tempRange.startDate || !tempRange.endDate}
+        >
+          搴旂敤
+        </button>
+      </div>
+    )
+  }
+
   return (
     <div className="shared-date-picker" ref={containerRef}>
       <span className="shared-date-picker__label">{label}</span>
@@ -296,10 +389,52 @@ function DateRangePicker({
       {open ? (
         <div
           ref={popoverRef}
-          className="shared-date-picker__popover"
-          style={popoverStyle}
+          className={[
+            'shared-date-picker__popover',
+            dashboardVariant ? 'shared-date-picker__popover--dashboard' : '',
+          ]
+            .filter(Boolean)
+            .join(' ')}
+          style={open ? popoverStyle : undefined}
         >
-          <div className="shared-date-picker__panel">
+          <div
+            className={[
+              'shared-date-picker__panel',
+              dashboardVariant ? 'shared-date-picker__panel--dashboard' : '',
+            ]
+              .filter(Boolean)
+              .join(' ')}
+          >
+            {dashboardVariant ? (
+              <>
+                <div className="shared-date-picker__quick-list">
+                  <div className="shared-date-picker__title">{label}</div>
+                  <div className="shared-date-picker__subtitle">
+                    {'\u9009\u62e9\u5f53\u524d\u7edf\u8ba1\u533a\u95f4'}
+                  </div>
+                  {DASHBOARD_QUICK_PRESETS.map((item) => (
+                    <button
+                      key={item.value}
+                      type="button"
+                      className={[
+                        'shared-date-picker__quick-button',
+                        quickPreset === item.value ? 'is-active' : '',
+                      ]
+                        .filter(Boolean)
+                        .join(' ')}
+                      onClick={() => handleQuickPresetClick(item.value)}
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="shared-date-picker__calendar-content">
+                  {renderCalendarGrid()}
+                  {renderFooter()}
+                </div>
+              </>
+            ) : null}
             <div className="shared-date-picker__header">
               <div className="shared-date-picker__title">{label}</div>
               <div className="shared-date-picker__subtitle">选择开始日期和结束日期</div>

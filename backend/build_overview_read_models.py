@@ -22,6 +22,7 @@ try:
         get_engine_from_env,
         get_logger,
         log_dataframe_summary,
+        normalize_mysql_integer_like_value,
         read_table,
         safe_refresh_table,
     )
@@ -38,6 +39,7 @@ except ImportError:
         get_engine_from_env,
         get_logger,
         log_dataframe_summary,
+        normalize_mysql_integer_like_value,
         read_table,
         safe_refresh_table,
     )
@@ -512,17 +514,20 @@ def _cleanup_canonical_material_name(series: pd.Series) -> pd.Series:
 
 
 def _flag_to_int(value: Any) -> int:
-    if value is None or pd.isna(value):
+    normalized = normalize_mysql_integer_like_value(value)
+    return 0 if normalized is None else int(normalized != 0)
+
+
+def _deal_flag_to_int(flag_value: Any, received_amount_value: Any) -> int:
+    if _flag_to_int(flag_value) != 1:
         return 0
 
-    if isinstance(value, bool):
-        return int(value)
+    try:
+        received_amount = float(received_amount_value or 0)
+    except (TypeError, ValueError):
+        return 0
 
-    text_value = str(value).strip().lower()
-    if text_value in {"1", "true", "yes", "y"}:
-        return 1
-
-    return 0
+    return int(received_amount > 0)
 
 
 def _join_unique_text(series: pd.Series) -> str:
@@ -1067,8 +1072,20 @@ def _build_attributed_visit_events(
     result["statDay"] = _normalize_date_series(result["visit_date_std"])
     result["firstVisit"] = result["is_first_visit_arrived_flag"].map(_flag_to_int)
     result["repeatVisit"] = result["is_return_visit_arrived_flag"].map(_flag_to_int)
-    result["firstDeal"] = result["is_first_visit_revenue_flag"].map(_flag_to_int)
-    result["repeatDeal"] = result["is_return_visit_revenue_flag"].map(_flag_to_int)
+    result["firstDeal"] = result.apply(
+        lambda row: _deal_flag_to_int(
+            row["is_first_visit_revenue_flag"],
+            row["received_amount_num"],
+        ),
+        axis=1,
+    )
+    result["repeatDeal"] = result.apply(
+        lambda row: _deal_flag_to_int(
+            row["is_return_visit_revenue_flag"],
+            row["received_amount_num"],
+        ),
+        axis=1,
+    )
     result["newRevenue"] = result.apply(
         lambda row: float(row["received_amount_num"] or 0)
         if _flag_to_int(row["is_new_customer_revenue_flag"]) == 1
@@ -1219,16 +1236,9 @@ def _build_plan_lead_assignments(
     lead_base = leads.copy()
     lead_base["statDay"] = _normalize_date_series(lead_base["lead_date_std"])
     lead_base["leadAdId"] = _coalesce_text_columns(lead_base, ["ad_id_std", "ad_id"])
-    lead_base["leadPlanId"] = _coalesce_text_columns(lead_base, ["ad_plan_id_std", "ad_plan_id"])
-
-    creative_attributed = _build_lead_creative_attribution(lead_base.copy(), creative_name_lookup)
-    creative_attributed = creative_attributed[
-        creative_attributed["lead_source_row_id"].notna()
-    ][["lead_source_row_id", "matched_ads_delivery_row_key"]].drop_duplicates(
-        subset=["lead_source_row_id"],
-        keep="first",
-    )
-    lead_base = lead_base.merge(creative_attributed, on="lead_source_row_id", how="left")
+    lead_name_source = _coalesce_text_columns(lead_base, ["creative_name_std", "creative_name"])
+    cleaned_lead_name = _cleanup_canonical_material_name(lead_name_source)
+    lead_base["leadCanonicalMaterialName"] = cleaned_lead_name.fillna(lead_name_source)
 
     plan_lookup = ads_lookup[
         [
@@ -1243,13 +1253,14 @@ def _build_plan_lead_assignments(
             "planId",
             "planName",
             "adsAdId",
-            "projectId",
         ]
     ].drop_duplicates()
 
     candidate_frames: list[pd.DataFrame] = []
 
-    ad_leads = lead_base[lead_base["leadAdId"].notna()].copy()
+    ad_leads = lead_base[
+        lead_base["leadAdId"].notna() & lead_base["leadCanonicalMaterialName"].notna()
+    ].copy()
     if not ad_leads.empty:
         ad_candidates = ad_leads.merge(
             plan_lookup,
@@ -1259,43 +1270,15 @@ def _build_plan_lead_assignments(
             suffixes=("", "_plan"),
         )
         if not ad_candidates.empty:
+            ad_candidates = ad_candidates[
+                ad_candidates["leadCanonicalMaterialName"] == ad_candidates["canonicalMaterialName"]
+            ].copy()
+        if not ad_candidates.empty:
             ad_candidates["matchPriority"] = ad_candidates.apply(
                 lambda row: 1 if row["statDay"] == row["statDay_plan"] else 2,
                 axis=1,
             )
             candidate_frames.append(ad_candidates)
-
-    project_leads = lead_base[lead_base["leadPlanId"].notna()].copy()
-    if not project_leads.empty:
-        project_candidates = project_leads.merge(
-            plan_lookup,
-            left_on="leadPlanId",
-            right_on="projectId",
-            how="inner",
-            suffixes=("", "_plan"),
-        )
-        if not project_candidates.empty:
-            project_candidates["matchPriority"] = project_candidates.apply(
-                lambda row: 3 if row["statDay"] == row["statDay_plan"] else 4,
-                axis=1,
-            )
-            candidate_frames.append(project_candidates)
-
-    fallback_leads = lead_base[lead_base["matched_ads_delivery_row_key"].notna()].copy()
-    if not fallback_leads.empty:
-        fallback_candidates = fallback_leads.merge(
-            plan_lookup,
-            left_on="matched_ads_delivery_row_key",
-            right_on="ads_delivery_row_key",
-            how="inner",
-            suffixes=("", "_plan"),
-        )
-        if not fallback_candidates.empty:
-            fallback_candidates["matchPriority"] = fallback_candidates.apply(
-                lambda row: 5 if row["statDay"] == row["statDay_plan"] else 6,
-                axis=1,
-            )
-            candidate_frames.append(fallback_candidates)
 
     if not candidate_frames:
         return pd.DataFrame()
@@ -1351,17 +1334,33 @@ def _build_material_plan_daily_fact(
     ads_component = ads_base[
         group_cols
         + text_cols
-        + ["adsRowCount", "spend", "impressions", "clicks", "messageEntry", "messageOpen"]
+        + [
+            "adsRowCount",
+            "spend",
+            "impressions",
+            "clicks",
+            "messageEntry",
+            "messageOpen",
+            "messageLead",
+        ]
     ].copy()
-    for column in ["messageLead", "newLead", "oldLead", "invalidLead", "validLead"]:
+    for column in ["newLead", "oldLead", "invalidLead", "validLead"]:
         ads_component[column] = 0
 
     lead_component = pd.DataFrame(columns=group_cols + text_cols + PLAN_FACT_METRIC_COLUMNS)
     if not plan_lead_assignments.empty:
         lead_component = plan_lead_assignments[
-            group_cols + text_cols + ["messageLead", "newLead", "oldLead", "invalidLead", "validLead"]
+            group_cols + text_cols + ["newLead", "oldLead", "invalidLead", "validLead"]
         ].copy()
-        for column in ["adsRowCount", "spend", "impressions", "clicks", "messageEntry", "messageOpen"]:
+        lead_component["messageLead"] = 0
+        for column in [
+            "adsRowCount",
+            "spend",
+            "impressions",
+            "clicks",
+            "messageEntry",
+            "messageOpen",
+        ]:
             lead_component[column] = 0
 
     combined = pd.concat([ads_component, lead_component], ignore_index=True, sort=False)

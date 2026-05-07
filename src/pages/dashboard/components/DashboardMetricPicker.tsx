@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   DASHBOARD_MAX_METRICS,
   DASHBOARD_METRIC_GROUPS,
@@ -45,29 +45,59 @@ function DashboardMetricPicker({
   const [activeGroup, setActiveGroup] = useState<DashboardMetricGroup>(
     DASHBOARD_METRIC_GROUPS[0].group,
   )
+  const [metricSearchTerm, setMetricSearchTerm] = useState('')
   const [draggingMetricKey, setDraggingMetricKey] = useState<DashboardMetricKey | null>(null)
   const [dragOverMetricKey, setDragOverMetricKey] = useState<DashboardMetricKey | null>(null)
 
   const libraryScrollRef = useRef<HTMLDivElement | null>(null)
+  const quickLocateLockRef = useRef(false)
+  const quickLocateLockTimerRef = useRef<number | null>(null)
   const groupSectionRefs = useRef<
     Partial<Record<DashboardMetricGroup, HTMLElement | null>>
   >({})
 
   const selectedCount = draftMetrics.length
   const selectedSet = useMemo(() => new Set(draftMetrics), [draftMetrics])
+  const filteredMetricGroups = useMemo(() => {
+    const normalizedSearchTerm = metricSearchTerm.trim().toLowerCase()
+
+    if (!normalizedSearchTerm) {
+      return DASHBOARD_METRIC_GROUPS
+    }
+
+    return DASHBOARD_METRIC_GROUPS.map((group) => ({
+      ...group,
+      metrics: group.metrics.filter((metric) => (
+        metric.label.toLowerCase().includes(normalizedSearchTerm)
+      )),
+    })).filter((group) => group.metrics.length > 0)
+  }, [metricSearchTerm])
+
+  const clearQuickLocateLock = useCallback(() => {
+    quickLocateLockRef.current = false
+
+    if (quickLocateLockTimerRef.current !== null) {
+      window.clearTimeout(quickLocateLockTimerRef.current)
+      quickLocateLockTimerRef.current = null
+    }
+  }, [])
 
   function handleOpen() {
+    clearQuickLocateLock()
     setDraftMetrics(selectedMetrics)
     setDraggingMetricKey(null)
     setDragOverMetricKey(null)
+    setMetricSearchTerm('')
     setActiveGroup(DASHBOARD_METRIC_GROUPS[0].group)
     setOpen(true)
   }
 
   function handleClose() {
+    clearQuickLocateLock()
     setOpen(false)
     setDraggingMetricKey(null)
     setDragOverMetricKey(null)
+    setMetricSearchTerm('')
   }
 
   function handleToggle(metricKey: DashboardMetricKey) {
@@ -118,8 +148,15 @@ function DashboardMetricPicker({
   }
 
   function handleQuickLocate(group: DashboardMetricGroup) {
+    clearQuickLocateLock()
+    quickLocateLockRef.current = true
     setActiveGroup(group)
     scrollToGroup(group)
+
+    quickLocateLockTimerRef.current = window.setTimeout(() => {
+      quickLocateLockRef.current = false
+      quickLocateLockTimerRef.current = null
+    }, 520)
   }
 
   function handleConfirm() {
@@ -160,12 +197,20 @@ function DashboardMetricPicker({
     })
 
     const updateActiveGroup = () => {
-      const currentTop = container.scrollTop + 24
+      if (quickLocateLockRef.current) {
+        return
+      }
+
+      const containerTop = container.getBoundingClientRect().top
       let nextGroup = DASHBOARD_METRIC_GROUPS[0].group
 
       DASHBOARD_METRIC_GROUPS.forEach(({ group }) => {
         const section = groupSectionRefs.current[group]
-        if (section && section.offsetTop <= currentTop) {
+        const sectionTop = section
+          ? section.getBoundingClientRect().top - containerTop
+          : Number.POSITIVE_INFINITY
+
+        if (sectionTop <= 24) {
           nextGroup = group
         }
       })
@@ -178,9 +223,10 @@ function DashboardMetricPicker({
 
     return () => {
       window.cancelAnimationFrame(resetScroll)
+      clearQuickLocateLock()
       container.removeEventListener('scroll', updateActiveGroup)
     }
-  }, [open])
+  }, [open, clearQuickLocateLock])
 
   return (
     <>
@@ -192,11 +238,34 @@ function DashboardMetricPicker({
         <div className="dashboard-page__modal-mask">
           <div className="dashboard-page__modal dashboard-page__modal--metric-picker">
             <div className="dashboard-page__modal-header">
-              <div>
-                <h3 className="dashboard-page__modal-title">{title}</h3>
-                <p className="dashboard-page__modal-subtitle">
-                  左侧快速定位指标分类，中间选择可用指标，右侧调整已添加指标的展示顺序。
-                </p>
+              <div className="dashboard-page__metric-toolbar">
+                <div className="dashboard-page__metric-toolbar-title">
+                  可选自定义列
+                </div>
+                <div className="dashboard-page__metric-tabs" aria-label={title}>
+                  {DASHBOARD_METRIC_GROUPS.map(({ group }, index) => (
+                    <button
+                      key={group}
+                      type="button"
+                      className={`dashboard-page__metric-tab ${
+                        activeGroup === group ? 'dashboard-page__metric-tab--active' : ''
+                      } ${index === 0 ? 'dashboard-page__metric-tab--primary' : ''}`}
+                      onClick={() => handleQuickLocate(group)}
+                    >
+                      {group}
+                    </button>
+                  ))}
+                </div>
+                <label className="dashboard-page__metric-search">
+                  <span className="dashboard-page__metric-search-icon">⌕</span>
+                  <input
+                    type="search"
+                    value={metricSearchTerm}
+                    onChange={(event) => setMetricSearchTerm(event.target.value)}
+                    placeholder="搜索指标"
+                    aria-label="搜索指标"
+                  />
+                </label>
               </div>
 
               <button
@@ -209,32 +278,6 @@ function DashboardMetricPicker({
             </div>
 
             <div className="dashboard-page__metric-layout dashboard-page__metric-layout--three-column">
-              <aside className="dashboard-page__metric-nav">
-                <div className="dashboard-page__metric-panel-head">
-                  <div>
-                    <div className="dashboard-page__metric-panel-title">指标类型</div>
-                    <div className="dashboard-page__metric-panel-tip">点击后滚动定位到对应分类</div>
-                  </div>
-                </div>
-
-                <div className="dashboard-page__metric-nav-list">
-                  {DASHBOARD_METRIC_GROUPS.map(({ group }) => (
-                    <button
-                      key={group}
-                      type="button"
-                      className={`dashboard-page__metric-nav-btn ${
-                        activeGroup === group
-                          ? 'dashboard-page__metric-nav-btn--active'
-                          : ''
-                      }`}
-                      onClick={() => handleQuickLocate(group)}
-                    >
-                      {group}
-                    </button>
-                  ))}
-                </div>
-              </aside>
-
               <div className="dashboard-page__metric-library">
                 <div className="dashboard-page__metric-panel-head">
                   <div>
@@ -249,7 +292,7 @@ function DashboardMetricPicker({
                   ref={libraryScrollRef}
                   className="dashboard-page__metric-group-list"
                 >
-                  {DASHBOARD_METRIC_GROUPS.map((group) => (
+                  {filteredMetricGroups.map((group) => (
                     <section
                       key={group.group}
                       ref={(node) => {
@@ -294,10 +337,10 @@ function DashboardMetricPicker({
                 <div className="dashboard-page__metric-panel-head">
                   <div>
                     <div className="dashboard-page__metric-panel-title">
-                      已添加（{selectedCount}）
+                      已添加 {selectedCount} 项
                     </div>
                     <div className="dashboard-page__metric-panel-tip">
-                      支持拖动排序，提交后即按此顺序展示
+                      最多可选 {DASHBOARD_MAX_METRICS} 项，最少选择 {DASHBOARD_MIN_METRICS} 项
                     </div>
                   </div>
                 </div>
@@ -347,7 +390,7 @@ function DashboardMetricPicker({
                             ⋮⋮
                           </button>
                           <span className="dashboard-page__metric-selected-index">
-                            {index + 1}
+                            {String(index + 1).padStart(2, '0')}
                           </span>
                           <div className="dashboard-page__metric-selected-text">
                             <div className="dashboard-page__metric-selected-label">

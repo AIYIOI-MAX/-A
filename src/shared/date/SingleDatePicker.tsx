@@ -44,15 +44,7 @@ function SingleDatePicker({
   const [tempValue, setTempValue] = useState(value)
   const [leftMonth, setLeftMonth] = useState(() => getPanelMonths({ startDate: value, endDate: value }).leftMonth)
   const containerRef = useRef<HTMLDivElement | null>(null)
-
-  useEffect(() => {
-    if (open) {
-      return
-    }
-
-    setTempValue(value)
-    setLeftMonth(getPanelMonths({ startDate: value, endDate: value }).leftMonth)
-  }, [open, value])
+  const inputRef = useRef<HTMLInputElement | null>(null)
 
   useEffect(() => {
     if (!open) {
@@ -80,11 +72,13 @@ function SingleDatePicker({
   }
 
   function handleApply() {
-    if (!tempValue) {
+    const nextValue = clampDateToRange(inputRef.current?.value || tempValue, minDate, maxDate)
+    if (!nextValue) {
       return
     }
 
-    onApply(clampDateToRange(tempValue, minDate, maxDate))
+    setTempValue(nextValue)
+    onApply(nextValue)
     setOpen(false)
   }
 
@@ -198,11 +192,15 @@ function SingleDatePicker({
               <label className="shared-date-picker__input-card">
                 <span className="shared-date-picker__input-label">判定日期</span>
                 <input
+                  ref={inputRef}
                   type="date"
                   className="shared-date-picker__input"
                   value={tempValue}
                   min={minDate}
                   max={maxDate}
+                  onInput={(event) =>
+                    setTempValue(clampDateToRange(event.currentTarget.value, minDate, maxDate))
+                  }
                   onChange={(event) =>
                     setTempValue(clampDateToRange(event.target.value, minDate, maxDate))
                   }

@@ -11,14 +11,21 @@ export default function MaterialLibraryPagination({
   total,
   onPageChange,
 }: MaterialLibraryPaginationProps) {
+  function changePage(nextPage: number) {
+    const safePage = Math.min(Math.max(nextPage, 1), Math.max(pageCount, 1))
+    if (safePage !== page) {
+      onPageChange(safePage)
+    }
+  }
+
   return (
     <div className="material-library-pagination">
-      <div className="material-library-pagination__meta">共 {total} 条</div>
+      <div className="material-library-pagination__meta">共 {total} 条素材</div>
       <div className="material-library-pagination__actions">
         <button
           type="button"
           className="material-library-secondary-button"
-          onClick={() => onPageChange(page - 1)}
+          onClick={() => changePage(page - 1)}
           disabled={page <= 1}
         >
           上一页
@@ -29,7 +36,7 @@ export default function MaterialLibraryPagination({
         <button
           type="button"
           className="material-library-secondary-button"
-          onClick={() => onPageChange(page + 1)}
+          onClick={() => changePage(page + 1)}
           disabled={page >= pageCount}
         >
           下一页

@@ -1,0 +1,22 @@
+# Dependency and virtual environment directories
+node_modules/
+.venv/
+
+# Build and runtime artifacts
+dist/
+output/
+.playwright-cli/
+.codex/
+exports/
+
+# Python caches
+__pycache__/
+*.pyc
+.pycache_tmp/
+.pycache_*/
+tmp_import_inspect/
+
+# Local logs and generated audit assets
+*.log
+figma-audit-*/
+figma-screenshot-analysis-*.md

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { buildDefaultRecommendationFilters } from '../constants'
+import { buildDefaultRecommendationFilters, normalizeRecommendationFilters } from '../constants'
 import {
   fetchMaterialRecommendations,
   fetchMaterialRecommendationsFilterOptions,
@@ -10,9 +10,9 @@ import type {
   MaterialRecommendationsResponse,
 } from '../types'
 
-export function useMaterialRecommendationsPage() {
+export function useMaterialRecommendationsPage(initialFilters?: MaterialRecommendationsFilters) {
   const [filters, setFilters] = useState<MaterialRecommendationsFilters>(
-    buildDefaultRecommendationFilters(),
+    normalizeRecommendationFilters(initialFilters ?? buildDefaultRecommendationFilters()),
   )
   const [data, setData] = useState<MaterialRecommendationsResponse>({
     summary: {
@@ -30,6 +30,7 @@ export function useMaterialRecommendationsPage() {
   const [loading, setLoading] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [reloadSeed, setReloadSeed] = useState(0)
+  const [autoHydratedMeta, setAutoHydratedMeta] = useState(false)
 
   useEffect(() => {
     let active = true
@@ -91,23 +92,52 @@ export function useMaterialRecommendationsPage() {
     }
   }, [filters, reloadSeed])
 
+  useEffect(() => {
+    setAutoHydratedMeta(false)
+  }, [
+    filters.startDate,
+    filters.endDate,
+    filters.judgmentDate,
+    filters.selectedType,
+    filters.selectedModule,
+  ])
+
+  useEffect(() => {
+    if (loading || autoHydratedMeta) {
+      return
+    }
+
+    const items = [...data.stopSuggestions, ...data.retrySuggestions]
+    if (items.length === 0) {
+      return
+    }
+
+    const isLegacyShape = items.every(
+      (item) =>
+        item.firstOnlineDate == null
+        && item.lastOnlineDate == null
+        && item.currentRoundStartDate == null
+        && item.historicalPlanCount == null,
+    )
+
+    if (!isLegacyShape) {
+      return
+    }
+
+    setAutoHydratedMeta(true)
+    setReloadSeed((current) => current + 1)
+  }, [autoHydratedMeta, data.retrySuggestions, data.stopSuggestions, loading])
+
   function updateFilter<Key extends keyof MaterialRecommendationsFilters>(
     key: Key,
     value: MaterialRecommendationsFilters[Key],
   ) {
-    setFilters((current) => ({ ...current, [key]: value }))
-  }
-
-  function updateDateRange(value: { startDate: string; endDate: string }) {
-    setFilters((current) => ({
-      ...current,
-      startDate: value.startDate,
-      endDate: value.endDate,
-      judgmentDate:
-        current.judgmentDate < value.startDate || current.judgmentDate > value.endDate
-          ? value.endDate
-          : current.judgmentDate,
-    }))
+    setFilters((current) =>
+      normalizeRecommendationFilters({
+        ...current,
+        [key]: value,
+      }),
+    )
   }
 
   return {
@@ -117,7 +147,6 @@ export function useMaterialRecommendationsPage() {
     loading,
     errorMessage,
     updateFilter,
-    updateDateRange,
     reload: () => setReloadSeed((current) => current + 1),
   }
 }

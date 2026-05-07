@@ -1,0 +1,292 @@
+.material-recommendations-page {
+  gap: 18px;
+  line-height: 1.6;
+}
+
+.material-recommendations-hero {
+  gap: 28px;
+  padding-bottom: 8px;
+}
+
+.material-recommendations-hero__desc,
+.material-recommendations-panel__desc {
+  line-height: 1.6;
+}
+
+.material-recommendations-toolbar {
+  gap: 18px;
+  padding: 15px 18px;
+}
+
+.material-recommendations-toolbar__grid {
+  gap: 12px;
+}
+
+.material-recommendations-control-bar {
+  gap: 18px;
+  padding: 14px 18px;
+}
+
+.material-recommendations-segments {
+  gap: 9px;
+}
+
+.material-recommendations-workspace {
+  gap: 22px;
+}
+
+.material-recommendations-panel {
+  padding: 15px 18px;
+}
+
+.material-recommendations-panel__header {
+  gap: 18px;
+  padding-bottom: 14px;
+}
+
+.material-recommendations-list {
+  gap: 0;
+}
+
+.material-recommendations-item {
+  gap: 7px;
+  min-height: 82px;
+  padding: 14px 15px 14px 18px;
+}
+
+.material-recommendations-item__top {
+  gap: 8px;
+}
+
+.material-recommendations-item__main strong {
+  line-height: 1.5;
+}
+
+.material-recommendations-item__main span,
+.material-recommendations-item__metrics span {
+  line-height: 1.6;
+}
+
+.material-recommendations-item__metrics {
+  gap: 6px 16px;
+}
+
+.material-recommendations-empty {
+  margin-top: 15px;
+}
+
+.material-recommendations-evidence {
+  top: 18px;
+  max-height: calc(100vh - 116px);
+}
+
+.material-recommendations-evidence__header {
+  padding: 20px 21px 17px;
+}
+
+.material-recommendations-evidence__subline {
+  gap: 9px;
+  margin-top: 8px;
+  line-height: 1.6;
+}
+
+.material-recommendations-evidence__tags {
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.material-recommendations-evidence__quick-metrics {
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.material-recommendations-evidence__quick-metrics span,
+.material-recommendations-evidence__metrics span,
+.material-recommendations-profile-grid div {
+  gap: 5px;
+  padding: 12px 14px;
+}
+
+.material-recommendations-evidence-tabs {
+  gap: 28px;
+  margin-top: 6px;
+}
+
+.material-recommendations-evidence__body {
+  padding: 0 21px;
+}
+
+.material-recommendations-evidence__section {
+  padding: 18px 0;
+}
+
+.material-recommendations-evidence__section h3 {
+  margin-bottom: 11px;
+  line-height: 1.5;
+}
+
+.material-recommendations-evidence__section-titleline {
+  gap: 18px;
+  margin-bottom: 11px;
+}
+
+.material-recommendations-evidence__section p,
+.material-recommendations-decision-card__warning span,
+.material-recommendations-evidence__related p {
+  line-height: 1.68;
+}
+
+.material-recommendations-review-points {
+  gap: 7px;
+}
+
+.material-recommendations-review-points li {
+  padding-top: 6px;
+  padding-bottom: 6px;
+  line-height: 1.65;
+}
+
+.material-recommendations-review-points li::before {
+  top: 15px;
+}
+
+.material-recommendations-decision-card {
+  gap: 13px;
+  margin-top: 18px;
+  padding: 18px 21px;
+}
+
+.material-recommendations-decision-card__facts {
+  gap: 10px 18px;
+  padding-top: 4px;
+}
+
+.material-recommendations-decision-card__facts span {
+  gap: 4px;
+  line-height: 1.6;
+}
+
+.material-recommendations-decision-card__warning {
+  gap: 5px;
+  padding: 12px 15px;
+}
+
+.material-recommendations-warning-callout {
+  margin-top: 18px;
+  padding: 15px 18px;
+}
+
+.material-recommendations-chain-step {
+  gap: 5px;
+  padding: 14px 17px;
+}
+
+.material-recommendations-chain-strip small {
+  line-height: 1.45;
+}
+
+.material-recommendations-evidence__section-gap {
+  margin-top: 12px;
+}
+
+.material-recommendations-evidence__section--split {
+  gap: 18px;
+}
+
+.material-recommendations-evidence__section--split > div {
+  padding: 15px;
+}
+
+.material-recommendations-evidence__section-label {
+  margin-bottom: 5px;
+}
+
+.material-recommendations-evidence__metrics {
+  gap: 10px;
+}
+
+.material-recommendations-evidence__note {
+  margin-top: 12px !important;
+  line-height: 1.6 !important;
+}
+
+.material-recommendations-evidence__meta,
+.material-recommendations-profile-grid {
+  gap: 12px;
+}
+
+.material-recommendations-evidence__meta dd,
+.material-recommendations-profile-grid strong {
+  margin-top: 5px;
+  line-height: 1.5;
+}
+
+.material-recommendations-evidence__related {
+  gap: 8px;
+  margin-top: 14px;
+  padding: 14px 15px;
+}
+
+.material-recommendations-evidence__footer {
+  gap: 12px;
+  padding: 18px 21px 21px;
+}
+
+.material-recommendations-page pre,
+.material-recommendations-page code,
+.material-recommendations-page kbd,
+.material-recommendations-page samp {
+  line-height: 1.6;
+}
+
+.material-recommendations-page pre {
+  margin: 14px 0;
+  padding: 16px 18px;
+  overflow: auto;
+}
+
+.material-recommendations-page :not(pre) > code {
+  padding: 3px 6px;
+}
+
+@media (max-width: 720px) {
+  .material-recommendations-page {
+    gap: 15px;
+  }
+
+  .material-recommendations-toolbar,
+  .material-recommendations-control-bar,
+  .material-recommendations-panel {
+    padding: 14px;
+  }
+
+  .material-recommendations-workspace {
+    gap: 18px;
+  }
+
+  .material-recommendations-item {
+    gap: 11px;
+    padding: 15px 0;
+  }
+
+  .material-recommendations-item__top,
+  .material-recommendations-item__main,
+  .material-recommendations-item__reason,
+  .material-recommendations-item__metrics {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .material-recommendations-evidence__header,
+  .material-recommendations-evidence__body,
+  .material-recommendations-evidence__footer {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .material-recommendations-evidence__quick-metrics,
+  .material-recommendations-evidence__metrics,
+  .material-recommendations-profile-grid {
+    gap: 10px;
+  }
+}

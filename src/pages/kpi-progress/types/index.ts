@@ -68,6 +68,8 @@ export interface KpiProgressFilters {
   selectedModule: string
 }
 
+export type KpiMetricView = 'all' | 'unconfigured' | 'risk'
+
 export interface KpiTargetDraft {
   selectedType: string
   selectedModule: string
@@ -75,5 +77,14 @@ export interface KpiTargetDraft {
   metricLabel: string
   targetValue: string
   goalDirection: string
+  remark: string
+}
+
+export interface KpiTargetBatchRow {
+  existingId: number | null
+  metricKey: string
+  metricLabel: string
+  goalDirection: string
+  targetValue: string
   remark: string
 }

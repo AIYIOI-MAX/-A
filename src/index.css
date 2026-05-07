@@ -1,5 +1,40 @@
 @import "tailwindcss";
 
+:root {
+  --adm-dd-bg: #f3f7fc;
+  --adm-dd-surface: #ffffff;
+  --adm-dd-surface-subtle: #f8fbff;
+  --adm-dd-hover: #eaf3ff;
+  --adm-dd-active: #eaf3ff;
+  --adm-dd-text: #172033;
+  --adm-dd-text-muted: #4e5f7a;
+  --adm-dd-text-subtle: #a8b3c4;
+  --adm-dd-border: #d8e0ec;
+  --adm-dd-border-soft: #d7e8ff;
+  --adm-dd-border-strong: #a8b3c4;
+  --adm-dd-primary: #176bff;
+  --adm-dd-primary-hover: #0f56d9;
+  --adm-dd-focus: #2b7fff;
+  --adm-dd-success: #12a170;
+  --adm-dd-warning: #f59e0b;
+  --adm-dd-risk: #e5484d;
+  --adm-dd-success-bg: #e9f8f2;
+  --adm-dd-warning-bg: #fff7e6;
+  --adm-dd-risk-bg: #feeeee;
+  --adm-dd-focus-bg: #eaf3ff;
+  --adm-dd-disabled-bg: #eef2f7;
+  --adm-dd-radius: 8px;
+  --adm-dd-radius-inner: 8px;
+  --adm-dd-shadow-card: 0 8px 20px rgba(23, 32, 51, 0.05);
+  --adm-dd-shadow-popover: 0 12px 28px rgba(23, 32, 51, 0.12);
+  --adm-dd-page-gap: 12px;
+  --adm-dd-card-padding: 16px 18px;
+  --adm-dd-panel-padding: 14px 16px;
+  --adm-dd-control-height: 36px;
+  --adm-dd-cell-padding: 10px 12px;
+  --adm-dd-focus-ring: 0 0 0 3px rgba(43, 127, 255, 0.16);
+}
+
 html,
 body,
 #root {
@@ -9,7 +44,427 @@ body,
 }
 
 body {
-  font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
-  background: #f5f7fb;
-  color: #111827;
+  font-family:
+    Roboto,
+    Inter,
+    "PingFang SC",
+    "Microsoft YaHei",
+    Arial,
+    sans-serif;
+  background: var(--adm-dd-bg);
+  color: var(--adm-dd-text);
+}
+
+/* professional backend refresh */
+:root {
+  --adm-dd-bg: #f4f6f8;
+  --adm-dd-surface: #ffffff;
+  --adm-dd-surface-subtle: #f8fafc;
+  --adm-dd-hover: #eef4ff;
+  --adm-dd-active: #e9f1ff;
+  --adm-dd-text: #101828;
+  --adm-dd-text-muted: #667085;
+  --adm-dd-text-subtle: #98a2b3;
+  --adm-dd-border: #e4e7ec;
+  --adm-dd-border-soft: #edf2f7;
+  --adm-dd-border-strong: #cbd5e1;
+  --adm-dd-primary: #2563eb;
+  --adm-dd-primary-hover: #1d4ed8;
+  --adm-dd-focus: #2563eb;
+  --adm-dd-success: #12805c;
+  --adm-dd-warning: #b7791f;
+  --adm-dd-risk: #c24141;
+  --adm-dd-success-bg: #ecfdf3;
+  --adm-dd-warning-bg: #fffaeb;
+  --adm-dd-risk-bg: #fef3f2;
+  --adm-dd-focus-bg: #eff6ff;
+  --adm-dd-disabled-bg: #f2f4f7;
+  --adm-dd-radius: 6px;
+  --adm-dd-radius-inner: 5px;
+  --adm-dd-shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04);
+  --adm-dd-shadow-popover: 0 12px 24px rgba(16, 24, 40, 0.12);
+  --adm-dd-page-gap: 10px;
+  --adm-dd-card-padding: 12px 14px;
+  --adm-dd-panel-padding: 12px 14px;
+  --adm-dd-control-height: 34px;
+  --adm-dd-cell-padding: 8px 10px;
+  --adm-dd-focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--adm-dd-bg);
+  color: var(--adm-dd-text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.admin-shell {
+  min-height: 100vh;
+  background: var(--adm-dd-bg) !important;
+  color: var(--adm-dd-text) !important;
+}
+
+.admin-shell__frame {
+  align-items: stretch;
+}
+
+.admin-shell__sidebar {
+  width: 216px;
+  border-right-color: var(--adm-dd-border) !important;
+  background: var(--adm-dd-surface) !important;
+  box-shadow: 1px 0 0 rgba(16, 24, 40, 0.02);
+}
+
+.admin-shell__sidebar--collapsed {
+  width: 68px;
+}
+
+.admin-shell__sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(152, 162, 179, 0.32) transparent;
+}
+
+.admin-shell__brand {
+  min-height: 72px;
+  border-bottom-color: var(--adm-dd-border) !important;
+  padding-top: 18px !important;
+  padding-bottom: 16px !important;
+}
+
+.admin-shell__title {
+  color: var(--adm-dd-text) !important;
+  font-size: 16px !important;
+  line-height: 24px;
+  font-weight: 650;
+}
+
+.admin-shell__subtitle {
+  color: var(--adm-dd-text-subtle) !important;
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.admin-shell__nav {
+  padding: 10px !important;
+}
+
+.admin-shell__nav-link {
+  min-height: 38px;
+  border-radius: var(--adm-dd-radius) !important;
+  color: var(--adm-dd-text-muted) !important;
+}
+
+.admin-shell__nav-link + .admin-shell__nav-link {
+  margin-top: 4px !important;
+}
+
+.admin-shell__nav-link:hover {
+  background: var(--adm-dd-hover) !important;
+  color: var(--adm-dd-primary) !important;
+}
+
+.admin-shell__nav-link--active {
+  background: var(--adm-dd-active) !important;
+  color: var(--adm-dd-primary) !important;
+  box-shadow: inset 2px 0 0 var(--adm-dd-primary);
+}
+
+.admin-shell__active-marker {
+  display: none;
+}
+
+.admin-shell__nav-label {
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.admin-shell__collapse {
+  height: 34px !important;
+  border-color: var(--adm-dd-border) !important;
+  border-radius: var(--adm-dd-radius) !important;
+  background: var(--adm-dd-surface-subtle) !important;
+  color: var(--adm-dd-text-muted) !important;
+}
+
+.admin-shell__collapse:hover {
+  border-color: var(--adm-dd-border-strong) !important;
+  background: var(--adm-dd-hover) !important;
+  color: var(--adm-dd-primary) !important;
+}
+
+.admin-shell__main {
+  min-height: 100vh;
+  padding: 16px !important;
+  background: var(--adm-dd-bg);
+}
+
+@media (max-width: 768px) {
+  .admin-shell__sidebar {
+    width: 68px;
+  }
+
+  .admin-shell__main {
+    padding: 12px !important;
+  }
+}
+
+/* post-Figma professional backend refresh */
+:root {
+  --adm-dd-bg: #eef2f6;
+  --adm-dd-surface: #ffffff;
+  --adm-dd-surface-subtle: #f8fafc;
+  --adm-dd-hover: #f1f5f9;
+  --adm-dd-active: #eaf1ff;
+  --adm-dd-text: #111827;
+  --adm-dd-text-muted: #5b6472;
+  --adm-dd-text-subtle: #8a94a6;
+  --adm-dd-border: #dce3ec;
+  --adm-dd-border-soft: #e8edf3;
+  --adm-dd-border-strong: #b7c2d0;
+  --adm-dd-primary: #235fd6;
+  --adm-dd-primary-hover: #1d4fb5;
+  --adm-dd-focus: #235fd6;
+  --adm-dd-success: #15845f;
+  --adm-dd-warning: #b76e00;
+  --adm-dd-risk: #bf3d3d;
+  --adm-dd-success-bg: #eaf7f0;
+  --adm-dd-warning-bg: #fff5df;
+  --adm-dd-risk-bg: #fff0f0;
+  --adm-dd-focus-bg: #eef4ff;
+  --adm-dd-disabled-bg: #f1f4f8;
+  --adm-dd-radius: 6px;
+  --adm-dd-radius-inner: 4px;
+  --adm-dd-shadow-card: none;
+  --adm-dd-shadow-popover: 0 18px 38px rgba(15, 23, 42, 0.16);
+  --adm-dd-page-gap: 14px;
+  --adm-dd-card-padding: 14px 16px;
+  --adm-dd-panel-padding: 14px 16px;
+  --adm-dd-control-height: 34px;
+  --adm-dd-cell-padding: 9px 12px;
+  --adm-dd-focus-ring: 0 0 0 3px rgba(35, 95, 214, 0.16);
+}
+
+body {
+  background: var(--adm-dd-bg);
+}
+
+.admin-shell {
+  background: var(--adm-dd-bg) !important;
+}
+
+.admin-shell__sidebar {
+  width: 232px !important;
+  border-right: 0 !important;
+  background: #111827 !important;
+  color: #d1d5db !important;
+  box-shadow: none !important;
+}
+
+.admin-shell__sidebar--collapsed {
+  width: 72px !important;
+}
+
+.admin-shell__brand {
+  min-height: 86px;
+  border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+  background: #0f172a;
+}
+
+.admin-shell__title {
+  color: #ffffff !important;
+  font-size: 17px !important;
+  font-weight: 700;
+}
+
+.admin-shell__title-short {
+  display: none;
+}
+
+.admin-shell__sidebar--collapsed .admin-shell__title-full {
+  display: none;
+}
+
+.admin-shell__sidebar--collapsed .admin-shell__title-short {
+  display: inline;
+}
+
+.admin-shell__subtitle {
+  color: #94a3b8 !important;
+  display: none;
+}
+
+.admin-shell__nav {
+  padding: 14px 12px !important;
+}
+
+.admin-shell__nav-link {
+  min-height: 40px;
+  border-radius: 6px !important;
+  color: #cbd5e1 !important;
+}
+
+.admin-shell__nav-link + .admin-shell__nav-link {
+  margin-top: 3px !important;
+}
+
+.admin-shell__nav-link:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+.admin-shell__nav-link--active {
+  background: #235fd6 !important;
+  color: #ffffff !important;
+  box-shadow: none;
+}
+
+.admin-shell__nav-label {
+  font-size: 14px;
+}
+
+.admin-shell__nav-label--short {
+  display: none;
+}
+
+.admin-shell__sidebar--collapsed .admin-shell__nav-label--full {
+  display: none;
+}
+
+.admin-shell__sidebar--collapsed .admin-shell__nav-label--short {
+  display: inline;
+}
+
+.admin-shell__collapse {
+  height: 36px !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #dbe4f0 !important;
+}
+
+.admin-shell__collapse:hover {
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+}
+
+.admin-shell__main {
+  padding: 20px 24px !important;
+  background: var(--adm-dd-bg);
+}
+
+:where(button, input, select, textarea):focus-visible {
+  outline: none;
+}
+
+@media (max-width: 768px) {
+  .admin-shell__sidebar,
+  .admin-shell__sidebar--collapsed {
+    width: 72px !important;
+  }
+
+  .admin-shell__nav-link {
+    justify-content: center;
+    padding-right: 0 !important;
+    padding-left: 0 !important;
+  }
+
+  .admin-shell__brand {
+    padding-right: 12px !important;
+    padding-left: 12px !important;
+    text-align: center;
+  }
+
+  .admin-shell__title-full,
+  .admin-shell__collapse-label {
+    display: none;
+  }
+
+  .admin-shell__title-short {
+    display: inline;
+  }
+
+  .admin-shell__collapse {
+    justify-content: center;
+    padding-right: 0 !important;
+    padding-left: 0 !important;
+  }
+
+  .admin-shell__nav-label--full {
+    display: none;
+  }
+
+  .admin-shell__nav-label--short {
+    display: inline;
+  }
+
+  .admin-shell__main {
+    padding: 14px !important;
+  }
+}
+
+/* Global sidebar style: keep navigation consistent with dashboard */
+.admin-shell__sidebar,
+.admin-shell__sidebar-scroll,
+.admin-shell__brand {
+  border-color: #eee7dc !important;
+  background: #ffffff !important;
+  color: #101828 !important;
+}
+
+.admin-shell__sidebar {
+  box-shadow: 1px 0 0 rgba(16, 24, 40, 0.03) !important;
+}
+
+.admin-shell__brand {
+  border-bottom-color: #eee7dc !important;
+}
+
+.admin-shell__title,
+.admin-shell__nav-label,
+.admin-shell__collapse {
+  color: #101828 !important;
+}
+
+.admin-shell__nav-link {
+  border-radius: 8px !important;
+  background: transparent !important;
+  color: #24314a !important;
+}
+
+.admin-shell__nav-link:hover {
+  background: #fcfbf8 !important;
+  color: #24314a !important;
+}
+
+.admin-shell__nav-link--active {
+  background: #fbf4e6 !important;
+  color: #7a5421 !important;
+  box-shadow: inset 3px 0 0 #b58a4a !important;
+}
+
+.admin-shell__nav-link--active .admin-shell__nav-label,
+.admin-shell__nav-link:hover .admin-shell__nav-label {
+  color: inherit !important;
+}
+
+.admin-shell__collapse {
+  border-color: #e6e1d8 !important;
+  background: #ffffff !important;
+}
+
+.admin-shell__collapse:hover {
+  border-color: #d8bd7a !important;
+  background: #fbf4e6 !important;
+  color: #7a5421 !important;
 }

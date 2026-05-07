@@ -196,6 +196,14 @@ def get_cached_table_columns_metadata(
     return list(columns)
 
 
+def invalidate_cached_table_columns_metadata(
+    engine: Engine,
+    table_name: str,
+) -> None:
+    cache_key = (get_engine_cache_key(engine), table_name)
+    _TABLE_COLUMNS_METADATA_CACHE.pop(cache_key, None)
+
+
 def is_identifier_string_column(column_name: str) -> bool:
     """
     识别必须以字符串保真的标识类字段。
@@ -458,6 +466,7 @@ def ensure_string_contract_varchar_schema(
     if alter_statements:
         with engine.begin() as conn:
             conn.execute(text(f"ALTER TABLE `{table_name}` " + ", ".join(alter_statements)))
+        invalidate_cached_table_columns_metadata(engine=engine, table_name=table_name)
         logger.info(
             "Enforced VARCHAR schema for string-contract columns: %s",
             {"table_name": table_name, "altered_columns": altered_columns},
@@ -541,6 +550,7 @@ def ensure_dataframe_text_schema(
     if alter_statements:
         with engine.begin() as conn:
             conn.execute(text(f"ALTER TABLE `{table_name}` " + ", ".join(alter_statements)))
+        invalidate_cached_table_columns_metadata(engine=engine, table_name=table_name)
         logger.info(
             "Expanded VARCHAR columns to fit observed DataFrame text lengths: %s",
             {"table_name": table_name, "altered_columns": altered_columns},
@@ -1480,12 +1490,35 @@ def split_lead_tag_flags(value: Any) -> Dict[str, bool]:
         }
 
     tag_upper = raw.upper()
+    invalid_keywords = (
+        "\u65e0\u6548",
+        "\u9a9a\u6270",
+    )
+    duplicate_keywords = (
+        "\u91cd\u5355",
+        "\u91cd\u590d\u63d0\u4ea4",
+        "\u8001\u5ba2",
+    )
+    valid_keywords = (
+        "\u6709\u6548",
+        "\u6709\u610f\u5411",
+    )
+
+    is_invalid = "E-" in tag_upper or any(keyword in raw for keyword in invalid_keywords)
+    is_duplicate = "D-" in tag_upper or any(keyword in raw for keyword in duplicate_keywords)
+    is_valid = (
+        "Y-" in tag_upper
+        or (
+            not is_invalid
+            and any(keyword in raw for keyword in valid_keywords)
+        )
+    )
 
     return {
         "is_new_customer_lead": "A-" in tag_upper,
-        "is_valid_lead": "Y-" in tag_upper,
-        "is_invalid_lead": "E-" in tag_upper,
-        "is_duplicate_lead": "D-" in tag_upper,
+        "is_valid_lead": is_valid,
+        "is_invalid_lead": is_invalid,
+        "is_duplicate_lead": is_duplicate,
     }
 
 

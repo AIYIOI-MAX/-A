@@ -4,10 +4,12 @@ import { ALL_FILTER_VALUE, DEFAULT_SORT_STATE, buildDefaultOverviewFilters } fro
 import { useOverviewMetricSchemes } from './useOverviewMetricSchemes'
 import {
   fetchOverviewMaterialDetail,
+  fetchOverviewFilterOptions,
   fetchOverviewMaterials,
 } from '../services/materialService'
 import type {
   OverviewFilters,
+  OverviewFilterTypeOption,
   OverviewMaterialDetail,
   OverviewMaterialRecord,
   OverviewSortField,
@@ -20,6 +22,11 @@ const KEYWORD_DEBOUNCE_MS = 400
 type DetailQueryFilters = Pick<
   OverviewFilters,
   'startDate' | 'endDate' | 'judgmentDate' | 'selectedType' | 'selectedModule'
+>
+
+type MaterialQueryFilters = Pick<
+  OverviewFilters,
+  'startDate' | 'endDate' | 'judgmentDate' | 'selectedType' | 'selectedModule' | 'keyword'
 >
 
 function useDebouncedValue<T>(value: T, delayMs: number) {
@@ -36,16 +43,6 @@ function useDebouncedValue<T>(value: T, delayMs: number) {
   }, [delayMs, value])
 
   return debouncedValue
-}
-
-function buildDetailFilters(filters: OverviewFilters): DetailQueryFilters {
-  return {
-    startDate: filters.startDate,
-    endDate: filters.endDate,
-    judgmentDate: filters.judgmentDate,
-    selectedType: filters.selectedType || ALL_FILTER_VALUE,
-    selectedModule: filters.selectedModule || ALL_FILTER_VALUE,
-  }
 }
 
 function buildDetailCacheKey(
@@ -78,35 +75,6 @@ function buildFiltersFromSearchParams(searchParams: URLSearchParams): OverviewFi
     selectedType: searchParams.get('selectedType')?.trim() || defaults.selectedType,
     selectedModule: searchParams.get('selectedModule')?.trim() || defaults.selectedModule,
   }
-}
-
-function mergeDimensionOptions(
-  existingOptions: string[],
-  materials: OverviewMaterialRecord[],
-  field: 'typeName' | 'moduleName',
-  selectedValue: string,
-) {
-  const next = new Set(existingOptions)
-
-  if (selectedValue !== ALL_FILTER_VALUE) {
-    next.add(selectedValue)
-  }
-
-  for (const material of materials) {
-    const rawValue = material[field]
-    if (!rawValue) {
-      continue
-    }
-
-    for (const item of rawValue.split(' / ')) {
-      const trimmed = item.trim()
-      if (trimmed) {
-        next.add(trimmed)
-      }
-    }
-  }
-
-  return Array.from(next).sort((left, right) => left.localeCompare(right, 'zh-CN'))
 }
 
 function clampJudgmentDate(value: string, startDate: string, endDate: string) {
@@ -239,14 +207,85 @@ export function useOverviewPage() {
   const [detailLoading, setDetailLoading] = useState(false)
   const [detailErrorMessage, setDetailErrorMessage] = useState<string | null>(null)
   const [detailReloadSeed, setDetailReloadSeed] = useState(0)
-  const [knownTypeOptions, setKnownTypeOptions] = useState<string[]>([])
-  const [knownModuleOptions, setKnownModuleOptions] = useState<string[]>([])
+  const [filterTypeOptions, setFilterTypeOptions] = useState<OverviewFilterTypeOption[]>([])
   const [reloadSeed, setReloadSeed] = useState(0)
   const [currentPage, setCurrentPage] = useState(1)
   const detailCacheRef = useRef<Map<string, OverviewMaterialDetail>>(new Map())
   const autoOpenedMaterialKeyRef = useRef<string | null>(null)
 
   const debouncedKeyword = useDebouncedValue(filters.keyword, KEYWORD_DEBOUNCE_MS)
+  const materialRequestFilters = useMemo(
+    (): MaterialQueryFilters => ({
+      startDate: filters.startDate,
+      endDate: filters.endDate,
+      judgmentDate: filters.judgmentDate,
+      selectedType: filters.selectedType,
+      selectedModule: filters.selectedModule,
+      keyword: debouncedKeyword,
+    }),
+    [
+      debouncedKeyword,
+      filters.endDate,
+      filters.judgmentDate,
+      filters.selectedModule,
+      filters.selectedType,
+      filters.startDate,
+    ],
+  )
+  const detailFilters = useMemo(
+    (): DetailQueryFilters => ({
+      startDate: filters.startDate,
+      endDate: filters.endDate,
+      judgmentDate: filters.judgmentDate,
+      selectedType: filters.selectedType || ALL_FILTER_VALUE,
+      selectedModule: filters.selectedModule || ALL_FILTER_VALUE,
+    }),
+    [
+      filters.endDate,
+      filters.judgmentDate,
+      filters.selectedModule,
+      filters.selectedType,
+      filters.startDate,
+    ],
+  )
+  const detailFiltersKey = [
+    detailFilters.startDate,
+    detailFilters.endDate,
+    detailFilters.judgmentDate,
+    detailFilters.selectedType,
+    detailFilters.selectedModule,
+  ].join('|')
+
+  useEffect(() => {
+    let isActive = true
+
+    async function loadFilterOptions() {
+      try {
+        const response = await fetchOverviewFilterOptions({
+          startDate: filters.startDate,
+          endDate: filters.endDate,
+        })
+
+        if (!isActive) {
+          return
+        }
+
+        setFilterTypeOptions(response)
+      } catch {
+        if (!isActive) {
+          return
+        }
+
+        setFilterTypeOptions([])
+      }
+    }
+
+    void loadFilterOptions()
+
+    return () => {
+      isActive = false
+    }
+  }, [filters.endDate, filters.startDate])
 
   useEffect(() => {
     setFilters((current) => ({
@@ -254,6 +293,48 @@ export function useOverviewPage() {
       ...urlDrivenFilters,
     }))
   }, [urlDrivenFilters])
+
+  useEffect(() => {
+    if (filterTypeOptions.length === 0) {
+      return
+    }
+
+    const fallbackTypeOption = filterTypeOptions[0]
+    const activeTypeOption =
+      filterTypeOptions.find((item) => item.value === filters.selectedType)
+      ?? fallbackTypeOption
+
+    if (!activeTypeOption) {
+      return
+    }
+
+    if (activeTypeOption.value !== filters.selectedType) {
+      setFilters((current) => ({
+        ...current,
+        selectedType: activeTypeOption.value,
+        selectedModule: ALL_FILTER_VALUE,
+      }))
+      return
+    }
+
+    if (activeTypeOption.value === ALL_FILTER_VALUE) {
+      if (filters.selectedModule !== ALL_FILTER_VALUE) {
+        setFilters((current) => ({
+          ...current,
+          selectedModule: ALL_FILTER_VALUE,
+        }))
+      }
+      return
+    }
+
+    const validModuleValues = new Set(activeTypeOption.modules.map((item) => item.value))
+    if (!validModuleValues.has(filters.selectedModule)) {
+      setFilters((current) => ({
+        ...current,
+        selectedModule: ALL_FILTER_VALUE,
+      }))
+    }
+  }, [filterTypeOptions, filters.selectedModule, filters.selectedType])
 
   useEffect(() => {
     let isActive = true
@@ -265,22 +346,13 @@ export function useOverviewPage() {
       setErrorMessage(null)
 
       try {
-        const response = await fetchOverviewMaterials({
-          ...filters,
-          keyword: debouncedKeyword,
-        })
+        const response = await fetchOverviewMaterials(materialRequestFilters)
 
         if (!isActive) {
           return
         }
 
         setMaterialRows(response)
-        setKnownTypeOptions((current) =>
-          mergeDimensionOptions(current, response, 'typeName', filters.selectedType),
-        )
-        setKnownModuleOptions((current) =>
-          mergeDimensionOptions(current, response, 'moduleName', filters.selectedModule),
-        )
       } catch (error) {
         if (!isActive) {
           return
@@ -302,15 +374,7 @@ export function useOverviewPage() {
     return () => {
       isActive = false
     }
-  }, [
-    debouncedKeyword,
-    filters.endDate,
-    filters.judgmentDate,
-    filters.selectedModule,
-    filters.selectedType,
-    filters.startDate,
-    reloadSeed,
-  ])
+  }, [materialRequestFilters, reloadSeed])
 
   useEffect(() => {
     if (!selectedCanonicalMaterialName) {
@@ -318,7 +382,6 @@ export function useOverviewPage() {
     }
 
     const canonicalMaterialName = selectedCanonicalMaterialName
-    const detailFilters = buildDetailFilters(filters)
     const cacheKey = buildDetailCacheKey(detailFilters, canonicalMaterialName)
     const cachedDetail = detailCacheRef.current.get(cacheKey)
 
@@ -368,15 +431,7 @@ export function useOverviewPage() {
     return () => {
       isActive = false
     }
-  }, [
-    detailReloadSeed,
-    filters.endDate,
-    filters.judgmentDate,
-    filters.selectedModule,
-    filters.selectedType,
-    filters.startDate,
-    selectedCanonicalMaterialName,
-  ])
+  }, [detailFilters, detailReloadSeed, selectedCanonicalMaterialName])
 
   const filteredMaterials = useMemo(
     () =>
@@ -421,24 +476,45 @@ export function useOverviewPage() {
       (item) => item.canonicalMaterialName === selectedCanonicalMaterialName,
     ) ?? null
 
+  const activeTypeOption = useMemo(
+    () =>
+      filterTypeOptions.find((item) => item.value === filters.selectedType)
+      ?? filterTypeOptions[0]
+      ?? null,
+    [filterTypeOptions, filters.selectedType],
+  )
+
   const typeOptions = useMemo(
-    () => [ALL_FILTER_VALUE, ...knownTypeOptions],
-    [knownTypeOptions],
+    () =>
+      filterTypeOptions.length > 0
+        ? filterTypeOptions.map((item) => item.value)
+        : [ALL_FILTER_VALUE],
+    [filterTypeOptions],
   )
 
   const moduleOptions = useMemo(
-    () => [ALL_FILTER_VALUE, ...knownModuleOptions],
-    [knownModuleOptions],
+    () => activeTypeOption?.modules.map((item) => item.value) ?? [ALL_FILTER_VALUE],
+    [activeTypeOption],
   )
 
   function updateFilter<Key extends keyof OverviewFilters>(
     key: Key,
     value: OverviewFilters[Key],
   ) {
-    setFilters((current) => ({
-      ...current,
-      [key]: value,
-    }))
+    setFilters((current) => {
+      if (key === 'selectedType') {
+        return {
+          ...current,
+          selectedType: value as OverviewFilters['selectedType'],
+          selectedModule: ALL_FILTER_VALUE,
+        }
+      }
+
+      return {
+        ...current,
+        [key]: value,
+      }
+    })
   }
 
   function updateDateRange(value: { startDate: string; endDate: string }) {
@@ -446,18 +522,7 @@ export function useOverviewPage() {
       ...current,
       startDate: value.startDate,
       endDate: value.endDate,
-      judgmentDate: clampJudgmentDate(
-        current.judgmentDate || value.endDate,
-        value.startDate,
-        value.endDate,
-      ),
-    }))
-  }
-
-  function updateJudgmentDate(value: string) {
-    setFilters((current) => ({
-      ...current,
-      judgmentDate: clampJudgmentDate(value, current.startDate, current.endDate),
+      judgmentDate: value.endDate,
     }))
   }
 
@@ -476,7 +541,6 @@ export function useOverviewPage() {
       return
     }
 
-    const detailFilters = buildDetailFilters(filters)
     const cacheKey = buildDetailCacheKey(detailFilters, nextValue)
     const cachedDetail = detailCacheRef.current.get(cacheKey) ?? null
 
@@ -515,27 +579,22 @@ export function useOverviewPage() {
       return
     }
 
-    const autoOpenKey = [
-      requestedMaterialFromUrl,
-      filters.startDate,
-      filters.endDate,
-      filters.judgmentDate,
-      filters.selectedType,
-      filters.selectedModule,
-    ].join('|')
+    const autoOpenKey = `${requestedMaterialFromUrl}|${detailFiltersKey}`
     if (autoOpenedMaterialKeyRef.current === autoOpenKey) {
       return
     }
 
     autoOpenedMaterialKeyRef.current = autoOpenKey
-    openDetail(target.canonicalMaterialName)
+    const cacheKey = buildDetailCacheKey(detailFilters, target.canonicalMaterialName)
+    const cachedDetail = detailCacheRef.current.get(cacheKey) ?? null
+    setSelectedCanonicalMaterialName(target.canonicalMaterialName)
+    setMaterialDetail(cachedDetail)
+    setDetailErrorMessage(null)
+    setDetailLoading(cachedDetail === null)
   }, [
+    detailFilters,
+    detailFiltersKey,
     errorMessage,
-    filters.endDate,
-    filters.judgmentDate,
-    filters.selectedModule,
-    filters.selectedType,
-    filters.startDate,
     loading,
     materialRows,
     requestedMaterialFromUrl,
@@ -553,7 +612,6 @@ export function useOverviewPage() {
       return
     }
 
-    const detailFilters = buildDetailFilters(filters)
     const cacheKey = buildDetailCacheKey(detailFilters, selectedCanonicalMaterialName)
     detailCacheRef.current.delete(cacheKey)
     setMaterialDetail(null)
@@ -608,7 +666,6 @@ export function useOverviewPage() {
     moduleOptions,
     updateFilter,
     updateDateRange,
-    updateJudgmentDate,
     updateSort,
     applyMetricScheme,
     applyTemporaryMetricScheme,

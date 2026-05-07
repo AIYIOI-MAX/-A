@@ -1,0 +1,963 @@
+.kpi-targets-page {
+  --kpi-text: #172033;
+  --kpi-muted: #5b6678;
+  --kpi-border: #dde3ea;
+  --kpi-border-soft: #e7ebf1;
+  --kpi-primary: #365fd6;
+  --kpi-primary-hover: #2f54c7;
+  --kpi-success: #3d7a68;
+  --kpi-warning: #a8762b;
+  --kpi-risk: #b05f7a;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--kpi-text);
+}
+
+.kpi-targets-page .kpi-progress-hero,
+.kpi-targets-page .kpi-progress-toolbar,
+.kpi-targets-page .kpi-progress-panel {
+  border: 1px solid var(--kpi-border);
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.05);
+}
+
+.kpi-targets-page .kpi-progress-hero,
+.kpi-targets-page .kpi-progress-toolbar,
+.kpi-targets-page .kpi-progress-panel {
+  padding: 20px 24px;
+}
+
+.kpi-targets-page .kpi-progress-hero__body,
+.kpi-targets-page .kpi-progress-panel__header,
+.kpi-targets-page .kpi-progress-toolbar__inline,
+.kpi-targets-page .kpi-progress-toolbar__actions,
+.kpi-targets-page .kpi-progress-summary,
+.kpi-targets-page .kpi-progress-hero__aside {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.kpi-targets-page .kpi-progress-hero__body,
+.kpi-targets-page .kpi-progress-panel__header {
+  justify-content: space-between;
+}
+
+.kpi-targets-page .kpi-progress-hero__eyebrow {
+  color: var(--kpi-primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.kpi-targets-page .kpi-progress-hero__title,
+.kpi-targets-page .kpi-progress-panel__title {
+  margin: 6px 0 0;
+  color: var(--kpi-text);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.kpi-targets-page .kpi-progress-hero__desc,
+.kpi-targets-page .kpi-progress-panel__desc,
+.kpi-targets-page .kpi-progress-toolbar__label,
+.kpi-targets-page .kpi-progress-state,
+.kpi-targets-page .kpi-progress-summary,
+.kpi-targets-page .kpi-progress-target-scope-secondary {
+  color: var(--kpi-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.kpi-targets-page .kpi-progress-hero__summary {
+  min-width: 180px;
+  padding: 14px 16px;
+  border: 1px solid var(--kpi-border-soft);
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.kpi-targets-page .kpi-progress-hero__summary-label {
+  display: block;
+  color: var(--kpi-muted);
+  font-size: 12px;
+}
+
+.kpi-targets-page .kpi-progress-hero__summary-value {
+  display: block;
+  margin-top: 6px;
+  color: var(--kpi-text);
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.kpi-targets-page .kpi-progress-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.kpi-targets-page .kpi-progress-toolbar__inline,
+.kpi-targets-page .kpi-progress-toolbar__grid {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.8fr) minmax(180px, 1fr) minmax(180px, 1fr) auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.kpi-targets-page .kpi-progress-toolbar__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.kpi-targets-page .kpi-progress-toolbar__actions {
+  justify-content: flex-end;
+}
+
+.kpi-targets-page .kpi-progress-input,
+.kpi-targets-page .kpi-progress-filter-select__trigger,
+.kpi-targets-page .kpi-progress-month-picker__trigger,
+.kpi-targets-page .kpi-progress-primary-button,
+.kpi-targets-page .kpi-progress-secondary-button {
+  min-height: 40px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+}
+
+.kpi-targets-page .kpi-progress-input,
+.kpi-targets-page .kpi-progress-filter-select__trigger,
+.kpi-targets-page .kpi-progress-month-picker__trigger {
+  width: 100%;
+  border: 1px solid var(--kpi-border);
+  background: #ffffff;
+  color: var(--kpi-text);
+}
+
+.kpi-targets-page .kpi-progress-input {
+  padding: 0 12px;
+}
+
+.kpi-targets-page .kpi-progress-filter-select,
+.kpi-targets-page .kpi-progress-month-picker {
+  position: relative;
+}
+
+.kpi-targets-page .kpi-progress-filter-select__trigger,
+.kpi-targets-page .kpi-progress-month-picker__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 12px;
+  cursor: pointer;
+}
+
+.kpi-targets-page .kpi-progress-filter-select__arrow {
+  color: var(--kpi-muted);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.kpi-targets-page .kpi-progress-month-picker__icon {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  color: var(--kpi-muted);
+}
+
+.kpi-targets-page .kpi-progress-month-picker__svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+.kpi-targets-page .kpi-progress-input:focus,
+.kpi-targets-page .kpi-progress-filter-select__trigger:focus-visible,
+.kpi-targets-page .kpi-progress-month-picker__trigger:focus-visible {
+  border-color: var(--kpi-primary);
+  box-shadow: 0 0 0 3px rgba(54, 95, 214, 0.14);
+  outline: none;
+}
+
+.kpi-targets-page .kpi-progress-filter-select__menu,
+.kpi-targets-page .kpi-progress-month-picker__popover {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 100%;
+  border: 1px solid var(--kpi-border);
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 16px 38px rgba(15, 23, 42, 0.12);
+}
+
+.kpi-targets-page .kpi-progress-filter-select__menu {
+  max-height: 260px;
+  overflow: auto;
+  padding: 6px;
+}
+
+.kpi-targets-page .kpi-progress-filter-select__option,
+.kpi-targets-page .kpi-progress-month-picker__month {
+  border-radius: 6px;
+  color: var(--kpi-text);
+}
+
+.kpi-targets-page .kpi-progress-filter-select__option:hover,
+.kpi-targets-page .kpi-progress-filter-select__option.is-active,
+.kpi-targets-page .kpi-progress-month-picker__month:hover,
+.kpi-targets-page .kpi-progress-month-picker__month.is-active {
+  background: #e8eeff;
+  color: var(--kpi-primary);
+}
+
+.kpi-targets-page .kpi-progress-primary-button,
+.kpi-targets-page .kpi-progress-secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  font-weight: 600;
+}
+
+.kpi-targets-page .kpi-progress-primary-button {
+  border-color: var(--kpi-primary);
+  background: var(--kpi-primary);
+  color: #ffffff;
+}
+
+.kpi-targets-page .kpi-progress-primary-button:hover:not(:disabled) {
+  border-color: var(--kpi-primary-hover);
+  background: var(--kpi-primary-hover);
+}
+
+.kpi-targets-page .kpi-progress-secondary-button {
+  border-color: var(--kpi-border);
+  background: #f8fafc;
+  color: var(--kpi-text);
+}
+
+.kpi-targets-page .kpi-progress-secondary-button:hover:not(:disabled) {
+  background: #eef3fb;
+}
+
+.kpi-targets-page .kpi-progress-primary-button:disabled,
+.kpi-targets-page .kpi-progress-secondary-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.kpi-targets-page .kpi-progress-scope {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.kpi-targets-page .kpi-progress-scope__tag,
+.kpi-targets-page .kpi-progress-summary span {
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #f8fafc;
+  color: var(--kpi-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.kpi-targets-page .kpi-progress-table-shell {
+  overflow: auto;
+  border: 1px solid var(--kpi-border);
+  border-radius: 8px;
+}
+
+.kpi-targets-page .kpi-progress-table {
+  width: 100%;
+  min-width: 860px;
+  border-collapse: collapse;
+  background: #ffffff;
+}
+
+.kpi-targets-page .kpi-progress-table th,
+.kpi-targets-page .kpi-progress-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--kpi-border-soft);
+  text-align: left;
+  vertical-align: top;
+  font-size: 13px;
+}
+
+.kpi-targets-page .kpi-progress-table th {
+  position: sticky;
+  top: 0;
+  background: #f8fafc;
+  color: var(--kpi-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.kpi-targets-page .kpi-progress-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.kpi-targets-page .kpi-progress-target-scope-primary {
+  color: var(--kpi-text);
+  font-weight: 700;
+}
+
+.kpi-targets-page .kpi-progress-form-error {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(176, 95, 122, 0.1);
+  color: var(--kpi-risk);
+  font-size: 13px;
+}
+
+@media (max-width: 1100px) {
+  .kpi-targets-page .kpi-progress-hero__body,
+  .kpi-targets-page .kpi-progress-panel__header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .kpi-targets-page .kpi-progress-toolbar__inline,
+  .kpi-targets-page .kpi-progress-toolbar__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kpi-targets-page .kpi-progress-toolbar__actions {
+    justify-content: flex-start;
+  }
+}
+
+/* Inspection compact pass */
+.kpi-targets-page {
+  gap: 12px;
+}
+
+.kpi-targets-page .kpi-progress-hero,
+.kpi-targets-page .kpi-progress-toolbar,
+.kpi-targets-page .kpi-progress-panel {
+  padding: 16px 18px;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.045);
+}
+
+.kpi-targets-page .kpi-progress-hero__title,
+.kpi-targets-page .kpi-progress-panel__title {
+  font-size: 22px;
+  line-height: 1.15;
+}
+
+.kpi-targets-page .kpi-progress-hero__desc {
+  line-height: 1.45;
+}
+
+.kpi-targets-page .kpi-progress-hero__summary {
+  min-width: 156px;
+  padding: 10px 12px;
+}
+
+.kpi-targets-page .kpi-progress-hero__summary-value {
+  margin-top: 4px;
+  font-size: 18px;
+}
+
+.kpi-targets-page .kpi-progress-toolbar {
+  gap: 10px;
+}
+
+.kpi-targets-page .kpi-progress-toolbar__inline,
+.kpi-targets-page .kpi-progress-toolbar__grid {
+  gap: 10px;
+}
+
+.kpi-targets-page .kpi-progress-input,
+.kpi-targets-page .kpi-progress-filter-select__trigger,
+.kpi-targets-page .kpi-progress-month-picker__trigger,
+.kpi-targets-page .kpi-progress-primary-button,
+.kpi-targets-page .kpi-progress-secondary-button {
+  min-height: 36px;
+}
+
+.kpi-targets-page .kpi-progress-input {
+  padding: 0 10px;
+}
+
+.kpi-targets-page .kpi-progress-scope__tag,
+.kpi-targets-page .kpi-progress-summary span {
+  padding: 4px 8px;
+}
+
+.kpi-targets-page .kpi-progress-table th,
+.kpi-targets-page .kpi-progress-table td {
+  padding: 9px 11px;
+}
+
+.kpi-targets-page .kpi-progress-state {
+  min-height: 140px;
+  padding: 24px 18px;
+}
+
+.kpi-targets-page .kpi-progress-month-picker__popover {
+  top: calc(100% + 6px);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
+}
+
+.kpi-targets-page .kpi-progress-month-picker__header {
+  padding: 8px;
+}
+
+.kpi-targets-page .kpi-progress-month-picker__grid {
+  gap: 4px;
+  padding: 8px;
+}
+
+/* P-11 token pass and audit fixes */
+.kpi-targets-page {
+  --kpi-text: var(--adm-dd-text);
+  --kpi-muted: var(--adm-dd-text-muted);
+  --kpi-border: var(--adm-dd-border);
+  --kpi-border-soft: var(--adm-dd-border-soft);
+  --kpi-primary: var(--adm-dd-primary);
+  --kpi-primary-hover: var(--adm-dd-primary-hover);
+  --kpi-success: var(--adm-dd-success);
+  --kpi-warning: var(--adm-dd-warning);
+  --kpi-risk: var(--adm-dd-risk);
+  gap: var(--adm-dd-page-gap);
+}
+
+.kpi-targets-page .kpi-progress-hero,
+.kpi-targets-page .kpi-progress-toolbar,
+.kpi-targets-page .kpi-progress-panel,
+.kpi-targets-page .kpi-progress-table-shell {
+  border-color: var(--adm-dd-border);
+  border-radius: var(--adm-dd-radius);
+  background: var(--adm-dd-surface);
+  box-shadow: var(--adm-dd-shadow-card);
+}
+
+.kpi-targets-page .kpi-progress-hero,
+.kpi-targets-page .kpi-progress-toolbar {
+  padding: var(--adm-dd-card-padding);
+}
+
+.kpi-targets-page .kpi-progress-panel {
+  padding: var(--adm-dd-panel-padding);
+}
+
+.kpi-targets-page .kpi-progress-input,
+.kpi-targets-page .kpi-progress-filter-select__trigger,
+.kpi-targets-page .kpi-progress-month-picker__trigger,
+.kpi-targets-page .kpi-progress-primary-button,
+.kpi-targets-page .kpi-progress-secondary-button {
+  min-height: var(--adm-dd-control-height);
+  border-radius: var(--adm-dd-radius);
+}
+
+.kpi-targets-page .kpi-progress-filter-select,
+.kpi-targets-page .kpi-progress-month-picker {
+  position: relative;
+}
+
+.kpi-targets-page .kpi-progress-filter-select__menu,
+.kpi-targets-page .kpi-progress-month-picker__popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: max(100%, 240px);
+  min-width: 100%;
+  max-width: min(360px, calc(100vw - 24px));
+  padding: 6px;
+  border: 1px solid var(--adm-dd-border);
+  border-radius: var(--adm-dd-radius);
+  background: var(--adm-dd-surface);
+  box-shadow: var(--adm-dd-shadow-popover);
+}
+
+.kpi-targets-page .kpi-progress-filter-select__option {
+  display: block;
+  width: 100%;
+  min-height: 32px;
+  padding: 6px 8px;
+  border-radius: var(--adm-dd-radius-inner);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.kpi-targets-page .kpi-progress-filter-select__option:hover,
+.kpi-targets-page .kpi-progress-filter-select__option.is-active,
+.kpi-targets-page .kpi-progress-month-picker__month:hover,
+.kpi-targets-page .kpi-progress-month-picker__month.is-active {
+  background: var(--adm-dd-active);
+  color: var(--adm-dd-primary);
+}
+
+.kpi-targets-page .kpi-progress-table {
+  min-width: 760px;
+}
+
+.kpi-targets-page .kpi-progress-table th,
+.kpi-targets-page .kpi-progress-table td {
+  padding: var(--adm-dd-cell-padding);
+}
+
+.kpi-targets-page .kpi-progress-state {
+  min-height: 108px;
+  padding: 20px 16px;
+}
+
+/* P-10 Studio Inputs final alignment */
+.kpi-targets-page {
+  --kpi-text: #172033;
+  --kpi-muted: #4e5f7a;
+  --kpi-border: #d8e0ec;
+  --kpi-border-soft: #e7edf5;
+  --kpi-primary: #176bff;
+  --kpi-primary-hover: #0f56d9;
+  --kpi-focus: #2b7fff;
+  --kpi-success: #12a170;
+  --kpi-warning: #f59e0b;
+  --kpi-risk: #e5484d;
+  --adm-dd-bg: #f3f7fc;
+  --adm-dd-surface: #ffffff;
+  --adm-dd-surface-subtle: #f7faff;
+  --adm-dd-border: #d8e0ec;
+  --adm-dd-border-soft: #e7edf5;
+  --adm-dd-text: #172033;
+  --adm-dd-text-muted: #4e5f7a;
+  --adm-dd-primary: #176bff;
+  --adm-dd-primary-hover: #0f56d9;
+  --adm-dd-success: #12a170;
+  --adm-dd-warning: #f59e0b;
+  --adm-dd-risk: #e5484d;
+  --adm-dd-active: rgba(23, 107, 255, 0.1);
+  --adm-dd-radius: 8px;
+  --adm-dd-radius-inner: 6px;
+  --adm-dd-page-gap: 12px;
+  --adm-dd-card-padding: 14px 16px;
+  --adm-dd-panel-padding: 14px 16px;
+  --adm-dd-control-height: 34px;
+  --adm-dd-cell-padding: 8px 10px;
+  --adm-dd-shadow-card: 0 6px 16px rgba(23, 32, 51, 0.04);
+  --adm-dd-shadow-popover: 0 12px 28px rgba(23, 32, 51, 0.12);
+  background: #f3f7fc;
+  color: #172033;
+  letter-spacing: 0;
+}
+
+.kpi-targets-page :where(*) {
+  letter-spacing: 0;
+}
+
+.kpi-targets-page .kpi-progress-hero,
+.kpi-targets-page .kpi-progress-toolbar,
+.kpi-targets-page .kpi-progress-panel,
+.kpi-targets-page .kpi-progress-table-shell {
+  border-color: #d8e0ec;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 6px 16px rgba(23, 32, 51, 0.04);
+}
+
+.kpi-targets-page .kpi-progress-hero,
+.kpi-targets-page .kpi-progress-toolbar,
+.kpi-targets-page .kpi-progress-panel {
+  padding: 14px 16px;
+}
+
+.kpi-targets-page .kpi-progress-scope__tag,
+.kpi-targets-page .kpi-progress-summary span {
+  border-color: #e7edf5;
+  border-radius: 8px;
+  background: #f7faff;
+}
+
+.kpi-targets-page .kpi-progress-hero__summary {
+  border-color: #e7edf5;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.kpi-targets-page .kpi-progress-hero__eyebrow,
+.kpi-targets-page .kpi-progress-hero__desc,
+.kpi-targets-page .kpi-progress-panel__desc,
+.kpi-targets-page .kpi-progress-toolbar__label,
+.kpi-targets-page .kpi-progress-state,
+.kpi-targets-page .kpi-progress-summary,
+.kpi-targets-page .kpi-progress-target-scope-secondary,
+.kpi-targets-page .kpi-progress-hero__summary-label {
+  color: #4e5f7a;
+}
+
+.kpi-targets-page .kpi-progress-hero__eyebrow {
+  letter-spacing: 0;
+}
+
+.kpi-targets-page .kpi-progress-hero__title,
+.kpi-targets-page .kpi-progress-panel__title,
+.kpi-targets-page .kpi-progress-hero__summary-value,
+.kpi-targets-page .kpi-progress-target-scope-primary {
+  color: #172033;
+}
+
+.kpi-targets-page .kpi-progress-input,
+.kpi-targets-page .kpi-progress-filter-select__trigger,
+.kpi-targets-page .kpi-progress-month-picker__trigger,
+.kpi-targets-page .kpi-progress-primary-button,
+.kpi-targets-page .kpi-progress-secondary-button {
+  min-height: 34px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.kpi-targets-page .kpi-progress-input,
+.kpi-targets-page .kpi-progress-filter-select__trigger,
+.kpi-targets-page .kpi-progress-month-picker__trigger {
+  border-color: #d8e0ec;
+  background: #ffffff;
+  color: #172033;
+}
+
+.kpi-targets-page .kpi-progress-input:focus,
+.kpi-targets-page .kpi-progress-filter-select__trigger:focus-visible,
+.kpi-targets-page .kpi-progress-month-picker__trigger:focus-visible,
+.kpi-targets-page .kpi-progress-primary-button:focus-visible,
+.kpi-targets-page .kpi-progress-secondary-button:focus-visible {
+  border-color: #2b7fff;
+  box-shadow: 0 0 0 3px rgba(43, 127, 255, 0.18);
+  outline: none;
+}
+
+.kpi-targets-page .kpi-progress-primary-button {
+  border-color: #176bff;
+  background: #176bff;
+  color: #ffffff;
+}
+
+.kpi-targets-page .kpi-progress-primary-button:hover:not(:disabled) {
+  border-color: #0f56d9;
+  background: #0f56d9;
+}
+
+.kpi-targets-page .kpi-progress-secondary-button {
+  border-color: #d8e0ec;
+  background: #ffffff;
+  color: #172033;
+}
+
+.kpi-targets-page .kpi-progress-secondary-button:hover:not(:disabled),
+.kpi-targets-page .kpi-progress-filter-select__option:hover,
+.kpi-targets-page .kpi-progress-filter-select__option.is-active,
+.kpi-targets-page .kpi-progress-month-picker__month:hover,
+.kpi-targets-page .kpi-progress-month-picker__month.is-active {
+  background: rgba(23, 107, 255, 0.1);
+  color: #176bff;
+}
+
+.kpi-targets-page .kpi-progress-filter-select__menu,
+.kpi-targets-page .kpi-progress-month-picker__popover {
+  border-color: #d8e0ec;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 12px 28px rgba(23, 32, 51, 0.12);
+}
+
+.kpi-targets-page .kpi-progress-table {
+  background: #ffffff;
+}
+
+.kpi-targets-page .kpi-progress-table th,
+.kpi-targets-page .kpi-progress-table td {
+  padding: 8px 10px;
+  border-bottom-color: #e7edf5;
+  color: #172033;
+}
+
+.kpi-targets-page .kpi-progress-table th {
+  background: #f7faff;
+  color: #4e5f7a;
+}
+
+.kpi-targets-page .kpi-progress-form-error {
+  background: rgba(229, 72, 77, 0.1);
+  color: #e5484d;
+}
+
+/* professional backend refresh */
+.kpi-targets-page.kpi-progress-page {
+  --backend-bg: #f4f6f9;
+  --backend-surface: #ffffff;
+  --backend-surface-subtle: #f8fafc;
+  --backend-border: #d9e1ea;
+  --backend-border-soft: #e8edf3;
+  --backend-text: #172033;
+  --backend-muted: #5b6678;
+  --backend-primary: #1f6feb;
+  --backend-primary-hover: #1857c7;
+  --backend-danger: #c2413d;
+  --backend-radius: 6px;
+  --backend-focus: 0 0 0 3px rgba(31, 111, 235, 0.16);
+  background: var(--backend-bg);
+  color: var(--backend-text);
+  gap: 12px;
+}
+
+.kpi-targets-page.kpi-progress-page :where(*) {
+  box-sizing: border-box;
+  letter-spacing: 0;
+}
+
+.kpi-targets-page .kpi-progress-hero {
+  padding: 4px 0 12px;
+  border: 0;
+  border-bottom: 1px solid var(--backend-border);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.kpi-targets-page .kpi-progress-hero__eyebrow {
+  color: var(--backend-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.kpi-targets-page .kpi-progress-hero__title {
+  margin: 2px 0 4px;
+  color: var(--backend-text);
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.kpi-targets-page .kpi-progress-hero__desc {
+  max-width: 840px;
+  color: var(--backend-muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.kpi-targets-page .kpi-progress-toolbar,
+.kpi-targets-page .kpi-progress-panel,
+.kpi-targets-page .kpi-progress-table-shell,
+.kpi-targets-page .kpi-progress-hero__summary {
+  border: 1px solid var(--backend-border);
+  border-radius: var(--backend-radius);
+  background: var(--backend-surface);
+  box-shadow: none;
+}
+
+.kpi-targets-page .kpi-progress-toolbar,
+.kpi-targets-page .kpi-progress-panel {
+  padding: 12px;
+}
+
+.kpi-targets-page .kpi-progress-hero__summary {
+  min-width: 160px;
+  padding: 10px 12px;
+}
+
+.kpi-targets-page .kpi-progress-toolbar {
+  gap: 10px;
+}
+
+.kpi-targets-page .kpi-progress-toolbar__inline,
+.kpi-targets-page .kpi-progress-toolbar__grid,
+.kpi-targets-page .kpi-progress-panel__header,
+.kpi-targets-page .kpi-progress-summary,
+.kpi-targets-page .kpi-progress-scope {
+  gap: 8px;
+}
+
+.kpi-targets-page .kpi-progress-toolbar__label,
+.kpi-targets-page .kpi-progress-panel__desc,
+.kpi-targets-page .kpi-progress-state,
+.kpi-targets-page .kpi-progress-summary,
+.kpi-targets-page .kpi-progress-target-scope-secondary,
+.kpi-targets-page .kpi-progress-hero__summary-label {
+  color: var(--backend-muted);
+}
+
+.kpi-targets-page .kpi-progress-panel__title,
+.kpi-targets-page .kpi-progress-hero__summary-value,
+.kpi-targets-page .kpi-progress-target-scope-primary {
+  color: var(--backend-text);
+}
+
+.kpi-targets-page .kpi-progress-input,
+.kpi-targets-page .kpi-progress-filter-select__trigger,
+.kpi-targets-page .kpi-progress-month-picker__trigger,
+.kpi-targets-page .kpi-progress-primary-button,
+.kpi-targets-page .kpi-progress-secondary-button {
+  min-height: 34px;
+  border-radius: var(--backend-radius);
+  font-size: 13px;
+}
+
+.kpi-targets-page .kpi-progress-input,
+.kpi-targets-page .kpi-progress-filter-select__trigger,
+.kpi-targets-page .kpi-progress-month-picker__trigger {
+  border: 1px solid var(--backend-border);
+  background: var(--backend-surface);
+  color: var(--backend-text);
+}
+
+.kpi-targets-page .kpi-progress-input:focus,
+.kpi-targets-page .kpi-progress-filter-select__trigger:focus-visible,
+.kpi-targets-page .kpi-progress-month-picker__trigger:focus-visible,
+.kpi-targets-page .kpi-progress-primary-button:focus-visible,
+.kpi-targets-page .kpi-progress-secondary-button:focus-visible {
+  border-color: var(--backend-primary);
+  box-shadow: var(--backend-focus);
+  outline: none;
+}
+
+.kpi-targets-page .kpi-progress-primary-button,
+.kpi-targets-page .kpi-progress-secondary-button {
+  padding: 0 12px;
+  box-shadow: none;
+  font-weight: 600;
+}
+
+.kpi-targets-page .kpi-progress-primary-button {
+  border-color: var(--backend-primary);
+  background: var(--backend-primary);
+  color: #ffffff;
+}
+
+.kpi-targets-page .kpi-progress-primary-button:hover:not(:disabled) {
+  border-color: var(--backend-primary-hover);
+  background: var(--backend-primary-hover);
+}
+
+.kpi-targets-page .kpi-progress-secondary-button {
+  border-color: var(--backend-border);
+  background: var(--backend-surface);
+  color: var(--backend-text);
+}
+
+.kpi-targets-page .kpi-progress-secondary-button:hover:not(:disabled) {
+  border-color: var(--backend-primary);
+  background: #eef5ff;
+  color: var(--backend-primary);
+}
+
+.kpi-targets-page .kpi-progress-scope__tag,
+.kpi-targets-page .kpi-progress-summary span {
+  min-height: 24px;
+  padding: 0 8px;
+  border: 1px solid var(--backend-border-soft);
+  border-radius: var(--backend-radius);
+  background: var(--backend-surface-subtle);
+  color: var(--backend-muted);
+}
+
+.kpi-targets-page .kpi-progress-table {
+  min-width: 760px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--backend-surface);
+}
+
+.kpi-targets-page .kpi-progress-table th,
+.kpi-targets-page .kpi-progress-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--backend-border-soft);
+  color: var(--backend-text);
+  font-size: 13px;
+  line-height: 1.45;
+  vertical-align: middle;
+}
+
+.kpi-targets-page .kpi-progress-table th {
+  background: var(--backend-surface-subtle);
+  color: var(--backend-muted);
+  font-size: 12px;
+}
+
+.kpi-targets-page .kpi-progress-table tbody tr:hover td {
+  background: #fbfdff;
+}
+
+.kpi-targets-page .kpi-progress-filter-select__menu,
+.kpi-targets-page .kpi-progress-month-picker__popover {
+  border-color: var(--backend-border);
+  border-radius: var(--backend-radius);
+  background: var(--backend-surface);
+  box-shadow: 0 10px 24px rgba(23, 32, 51, 0.12);
+}
+
+.kpi-targets-page .kpi-progress-filter-select__option:hover,
+.kpi-targets-page .kpi-progress-filter-select__option.is-active,
+.kpi-targets-page .kpi-progress-filter-select__option.is-selected,
+.kpi-targets-page .kpi-progress-month-picker__month:hover,
+.kpi-targets-page .kpi-progress-month-picker__month.is-active,
+.kpi-targets-page .kpi-progress-month-picker__month.is-selected {
+  background: #eef5ff;
+  color: var(--backend-primary);
+}
+
+.kpi-targets-page .kpi-progress-form-error {
+  border: 1px solid rgba(194, 65, 61, 0.28);
+  border-radius: var(--backend-radius);
+  background: #fff4f3;
+  color: var(--backend-danger);
+}
+
+@media (max-width: 860px) {
+  .kpi-targets-page .kpi-progress-toolbar,
+  .kpi-targets-page .kpi-progress-panel {
+    padding: 10px;
+  }
+}
+
+/* professional backend polish */
+.kpi-targets-page .kpi-progress-hero__eyebrow {
+  display: none !important;
+}
+
+.kpi-targets-page .kpi-progress-hero {
+  padding-top: 0;
+}
+
+.kpi-targets-page .kpi-progress-hero__desc {
+  max-width: 760px;
+}
+
+.kpi-targets-page .kpi-progress-panel__header {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--backend-border-soft);
+}
+
+.kpi-targets-page .kpi-progress-table-shell {
+  overflow: auto;
+}
+
+/* viewport-safe popovers */
+.kpi-targets-page .kpi-progress-filter-select__menu,
+.kpi-targets-page .kpi-progress-month-picker__popover {
+  right: 0;
+  left: auto;
+  max-width: min(360px, calc(100vw - 32px));
+}
+
+@media (max-width: 640px) {
+  .kpi-targets-page .kpi-progress-filter-select__menu,
+  .kpi-targets-page .kpi-progress-month-picker__popover {
+    right: auto;
+    left: 0;
+  }
+}

@@ -1,54 +1,144 @@
-export type MaintenanceStatusValue = 'all' | 'maintained' | 'unmaintained'
+export type MaterialLibraryMetricType = 'count' | 'currency' | 'percent' | 'ratio'
+
+export type MaterialLibraryMetricKey =
+  | 'spend'
+  | 'impressions'
+  | 'messageEntry'
+  | 'messageOpen'
+  | 'messageLead'
+  | 'validLead'
+  | 'invalidLead'
+  | 'duplicateLead'
+  | 'profileCreate'
+  | 'totalVisit'
+  | 'totalDeal'
+  | 'totalRevenue'
+  | 'threeSecondRate'
+  | 'completePlayRate'
+  | 'ctr'
+  | 'conversionRate'
+  | 'openRate'
+  | 'leadRate'
+  | 'validRate'
+  | 'costPerEntry'
+  | 'costPerOpen'
+  | 'costPerLead'
+  | 'profileCost'
+  | 'costPerDeal'
+  | 'roi'
 
 export interface MaterialLibraryOption {
   value: string
   label: string
 }
 
-export interface MaterialLibraryItem {
+export interface MaterialLibraryMetricOption {
+  key: MaterialLibraryMetricKey
+  label: string
+  group: string
+  type: MaterialLibraryMetricType
+  availability?: 'available' | 'unavailable'
+  availabilityNote?: string
+}
+
+export type MaterialLibraryMetricSnapshot = Record<MaterialLibraryMetricKey, number | null>
+
+export interface MaterialLibraryMonthMetrics {
+  month: string
+  metrics: MaterialLibraryMetricSnapshot
+}
+
+export interface MaterialLibraryWindow {
+  availableStartMonth: string | null
+  availableEndMonth: string | null
+  startMonth: string
+  endMonth: string
+  months: string[]
+}
+
+export interface MaterialLibraryFilterOptions {
+  categoryOptions: MaterialLibraryOption[]
+  moduleOptions: MaterialLibraryOption[]
+  typeOptions: MaterialLibraryOption[]
+  contentOptions: MaterialLibraryOption[]
+  editorOptions: MaterialLibraryOption[]
+}
+
+export interface MaterialLibraryVideoNode {
+  nodeType: 'video'
+  key: string
   canonicalMaterialName: string
   primaryMaterialName: string
-  materialIdCount: number
-  typeName: string
   moduleName: string
-  typeNames: string[]
-  moduleNames: string[]
+  rawTypeName: string
   firstOnlineDate: string | null
   lastOnlineDate: string | null
+  actualOnlineDays: number
+  historicalPlanCount: number
+  materialIdCount: number
   editorName: string
   copywriterName: string
   manualType: string
   remark: string
   updatedAt: string | null
-  maintenanceStatus: MaintenanceStatusValue
+  isUnclassified: boolean
+  summary: MaterialLibraryMetricSnapshot
+  monthlyMetrics: MaterialLibraryMonthMetrics[]
 }
 
-export interface MaterialLibraryPagination {
-  page: number
-  pageSize: number
-  total: number
-  pageCount: number
+export interface MaterialLibraryTypeNode {
+  nodeType: 'type'
+  key: string
+  typeName: string
+  isUnclassified: boolean
+  videoCount: number
+  summary: MaterialLibraryMetricSnapshot
+  monthlyMetrics: MaterialLibraryMonthMetrics[]
+  videos: MaterialLibraryVideoNode[]
 }
 
-export interface MaterialLibraryFilterOptions {
-  typeOptions: MaterialLibraryOption[]
-  moduleOptions: MaterialLibraryOption[]
-  maintenanceStatusOptions: MaterialLibraryOption[]
+export interface MaterialLibraryTypeDrawerTarget {
+  moduleName: string
+  typeNode: MaterialLibraryTypeNode
+}
+
+export interface MaterialLibraryModuleNode {
+  nodeType: 'module'
+  key: string
+  moduleName: string
+  typeCount: number
+  videoCount: number
+  unclassifiedVideoCount: number
+  summary: MaterialLibraryMetricSnapshot
+  monthlyMetrics: MaterialLibraryMonthMetrics[]
+  types: MaterialLibraryTypeNode[]
+}
+
+export interface MaterialLibraryOverviewSummary {
+  moduleCount: number
+  typeCount: number
+  videoCount: number
+  unclassifiedVideoCount: number
+  summary: MaterialLibraryMetricSnapshot
+  monthlyMetrics: MaterialLibraryMonthMetrics[]
 }
 
 export interface MaterialLibraryResponse {
-  items: MaterialLibraryItem[]
-  pagination: MaterialLibraryPagination
+  window: MaterialLibraryWindow
   filterOptions: MaterialLibraryFilterOptions
+  overview: MaterialLibraryOverviewSummary
+  modules: MaterialLibraryModuleNode[]
 }
 
 export interface MaterialLibraryFilters {
-  keyword: string
-  selectedType: string
+  startMonth: string
+  endMonth: string
+  publishMonth: string[]
+  selectedCategory: string
   selectedModule: string
-  maintenanceStatus: MaintenanceStatusValue
-  page: number
-  pageSize: number
+  selectedType: string
+  selectedContent: string
+  selectedEditor: string
 }
 
 export interface MaterialClassificationPayload {
@@ -57,5 +147,9 @@ export interface MaterialClassificationPayload {
   editorName: string
   copywriterName: string
   manualType: string
-  remark: string
 }
+
+export type MaterialLibraryEditableField =
+  | 'editorName'
+  | 'copywriterName'
+  | 'manualType'

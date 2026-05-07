@@ -1,0 +1,219 @@
+.material-recommendations-page {
+  --mr-bg: #faf8f2;
+  --mr-surface: #ffffff;
+  --mr-surface-soft: #fffaf0;
+  --mr-surface-warm: #fff2d2;
+  --mr-hover: #fff6df;
+  --mr-text: #25211c;
+  --mr-title: #15120f;
+  --mr-muted: #635b50;
+  --mr-muted-strong: #3f372d;
+  --mr-border: #dac9a8;
+  --mr-border-soft: #eadfc9;
+  --mr-border-strong: #c98b1f;
+  --mr-accent: #d89416;
+  --mr-accent-strong: #7b4c00;
+  --mr-risk: #8f332b;
+  --mr-risk-bg: #fff1e9;
+  --mr-focus-ring: 0 0 0 3px rgba(216, 148, 22, 0.24);
+  --mr-shadow: 0 12px 28px rgba(48, 36, 18, 0.07);
+  --mr-popover-shadow: 0 20px 44px rgba(48, 36, 18, 0.16);
+}
+
+.admin-shell:has(.material-recommendations-page) {
+  --adm-dd-bg: var(--mr-bg);
+  --adm-dd-surface: var(--mr-surface);
+  --adm-dd-surface-subtle: var(--mr-surface-soft);
+  --adm-dd-hover: var(--mr-hover);
+  --adm-dd-active: var(--mr-surface-warm);
+  --adm-dd-border: var(--mr-border);
+  --adm-dd-border-soft: var(--mr-border-soft);
+  --adm-dd-border-strong: var(--mr-border-strong);
+  --adm-dd-primary: var(--mr-title);
+  --adm-dd-primary-hover: #2b2113;
+  --adm-dd-focus: var(--mr-accent);
+  --adm-dd-focus-ring: var(--mr-focus-ring);
+}
+
+.material-recommendations-hero {
+  border-bottom-color: #d3bd8f;
+}
+
+.material-recommendations-hero__title::before {
+  background: linear-gradient(180deg, #f2bd45 0%, #c77f00 100%);
+}
+
+.material-recommendations-toolbar,
+.material-recommendations-panel,
+.material-recommendations-evidence {
+  border-color: #ddcda9;
+}
+
+.material-recommendations-primary-button {
+  border-color: #b97800;
+  background: linear-gradient(180deg, #e7a92a 0%, #bd7800 100%);
+  color: #1b1308;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38);
+}
+
+.material-recommendations-primary-button:hover:not(:disabled) {
+  border-color: #8f5700;
+  background: linear-gradient(180deg, #d89416 0%, #9d6100 100%);
+  color: #ffffff;
+}
+
+.material-recommendations-secondary-button {
+  border-color: #cdb88e;
+  color: #31281d;
+}
+
+.material-recommendations-secondary-button:hover:not(:disabled),
+.material-recommendations-inline-button:hover {
+  border-color: var(--mr-border-strong);
+  background: #fff0c9;
+  color: #1f170d;
+}
+
+.material-recommendations-segment {
+  color: #40372d;
+}
+
+.material-recommendations-segment span,
+.material-recommendations-copy-notice {
+  color: #7b4c00;
+  font-weight: 750;
+}
+
+.material-recommendations-segment:hover,
+.material-recommendations-segment.is-active,
+.material-recommendations-evidence-tab:hover,
+.material-recommendations-evidence-tab.is-active {
+  border-bottom-color: #d89416;
+  background: #fff3d8;
+  color: #18130d;
+}
+
+.material-recommendations-item:hover,
+.material-recommendations-item.is-selected {
+  background: #fff8e8;
+}
+
+.material-recommendations-item.is-selected {
+  box-shadow:
+    inset 4px 0 0 #d89416,
+    inset 0 0 0 1px rgba(216, 148, 22, 0.18);
+}
+
+.material-recommendations-action-badge {
+  border-color: #c98b1f;
+  background: #fff0c9;
+  color: #6d4200;
+}
+
+.material-recommendations-action-badge--stop {
+  border-color: #cf9a74;
+  background: #fff1e9;
+  color: #7c2b24;
+}
+
+.material-recommendations-soft-badge,
+.material-recommendations-panel__count {
+  border-color: #dfcfad;
+  background: #fffaf0;
+  color: #3d3328;
+}
+
+.material-recommendations-soft-badge--warning {
+  border-color: rgba(216, 148, 22, 0.5);
+  background: #fff0c9;
+  color: #704500;
+}
+
+.material-recommendations-item__main strong,
+.material-recommendations-evidence h2,
+.material-recommendations-evidence__section h3,
+.material-recommendations-evidence__related strong,
+.material-recommendations-profile-grid strong,
+.material-recommendations-evidence__meta dd {
+  color: #15120f;
+}
+
+.material-recommendations-item__metrics strong,
+.material-recommendations-evidence__metrics strong,
+.material-recommendations-evidence__quick-metrics strong,
+.material-recommendations-chain-strip strong,
+.material-recommendations-decision-card__facts strong,
+.material-recommendations-summary__value {
+  color: #16110a;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.material-recommendations-item__metrics strong.is-strong,
+.material-recommendations-evidence__metrics strong.is-strong,
+.material-recommendations-evidence__quick-metrics strong.is-strong,
+.material-recommendations-chain-step.is-warning strong,
+.material-recommendations-evidence__metrics strong.is-warning,
+.material-recommendations-evidence__quick-metrics strong.is-warning {
+  color: #875400;
+}
+
+.material-recommendations-evidence__metrics span.is-warning,
+.material-recommendations-evidence__quick-metrics span.is-warning,
+.material-recommendations-chain-step.is-warning {
+  border-color: rgba(216, 148, 22, 0.42);
+  background: #fff7e3;
+  box-shadow: inset 3px 0 0 #d89416;
+}
+
+.material-recommendations-evidence__metrics span.is-muted,
+.material-recommendations-evidence__quick-metrics span.is-muted,
+.material-recommendations-chain-step.is-muted,
+.material-recommendations-state,
+.material-recommendations-empty,
+.material-recommendations-evidence__empty {
+  background: #fffaf0;
+  color: #4d4439;
+}
+
+.material-recommendations-state,
+.material-recommendations-empty,
+.material-recommendations-evidence__empty {
+  border-color: #d8c39a;
+}
+
+.material-recommendations-decision-card,
+.material-recommendations-warning-callout {
+  border-left-color: #d89416;
+  background: #fff7e3;
+}
+
+.material-recommendations-decision-card__warning {
+  border-color: rgba(216, 148, 22, 0.36);
+  background: #fff0c9;
+  color: #6d4200 !important;
+}
+
+.material-recommendations-review-points li::before {
+  background: #d89416;
+}
+
+.material-recommendations-summary__card {
+  border-color: #ddcda9;
+  background: #ffffff;
+}
+
+.material-recommendations-summary__card--stop,
+.material-recommendations-summary__card--retry,
+.material-recommendations-summary__card--priority {
+  border-color: rgba(216, 148, 22, 0.42);
+  background: linear-gradient(180deg, #fffaf0 0%, #fff3d8 100%);
+}
+
+.material-recommendations-summary__label {
+  color: #6d4200;
+}
+
+.material-recommendations-summary__caption {
+  color: #4d4439;
+}

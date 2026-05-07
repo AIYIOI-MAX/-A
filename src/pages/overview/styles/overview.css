@@ -3251,3 +3251,3151 @@ button.overview-delivery-monitoring__metric-card {
   background: var(--overview-red);
   color: #ffffff;
 }
+
+/* P-11 DataDisplay low-risk token convergence */
+.overview-page {
+  --overview-red: #365fd6;
+  --overview-red-hover: #2f54c7;
+  --overview-plum: #172033;
+  --overview-olive: #5b6678;
+  --overview-muted: #8a94a6;
+  --overview-sand: #f8fafc;
+  --overview-warm-light: #eef3fb;
+  --overview-fog: #f6f8fb;
+  --overview-wash: #f8fafc;
+  --overview-border: #dde3ea;
+  --overview-border-strong: #cbd5e1;
+  --overview-focus: #365fd6;
+  --overview-success: #3d7a68;
+  --overview-warning: #a8762b;
+  --overview-risk: #b05f7a;
+  background: transparent;
+  color: var(--overview-plum);
+}
+
+.overview-header,
+.overview-toolbar,
+.overview-panel,
+.overview-loading-panel,
+.overview-modal,
+.overview-workbench {
+  border-color: var(--overview-border);
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.05);
+}
+
+.overview-modal__section,
+.overview-table-wrap,
+.overview-modal__table-wrap,
+.overview-metric-menu,
+.overview-trend__chart,
+.overview-delivery-monitoring__trend-panel,
+.overview-delivery-monitoring__chart,
+.overview-delivery-monitoring__empty-chart,
+.overview-delivery-monitoring__plan-table-wrap,
+.overview-history-summary.overview-modal__section,
+.overview-delivery-monitoring.overview-modal__section {
+  border-radius: 8px;
+}
+
+.overview-input,
+.overview-select,
+.overview-link-button,
+.overview-primary-button,
+.overview-trend__pill,
+.overview-delivery-monitoring__period-button,
+.overview-delivery-monitoring__date-picker .shared-date-picker__trigger,
+.overview-metric-menu__item,
+.overview-metric-option,
+.overview-metric-selected__item,
+.overview-page .shared-date-picker__trigger,
+.overview-page .shared-date-picker__input,
+.overview-page .shared-date-picker__popover,
+.overview-page .shared-date-picker__calendar-panel {
+  border-radius: 8px;
+}
+
+.overview-primary-button {
+  border-color: #365fd6;
+  background: #365fd6;
+}
+
+.overview-primary-button:hover {
+  border-color: #2f54c7;
+  background: #2f54c7;
+}
+
+.overview-table th,
+.overview-detail-table th,
+.overview-table thead .is-sticky-left,
+.overview-table thead .is-sticky-right {
+  background: #f8fafc;
+  color: #5b6678;
+}
+
+.overview-table tbody tr:hover td,
+.overview-table tbody tr:hover .is-sticky-left,
+.overview-table tbody tr:hover .is-sticky-right {
+  background: #f8fafc;
+}
+
+.overview-table tbody tr.is-selected td,
+.overview-table tbody tr.is-selected .is-sticky-left,
+.overview-table tbody tr.is-selected .is-sticky-right,
+.overview-metric-menu__item.is-active,
+.overview-metric-menu__custom-row.is-active .overview-metric-menu__item,
+.overview-metric-option.is-checked,
+.overview-trend__pill.is-active,
+.overview-delivery-monitoring__period-button.is-active,
+.overview-delivery-monitoring__metric-card.is-chartable:hover,
+.overview-delivery-monitoring__metric-card.is-selected,
+.overview-delivery-monitoring__card-button:hover,
+.overview-delivery-monitoring__card-button.is-selected {
+  border-color: rgba(54, 95, 214, 0.28);
+  background: #eef3fb;
+  color: #365fd6;
+}
+
+/* Comment 1: compact toolbar alignment */
+.overview-page--table .overview-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px 16px;
+  align-items: end;
+  padding: 18px 20px;
+}
+
+.overview-page--table .overview-toolbar__group {
+  display: grid;
+  gap: 12px;
+  align-items: end;
+  min-width: 0;
+}
+
+.overview-page--table .overview-toolbar__group--left {
+  grid-template-columns:
+    minmax(150px, 0.75fr)
+    minmax(150px, 0.75fr)
+    minmax(140px, 0.65fr)
+    minmax(220px, 1.2fr);
+}
+
+.overview-page--table .overview-toolbar__group--right {
+  grid-template-columns: minmax(250px, 300px) auto;
+  justify-content: end;
+}
+
+.overview-page--table .overview-toolbar__field,
+.overview-page--table .overview-toolbar__date-range {
+  min-width: 0;
+}
+
+.overview-page--table .overview-toolbar__label,
+.overview-page--table .shared-date-picker__label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--overview-olive);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.overview-page--table .overview-input,
+.overview-page--table .overview-select,
+.overview-page--table .overview-toolbar .shared-date-picker__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--overview-border);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--overview-plum);
+  font: inherit;
+  font-size: 13px;
+}
+
+.overview-page--table .overview-input:focus,
+.overview-page--table .overview-select:focus-visible,
+.overview-page--table .overview-toolbar .shared-date-picker__trigger:hover,
+.overview-page--table .overview-toolbar .shared-date-picker__trigger:focus-visible,
+.overview-page--table .overview-toolbar .shared-date-picker__trigger.is-active {
+  border-color: var(--overview-focus);
+  box-shadow: 0 0 0 3px rgba(54, 95, 214, 0.14);
+  outline: none;
+}
+
+.overview-page--table .overview-filter-select {
+  position: relative;
+  min-width: 0;
+}
+
+.overview-page--table .overview-filter-select__trigger span:first-child,
+.overview-page--table .overview-toolbar .shared-date-picker__value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.overview-page--table .overview-filter-select__arrow,
+.overview-page--table .overview-toolbar .shared-date-picker__arrow {
+  flex: 0 0 auto;
+  color: var(--overview-olive);
+  font-size: 12px;
+}
+
+.overview-page--table .overview-filter-select__menu {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 6px);
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 180px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid var(--overview-border);
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 16px 38px rgba(15, 23, 42, 0.12);
+}
+
+.overview-page--table .overview-filter-select__option {
+  width: 100%;
+  min-height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--overview-plum);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+}
+
+.overview-page--table .overview-filter-select__option:hover,
+.overview-page--table .overview-filter-select__option.is-selected {
+  background: #e8eeff;
+  color: var(--overview-focus);
+}
+
+.overview-page--table .overview-toolbar__actions {
+  display: flex;
+  gap: 10px;
+  align-items: end;
+  justify-content: flex-end;
+}
+
+.overview-page--table .overview-toolbar__actions .overview-link-button,
+.overview-page--table .overview-toolbar__actions .overview-primary-button {
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+@media (max-width: 1380px) {
+  .overview-page--table .overview-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .overview-page--table .overview-toolbar__group--right {
+    grid-template-columns: minmax(250px, 300px) auto;
+    justify-content: start;
+  }
+}
+
+@media (max-width: 980px) {
+  .overview-page--table .overview-toolbar__group--left {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .overview-page--table .overview-toolbar__group--right {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .overview-page--table .overview-toolbar,
+  .overview-page--table .overview-toolbar__group--left,
+  .overview-page--table .overview-toolbar__group--right {
+    grid-template-columns: 1fr;
+  }
+
+  .overview-page--table .overview-toolbar__actions {
+    justify-content: flex-start;
+  }
+}
+
+/* Inspection compact pass */
+.overview-page {
+  gap: 12px;
+}
+
+.overview-page__top {
+  gap: 12px;
+}
+
+.overview-header,
+.overview-toolbar,
+.overview-panel,
+.overview-loading-panel,
+.overview-modal,
+.overview-workbench {
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.045);
+}
+
+.overview-header {
+  padding: 16px 18px;
+}
+
+.overview-header__title {
+  font-size: 24px;
+}
+
+.overview-toolbar,
+.overview-panel,
+.overview-loading-panel,
+.overview-page--table .overview-toolbar {
+  padding: 14px 16px;
+}
+
+.overview-page--table .overview-toolbar,
+.overview-page--table .overview-toolbar__group {
+  gap: 10px 12px;
+}
+
+.overview-page--table .overview-toolbar__group--left {
+  grid-template-columns:
+    minmax(132px, 0.72fr)
+    minmax(132px, 0.72fr)
+    minmax(126px, 0.62fr)
+    minmax(190px, 1fr);
+}
+
+.overview-input,
+.overview-select,
+.overview-link-button,
+.overview-primary-button,
+.overview-trend__pill,
+.overview-page--table .overview-input,
+.overview-page--table .overview-select,
+.overview-page--table .overview-toolbar .shared-date-picker__trigger,
+.overview-page--table .overview-toolbar__actions .overview-link-button,
+.overview-page--table .overview-toolbar__actions .overview-primary-button {
+  min-height: 36px;
+}
+
+.overview-table-wrap,
+.overview-modal__table-wrap,
+.overview-metric-menu,
+.overview-page .shared-date-picker__popover {
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+}
+
+.overview-page .shared-date-picker__popover {
+  width: min(492px, calc(100vw - 24px));
+  padding: 10px;
+}
+
+.overview-page .shared-date-picker__calendar-panel {
+  background: #ffffff;
+}
+
+.overview-panel__header--materials {
+  padding: 14px var(--overview-materials-inline-padding) 12px;
+}
+
+.overview-panel__body--materials {
+  padding: 12px var(--overview-materials-inline-padding) 0;
+}
+
+.overview-table th,
+.overview-table td,
+.overview-detail-table th,
+.overview-detail-table td {
+  padding: 10px 12px;
+  font-size: 13px;
+}
+
+.overview-table__primary {
+  font-size: 13px;
+}
+
+.overview-pagination--materials {
+  padding: 10px var(--overview-materials-inline-padding) 12px;
+}
+
+.overview-filter-select__menu,
+.overview-page--table .overview-filter-select__menu,
+.overview-metric-menu {
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
+}
+
+.overview-workbench {
+  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+}
+
+.overview-workbench__detail-header {
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.overview-workbench__detail-header-main {
+  min-width: 0;
+}
+
+.overview-workbench__detail-title {
+  font-size: 20px;
+}
+
+.overview-workbench__detail-meta,
+.overview-workbench__detail-badges,
+.overview-workbench__detail-header-side {
+  gap: 8px;
+}
+
+.overview-workbench__score-card,
+.overview-detail-workbench__score-card {
+  padding: 10px 12px;
+}
+
+/* P-11 token pass */
+.overview-page {
+  --overview-text: var(--adm-dd-text);
+  --overview-muted: var(--adm-dd-text-muted);
+  --overview-border: var(--adm-dd-border);
+  --overview-border-soft: var(--adm-dd-border-soft);
+  --overview-focus: var(--adm-dd-primary);
+  --overview-primary: var(--adm-dd-primary);
+  --overview-primary-hover: var(--adm-dd-primary-hover);
+  color: var(--adm-dd-text);
+  gap: var(--adm-dd-page-gap);
+}
+
+.overview-header,
+.overview-toolbar,
+.overview-panel,
+.overview-loading-panel,
+.overview-modal,
+.overview-workbench {
+  border-color: var(--adm-dd-border);
+  border-radius: var(--adm-dd-radius);
+  background: var(--adm-dd-surface);
+  box-shadow: var(--adm-dd-shadow-card);
+}
+
+.overview-header {
+  padding: var(--adm-dd-card-padding);
+}
+
+.overview-toolbar,
+.overview-panel,
+.overview-loading-panel {
+  padding: var(--adm-dd-panel-padding);
+}
+
+.overview-header__title,
+.overview-panel__title,
+.overview-modal__title,
+.overview-workbench__detail-title {
+  letter-spacing: 0;
+}
+
+.overview-select,
+.overview-input,
+.overview-filter-select__trigger,
+.overview-primary-button,
+.overview-secondary-button,
+.overview-link-button,
+.overview-page .shared-date-picker__trigger {
+  min-height: var(--adm-dd-control-height);
+  border-color: var(--adm-dd-border);
+  border-radius: var(--adm-dd-radius);
+  background: var(--adm-dd-surface);
+  color: var(--adm-dd-text);
+}
+
+.overview-select:focus-visible,
+.overview-input:focus,
+.overview-filter-select__trigger:focus-visible,
+.overview-page .shared-date-picker__trigger:focus-visible,
+.overview-page .shared-date-picker__trigger.is-active {
+  border-color: var(--adm-dd-primary);
+  box-shadow: var(--adm-dd-focus-ring);
+}
+
+.overview-filter-select {
+  position: relative;
+}
+
+.overview-filter-select__menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: max(100%, 240px);
+  min-width: 100%;
+  max-width: min(360px, calc(100vw - 24px));
+  padding: 6px;
+  border: 1px solid var(--adm-dd-border);
+  border-radius: var(--adm-dd-radius);
+  background: var(--adm-dd-surface);
+  box-shadow: var(--adm-dd-shadow-popover);
+}
+
+.overview-filter-select__option {
+  display: block;
+  width: 100%;
+  min-height: 32px;
+  padding: 6px 8px;
+  border-radius: var(--adm-dd-radius-inner);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.overview-filter-select__option:hover,
+.overview-filter-select__option.is-selected {
+  background: var(--adm-dd-active);
+  color: var(--adm-dd-primary);
+}
+
+.overview-table-wrap,
+.overview-modal__table-wrap,
+.overview-metric-menu {
+  border-color: var(--adm-dd-border-soft);
+  border-radius: var(--adm-dd-radius);
+  box-shadow: var(--adm-dd-shadow-popover);
+}
+
+.overview-table th,
+.overview-table td,
+.overview-modal table th,
+.overview-modal table td {
+  padding: var(--adm-dd-cell-padding);
+}
+
+.overview-workbench {
+  grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+}
+
+.overview-workbench__material-item:hover {
+  border-color: var(--adm-dd-border-strong);
+  background: var(--adm-dd-hover);
+}
+
+.overview-workbench__material-item.is-active {
+  border-color: var(--adm-dd-primary);
+  background: var(--adm-dd-active);
+  box-shadow: inset 0 0 0 1px rgba(54, 95, 214, 0.14);
+}
+
+/* P-10 Studio Inputs visual convergence */
+.overview-page {
+  --overview-red: var(--adm-dd-primary);
+  --overview-red-hover: var(--adm-dd-primary-hover);
+  --overview-plum: var(--adm-dd-text);
+  --overview-fog: var(--adm-dd-bg);
+  --overview-text: var(--adm-dd-text);
+  --overview-muted: var(--adm-dd-text-muted);
+  --overview-border: var(--adm-dd-border);
+  --overview-border-soft: var(--adm-dd-border-soft);
+  --overview-focus: var(--adm-dd-focus);
+  --overview-primary: var(--adm-dd-primary);
+  --overview-primary-hover: var(--adm-dd-primary-hover);
+  color: var(--adm-dd-text);
+}
+
+.overview-page * {
+  letter-spacing: 0 !important;
+}
+
+.overview-header,
+.overview-toolbar,
+.overview-panel,
+.overview-loading-panel,
+.overview-modal,
+.overview-workbench,
+.overview-detail-workbench,
+.overview-metric-card,
+.overview-trend__card,
+.overview-diagnosis__card,
+.overview-workbench__score-card,
+.overview-detail-workbench__score-card {
+  border-color: var(--adm-dd-border) !important;
+  border-radius: var(--adm-dd-radius) !important;
+  background: var(--adm-dd-surface) !important;
+  box-shadow: var(--adm-dd-shadow-card);
+}
+
+.overview-header__title {
+  font-size: 24px;
+  line-height: 32px;
+}
+
+.overview-panel__title,
+.overview-modal__title,
+.overview-modal__section-title,
+.overview-workbench__detail-title,
+.overview-detail-workbench__title {
+  color: var(--adm-dd-text);
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.overview-input,
+.overview-select,
+.overview-filter-select__trigger,
+.overview-primary-button,
+.overview-secondary-button,
+.overview-link-button,
+.overview-trend__pill,
+.overview-page .shared-date-picker__trigger {
+  min-height: var(--adm-dd-control-height);
+  border-color: var(--adm-dd-border) !important;
+  border-radius: var(--adm-dd-radius) !important;
+  background: var(--adm-dd-surface);
+  color: var(--adm-dd-text);
+}
+
+.overview-input:focus,
+.overview-select:focus,
+.overview-select:focus-visible,
+.overview-filter-select__trigger:focus-visible,
+.overview-primary-button:focus-visible,
+.overview-secondary-button:focus-visible,
+.overview-link-button:focus-visible,
+.overview-page .shared-date-picker__trigger:focus-visible,
+.overview-page .shared-date-picker__trigger.is-active {
+  border-color: var(--adm-dd-focus) !important;
+  box-shadow: var(--adm-dd-focus-ring) !important;
+  outline: none;
+}
+
+.overview-primary-button {
+  border-color: var(--adm-dd-primary) !important;
+  background: var(--adm-dd-primary) !important;
+  color: #ffffff !important;
+}
+
+.overview-primary-button:hover:not(:disabled) {
+  border-color: var(--adm-dd-primary-hover) !important;
+  background: var(--adm-dd-primary-hover) !important;
+}
+
+.overview-link-button,
+.overview-secondary-button,
+.overview-trend__pill {
+  border-color: var(--adm-dd-border);
+  background: var(--adm-dd-surface-subtle);
+  color: var(--adm-dd-text);
+}
+
+.overview-table-wrap,
+.overview-modal__table-wrap,
+.overview-metric-menu,
+.overview-filter-select__menu,
+.overview-page .shared-date-picker__popover {
+  border-color: var(--adm-dd-border) !important;
+  border-radius: var(--adm-dd-radius) !important;
+  background: var(--adm-dd-surface);
+  box-shadow: var(--adm-dd-shadow-popover);
+}
+
+.overview-table th,
+.overview-detail-table th,
+.overview-modal table th {
+  background: var(--adm-dd-surface-subtle) !important;
+  color: var(--adm-dd-text-muted) !important;
+}
+
+.overview-filter-select__option:hover,
+.overview-filter-select__option.is-selected,
+.overview-workbench__material-item:hover,
+.overview-workbench__material-item.is-active {
+  background: var(--adm-dd-active);
+}
+
+.overview-state-panel,
+.overview-empty-state,
+.overview-inline-note {
+  color: var(--adm-dd-text-muted);
+}
+
+/* professional backend refresh */
+.overview-page {
+  --overview-red: var(--adm-dd-primary);
+  --overview-red-hover: var(--adm-dd-primary-hover);
+  --overview-plum: var(--adm-dd-text);
+  --overview-olive: var(--adm-dd-text-muted);
+  --overview-muted: var(--adm-dd-text-subtle);
+  --overview-sand: var(--adm-dd-surface-subtle);
+  --overview-warm-light: var(--adm-dd-hover);
+  --overview-fog: transparent;
+  --overview-wash: var(--adm-dd-surface-subtle);
+  --overview-border: var(--adm-dd-border);
+  --overview-border-soft: var(--adm-dd-border-soft);
+  --overview-border-strong: var(--adm-dd-border-strong);
+  --overview-focus: var(--adm-dd-focus);
+  --overview-primary: var(--adm-dd-primary);
+  --overview-primary-hover: var(--adm-dd-primary-hover);
+  --overview-success: var(--adm-dd-success);
+  --overview-warning: var(--adm-dd-warning);
+  --overview-risk: var(--adm-dd-risk);
+  gap: 10px;
+  background: transparent !important;
+  color: var(--adm-dd-text);
+}
+
+.overview-page * {
+  letter-spacing: 0 !important;
+}
+
+.overview-page__top {
+  gap: 10px;
+}
+
+.overview-header,
+.overview-toolbar,
+.overview-panel,
+.overview-loading-panel,
+.overview-modal,
+.overview-workbench,
+.overview-detail-workbench,
+.overview-metric-card,
+.overview-trend__card,
+.overview-diagnosis__card,
+.overview-reason-card,
+.overview-workbench__score-card,
+.overview-detail-workbench__score-card {
+  border: 1px solid var(--adm-dd-border) !important;
+  border-radius: var(--adm-dd-radius) !important;
+  background: var(--adm-dd-surface) !important;
+  box-shadow: var(--adm-dd-shadow-card) !important;
+}
+
+.overview-header {
+  padding: 12px 14px;
+}
+
+.overview-toolbar,
+.overview-panel,
+.overview-loading-panel,
+.overview-page--table .overview-toolbar {
+  padding: 12px 14px;
+}
+
+.overview-header__title {
+  color: var(--adm-dd-text) !important;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 650;
+}
+
+.overview-header__meta-value {
+  color: var(--adm-dd-text);
+  font-size: 20px;
+  font-weight: 650;
+}
+
+.overview-panel__title,
+.overview-modal__title,
+.overview-modal__section-title,
+.overview-metric-menu__section-title,
+.overview-workbench__detail-title,
+.overview-detail-workbench__title,
+.overview-metric-group__title {
+  color: var(--adm-dd-text) !important;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 650;
+}
+
+.overview-header__meta-label,
+.overview-toolbar__label,
+.overview-page--table .overview-toolbar__label,
+.overview-page--table .shared-date-picker__label,
+.overview-table__count,
+.overview-table__secondary,
+.overview-modal__eyebrow,
+.overview-modal__hint,
+.overview-metric-card span,
+.overview-diagnosis__meta-item span,
+.overview-trend__card span,
+.overview-inline-note,
+.overview-pagination__summary,
+.overview-pagination__status,
+.overview-state-panel__text,
+.overview-loading-panel__text {
+  color: var(--adm-dd-text-muted) !important;
+}
+
+.overview-page--table .overview-toolbar,
+.overview-page--table .overview-toolbar__group {
+  gap: 8px 10px;
+}
+
+.overview-page--table .overview-toolbar__group--left {
+  grid-template-columns:
+    minmax(132px, 0.72fr)
+    minmax(132px, 0.72fr)
+    minmax(124px, 0.62fr)
+    minmax(190px, 1fr);
+}
+
+.overview-page--table .overview-toolbar__group--right {
+  grid-template-columns: minmax(230px, 280px) auto;
+}
+
+.overview-input,
+.overview-select,
+.overview-filter-select__trigger,
+.overview-primary-button,
+.overview-secondary-button,
+.overview-link-button,
+.overview-trend__pill,
+.overview-delivery-monitoring__period-button,
+.overview-page .shared-date-picker__trigger,
+.overview-page--table .overview-input,
+.overview-page--table .overview-select,
+.overview-page--table .overview-toolbar .shared-date-picker__trigger,
+.overview-page--table .overview-toolbar__actions .overview-link-button,
+.overview-page--table .overview-toolbar__actions .overview-primary-button {
+  min-height: var(--adm-dd-control-height);
+  border: 1px solid var(--adm-dd-border) !important;
+  border-radius: var(--adm-dd-radius) !important;
+  background: var(--adm-dd-surface);
+  color: var(--adm-dd-text);
+  font-size: 13px;
+  box-shadow: none !important;
+}
+
+.overview-input,
+.overview-select,
+.overview-filter-select__trigger,
+.overview-page .shared-date-picker__trigger {
+  background: var(--adm-dd-surface-subtle);
+}
+
+.overview-input:focus,
+.overview-select:focus,
+.overview-select:focus-visible,
+.overview-filter-select__trigger:focus-visible,
+.overview-primary-button:focus-visible,
+.overview-secondary-button:focus-visible,
+.overview-link-button:focus-visible,
+.overview-trend__pill:focus-visible,
+.overview-page .shared-date-picker__trigger:focus-visible,
+.overview-page .shared-date-picker__trigger.is-active {
+  border-color: var(--adm-dd-focus) !important;
+  background: var(--adm-dd-surface) !important;
+  box-shadow: var(--adm-dd-focus-ring) !important;
+  outline: none;
+}
+
+.overview-primary-button {
+  border-color: var(--adm-dd-primary) !important;
+  background: var(--adm-dd-primary) !important;
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+.overview-primary-button:hover:not(:disabled) {
+  border-color: var(--adm-dd-primary-hover) !important;
+  background: var(--adm-dd-primary-hover) !important;
+}
+
+.overview-link-button,
+.overview-secondary-button,
+.overview-trend__pill {
+  background: var(--adm-dd-surface) !important;
+  color: var(--adm-dd-text-muted) !important;
+}
+
+.overview-link-button:hover:not(:disabled),
+.overview-secondary-button:hover:not(:disabled),
+.overview-trend__pill:hover {
+  border-color: var(--adm-dd-border-strong) !important;
+  background: var(--adm-dd-hover) !important;
+  color: var(--adm-dd-primary) !important;
+}
+
+.overview-panel__header {
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.overview-panel__header--materials {
+  padding: 12px var(--overview-materials-inline-padding) 10px;
+  border-bottom-color: var(--adm-dd-border-soft);
+}
+
+.overview-panel__body--materials {
+  padding: 10px var(--overview-materials-inline-padding) 0;
+}
+
+.overview-table-wrap,
+.overview-modal__table-wrap,
+.overview-metric-menu,
+.overview-filter-select__menu,
+.overview-page .shared-date-picker__popover,
+.overview-trend__chart,
+.overview-delivery-monitoring__trend-panel,
+.overview-delivery-monitoring__chart,
+.overview-delivery-monitoring__empty-chart,
+.overview-delivery-monitoring__plan-table-wrap {
+  border: 1px solid var(--adm-dd-border) !important;
+  border-radius: var(--adm-dd-radius) !important;
+  background: var(--adm-dd-surface) !important;
+  box-shadow: none !important;
+}
+
+.overview-metric-menu,
+.overview-filter-select__menu,
+.overview-page .shared-date-picker__popover,
+.overview-modal {
+  box-shadow: var(--adm-dd-shadow-popover) !important;
+}
+
+.overview-table th,
+.overview-table td,
+.overview-detail-table th,
+.overview-detail-table td,
+.overview-modal table th,
+.overview-modal table td {
+  padding: var(--adm-dd-cell-padding);
+  border-bottom-color: var(--adm-dd-border-soft);
+}
+
+.overview-table th,
+.overview-detail-table th,
+.overview-modal table th,
+.overview-table thead .is-sticky-left,
+.overview-table thead .is-sticky-right {
+  background: var(--adm-dd-surface-subtle) !important;
+  color: var(--adm-dd-text-muted) !important;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.overview-table td,
+.overview-detail-table td,
+.overview-table .is-sticky-left,
+.overview-table .is-sticky-right {
+  background: var(--adm-dd-surface) !important;
+  color: var(--adm-dd-text) !important;
+  font-size: 13px;
+}
+
+.overview-table .is-sticky-left {
+  box-shadow: inset -1px 0 0 var(--adm-dd-border-soft) !important;
+}
+
+.overview-table .is-sticky-right {
+  box-shadow: inset 1px 0 0 var(--adm-dd-border-soft) !important;
+}
+
+.overview-table tbody tr:hover td,
+.overview-table tbody tr:hover .is-sticky-left,
+.overview-table tbody tr:hover .is-sticky-right {
+  background: var(--adm-dd-surface-subtle) !important;
+}
+
+.overview-table tbody tr.is-selected td,
+.overview-table tbody tr.is-selected .is-sticky-left,
+.overview-table tbody tr.is-selected .is-sticky-right,
+.overview-metric-menu__item.is-active,
+.overview-metric-menu__custom-row.is-active .overview-metric-menu__item,
+.overview-metric-option.is-checked,
+.overview-trend__pill.is-active,
+.overview-delivery-monitoring__period-button.is-active,
+.overview-delivery-monitoring__metric-card.is-chartable:hover,
+.overview-delivery-monitoring__metric-card.is-selected,
+.overview-delivery-monitoring__card-button:hover,
+.overview-delivery-monitoring__card-button.is-selected,
+.overview-workbench__material-item:hover,
+.overview-workbench__material-item.is-active {
+  border-color: rgba(37, 99, 235, 0.24) !important;
+  background: var(--adm-dd-active) !important;
+  color: var(--adm-dd-primary) !important;
+}
+
+.overview-table__primary,
+.overview-table__delivery-line,
+.overview-table__material-score,
+.overview-metric-selected__label {
+  color: var(--adm-dd-text) !important;
+}
+
+.overview-badge,
+.overview-metric-menu__badge,
+.overview-metric-selected__index,
+.overview-table__icon-btn,
+.overview-filter-select__option,
+.overview-metric-menu__item,
+.overview-metric-option,
+.overview-metric-selected__item,
+.overview-reason-card,
+.overview-diagnosis__meta-item,
+.overview-trend__axis-item {
+  border-radius: var(--adm-dd-radius) !important;
+}
+
+.overview-metric-menu__item,
+.overview-metric-option,
+.overview-metric-selected__item,
+.overview-metric-group,
+.overview-modal__section,
+.overview-history-summary.overview-modal__section,
+.overview-delivery-monitoring.overview-modal__section {
+  border-color: var(--adm-dd-border) !important;
+  background: var(--adm-dd-surface-subtle) !important;
+  box-shadow: none !important;
+}
+
+.overview-filter-select__option:hover,
+.overview-filter-select__option.is-selected {
+  background: var(--adm-dd-active) !important;
+  color: var(--adm-dd-primary) !important;
+}
+
+.overview-pagination--materials {
+  padding: 10px var(--overview-materials-inline-padding) 12px;
+  border-top-color: var(--adm-dd-border-soft);
+  background: var(--adm-dd-surface);
+}
+
+.overview-workbench {
+  grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+}
+
+.overview-workbench__detail-title {
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.overview-workbench__score-card,
+.overview-detail-workbench__score-card {
+  padding: 10px 12px;
+}
+
+.overview-page .shared-date-picker__calendar-panel,
+.overview-page .shared-date-picker__calendar-nav,
+.overview-page .shared-date-picker__input {
+  border-color: var(--adm-dd-border) !important;
+  border-radius: var(--adm-dd-radius) !important;
+  background: var(--adm-dd-surface) !important;
+  color: var(--adm-dd-text) !important;
+}
+
+.overview-page .shared-date-picker__calendar-day {
+  border-radius: var(--adm-dd-radius-inner) !important;
+  color: var(--adm-dd-text);
+}
+
+.overview-page .shared-date-picker__calendar-day:hover:not(:disabled) {
+  background: var(--adm-dd-hover) !important;
+}
+
+.overview-page .shared-date-picker__calendar-day--range {
+  background: var(--adm-dd-active) !important;
+  color: var(--adm-dd-primary) !important;
+}
+
+.overview-page .shared-date-picker__calendar-day--active {
+  border-color: var(--adm-dd-primary) !important;
+  background: var(--adm-dd-primary) !important;
+  color: #ffffff !important;
+}
+
+@media (max-width: 980px) {
+  .overview-page--table .overview-toolbar__group--left {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .overview-page--table .overview-toolbar__group--right {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .overview-header,
+  .overview-toolbar,
+  .overview-panel,
+  .overview-loading-panel,
+  .overview-page--table .overview-toolbar {
+    padding: 10px;
+  }
+
+  .overview-page--table .overview-toolbar__group--left,
+  .overview-page--table .overview-toolbar__group--right {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* viewport-safe popovers */
+.overview-modal__eyebrow {
+  display: none !important;
+}
+
+.overview-filter-select__menu,
+.overview-metric-menu,
+.overview-page .shared-date-picker__popover {
+  right: 0;
+  left: auto;
+  max-width: min(360px, calc(100vw - 32px));
+}
+
+@media (max-width: 640px) {
+  .overview-filter-select__menu,
+  .overview-metric-menu,
+  .overview-page .shared-date-picker__popover {
+    right: auto;
+    left: 0;
+  }
+}
+
+/* overview workbench toolbar compact fix */
+.overview-page--workbench .overview-toolbar {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px 16px !important;
+  align-items: end !important;
+  padding: 12px 14px !important;
+  border-color: #e4e7ec !important;
+  border-radius: 8px !important;
+  background: #ffffff !important;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.035), 0 10px 26px rgba(16, 24, 40, 0.045) !important;
+}
+
+.overview-page--workbench .overview-toolbar__group {
+  display: grid !important;
+  gap: 10px !important;
+  align-items: end !important;
+  min-width: 0;
+}
+
+.overview-page--workbench .overview-toolbar__group--left {
+  grid-template-columns:
+    minmax(128px, 0.72fr)
+    minmax(128px, 0.72fr)
+    minmax(118px, 0.62fr)
+    minmax(200px, 1fr);
+}
+
+.overview-page--workbench .overview-toolbar__group--right {
+  grid-template-columns: minmax(260px, 340px) auto;
+  justify-content: end;
+}
+
+.overview-page--workbench .overview-toolbar__field,
+.overview-page--workbench .overview-toolbar__date-range {
+  min-width: 0;
+}
+
+.overview-page--workbench .overview-toolbar__label,
+.overview-page--workbench .shared-date-picker__label {
+  display: block !important;
+  margin-bottom: 6px !important;
+  color: #667085 !important;
+  font-size: 12px !important;
+  font-weight: 650 !important;
+  line-height: 1.2 !important;
+}
+
+.overview-page--workbench .overview-input,
+.overview-page--workbench .overview-filter-select__trigger,
+.overview-page--workbench .overview-toolbar .shared-date-picker__trigger,
+.overview-page--workbench .overview-toolbar__actions .overview-link-button,
+.overview-page--workbench .overview-toolbar__actions .overview-primary-button {
+  min-height: 36px !important;
+  border: 1px solid #d9dee8 !important;
+  border-radius: 8px !important;
+  background: #ffffff !important;
+  color: #101828 !important;
+  font-size: 13px !important;
+  box-shadow: none !important;
+}
+
+.overview-page--workbench .overview-input,
+.overview-page--workbench .overview-filter-select__trigger,
+.overview-page--workbench .overview-toolbar .shared-date-picker__trigger {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  padding: 0 12px !important;
+}
+
+.overview-page--workbench .overview-input::placeholder {
+  color: #98a2b3 !important;
+}
+
+.overview-page--workbench .overview-filter-select {
+  position: relative;
+  min-width: 0;
+}
+
+.overview-page--workbench .overview-filter-select__trigger span:first-child,
+.overview-page--workbench .overview-toolbar .shared-date-picker__value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.overview-page--workbench .overview-filter-select__arrow,
+.overview-page--workbench .overview-toolbar .shared-date-picker__arrow {
+  flex: 0 0 auto;
+  color: #8a2424 !important;
+  font-size: 11px !important;
+}
+
+.overview-page--workbench .overview-input:hover,
+.overview-page--workbench .overview-filter-select__trigger:hover,
+.overview-page--workbench .overview-toolbar .shared-date-picker__trigger:hover,
+.overview-page--workbench .overview-input:focus,
+.overview-page--workbench .overview-filter-select__trigger:focus-visible,
+.overview-page--workbench .overview-toolbar .shared-date-picker__trigger:focus-visible,
+.overview-page--workbench .overview-toolbar .shared-date-picker__trigger.is-active {
+  border-color: #f0caca !important;
+  background: #fffafa !important;
+  box-shadow: 0 0 0 3px rgba(159, 42, 42, 0.08) !important;
+  outline: none !important;
+}
+
+.overview-page--workbench .overview-filter-select__menu {
+  right: auto !important;
+  left: 0 !important;
+  top: calc(100% + 6px) !important;
+  z-index: 50 !important;
+  width: 100% !important;
+  min-width: 180px !important;
+  max-height: 280px !important;
+  padding: 6px !important;
+  overflow-y: auto !important;
+  border: 1px solid #e4e7ec !important;
+  border-radius: 8px !important;
+  background: #ffffff !important;
+  box-shadow: 0 14px 34px rgba(16, 24, 40, 0.12) !important;
+}
+
+.overview-page--workbench .overview-filter-select__option {
+  min-height: 34px !important;
+  padding: 0 10px !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  color: #101828 !important;
+  font-size: 13px !important;
+  text-align: left !important;
+}
+
+.overview-page--workbench .overview-filter-select__option:hover,
+.overview-page--workbench .overview-filter-select__option.is-selected {
+  background: #fff5f5 !important;
+  color: #7f1d1d !important;
+}
+
+.overview-page--workbench .overview-toolbar__actions {
+  display: flex !important;
+  align-items: end !important;
+  justify-content: flex-end !important;
+  gap: 8px !important;
+}
+
+.overview-page--workbench .overview-toolbar__actions .overview-link-button,
+.overview-page--workbench .overview-toolbar__actions .overview-primary-button {
+  padding: 0 14px !important;
+  white-space: nowrap;
+}
+
+.overview-page--workbench .overview-toolbar__actions .overview-link-button {
+  color: #667085 !important;
+}
+
+.overview-page--workbench .overview-toolbar__actions .overview-link-button:hover:not(:disabled) {
+  border-color: #f0caca !important;
+  background: #fff5f5 !important;
+  color: #7f1d1d !important;
+}
+
+.overview-page--workbench .overview-toolbar__actions .overview-primary-button {
+  border-color: #9f2a2a !important;
+  background: #9f2a2a !important;
+  color: #ffffff !important;
+}
+
+.overview-page--workbench .overview-toolbar__actions .overview-primary-button:hover:not(:disabled) {
+  border-color: #7f1d1d !important;
+  background: #7f1d1d !important;
+}
+
+@media (max-width: 1380px) {
+  .overview-page--workbench .overview-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .overview-page--workbench .overview-toolbar__group--right {
+    grid-template-columns: minmax(260px, 340px) auto;
+    justify-content: start;
+  }
+}
+
+@media (max-width: 980px) {
+  .overview-page--workbench .overview-toolbar__group--left {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .overview-page--workbench .overview-toolbar__group--right {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .overview-page--workbench .overview-toolbar,
+  .overview-page--workbench .overview-toolbar__group--left,
+  .overview-page--workbench .overview-toolbar__group--right {
+    grid-template-columns: 1fr;
+  }
+
+  .overview-page--workbench .overview-toolbar__actions {
+    justify-content: flex-start !important;
+  }
+}
+
+/* overview dashboard-aligned visual refresh */
+.admin-shell:has(.overview-page),
+.admin-shell:has(.overview-page) .admin-shell__frame,
+.admin-shell__main:has(.overview-page) {
+  background: #fbfaf7 !important;
+}
+
+.admin-shell__main:has(.overview-page) {
+  padding: 22px 24px 32px !important;
+}
+
+.admin-shell:has(.overview-page) .admin-shell__sidebar,
+.admin-shell:has(.overview-page) .admin-shell__sidebar-scroll,
+.admin-shell:has(.overview-page) .admin-shell__brand {
+  border-color: #eee7dc !important;
+  background: #ffffff !important;
+  color: #101828 !important;
+}
+
+.admin-shell:has(.overview-page) .admin-shell__title,
+.admin-shell:has(.overview-page) .admin-shell__nav-label,
+.admin-shell:has(.overview-page) .admin-shell__collapse {
+  color: #101828 !important;
+}
+
+.admin-shell:has(.overview-page) .admin-shell__nav-link {
+  border-radius: 8px !important;
+  color: #24314a !important;
+}
+
+.admin-shell:has(.overview-page) .admin-shell__nav-link:hover {
+  background: #fcfbf8 !important;
+  color: #24314a !important;
+}
+
+.admin-shell:has(.overview-page) .admin-shell__nav-link--active {
+  background: #fbf4e6 !important;
+  color: #7a5421 !important;
+  box-shadow: inset 3px 0 0 #b58a4a !important;
+}
+
+.admin-shell:has(.overview-page) .admin-shell__nav-link--active .admin-shell__nav-label,
+.admin-shell:has(.overview-page) .admin-shell__nav-link:hover .admin-shell__nav-label {
+  color: inherit !important;
+}
+
+.admin-shell:has(.overview-page) .admin-shell__active-marker {
+  background: #b58a4a !important;
+}
+
+.admin-shell:has(.overview-page) .admin-shell__collapse {
+  border-color: #e6e1d8 !important;
+  background: #ffffff !important;
+}
+
+.admin-shell:has(.overview-page) .admin-shell__collapse:hover {
+  border-color: #d8bd7a !important;
+  background: #fbf4e6 !important;
+  color: #7a5421 !important;
+}
+
+.overview-page {
+  --overview-dashboard-bg: #fbfaf7;
+  --overview-dashboard-surface: #ffffff;
+  --overview-dashboard-surface-muted: #fcfbf8;
+  --overview-dashboard-surface-subtle: #f7f5f0;
+  --overview-dashboard-table-head: #f8f5ef;
+  --overview-dashboard-border: #e6e1d8;
+  --overview-dashboard-border-soft: #eee7dc;
+  --overview-dashboard-border-control: #ded8ce;
+  --overview-dashboard-text: #24314a;
+  --overview-dashboard-title: #101828;
+  --overview-dashboard-muted: #667085;
+  --overview-dashboard-primary: #24314a;
+  --overview-dashboard-primary-hover: #182233;
+  --overview-dashboard-accent: #b58a4a;
+  --overview-dashboard-accent-hover: #9a6a2f;
+  --overview-dashboard-accent-soft: #fbf4e6;
+  --overview-dashboard-accent-line: #d8bd7a;
+  --overview-dashboard-accent-ink: #7a5421;
+  --overview-dashboard-danger: #b42318;
+  --overview-dashboard-warning: #b76e1e;
+  --overview-dashboard-success: #04706b;
+  --overview-dashboard-shadow: 0 1px 2px rgba(16, 24, 40, 0.03), 0 10px 24px rgba(16, 24, 40, 0.045);
+  --overview-dashboard-shadow-lift: 0 4px 8px rgba(16, 24, 40, 0.055), 0 18px 38px rgba(36, 49, 74, 0.10);
+  --overview-dashboard-shadow-popover: 0 16px 42px rgba(16, 24, 40, 0.14);
+  gap: 14px !important;
+  background: var(--overview-dashboard-bg) !important;
+  color: var(--overview-dashboard-text) !important;
+}
+
+.overview-page * {
+  letter-spacing: 0 !important;
+}
+
+.overview-page__top {
+  gap: 12px !important;
+}
+
+.overview-header,
+.overview-toolbar,
+.overview-panel,
+.overview-loading-panel,
+.overview-modal,
+.overview-workbench,
+.overview-detail-workbench,
+.overview-workbench__sidebar,
+.overview-detail-workbench__sidebar,
+.overview-metric-card,
+.overview-trend__card,
+.overview-diagnosis__card,
+.overview-reason-card,
+.overview-workbench__score-card,
+.overview-detail-workbench__score-card,
+.overview-delivery-monitoring__trend-panel,
+.overview-delivery-monitoring__metric-card {
+  border: 1px solid var(--overview-dashboard-border) !important;
+  border-radius: 8px !important;
+  background: var(--overview-dashboard-surface) !important;
+  box-shadow: var(--overview-dashboard-shadow) !important;
+}
+
+.overview-header {
+  padding: 14px 16px !important;
+}
+
+.overview-toolbar,
+.overview-panel,
+.overview-loading-panel,
+.overview-page--table .overview-toolbar,
+.overview-page--workbench .overview-toolbar {
+  padding: 12px 14px !important;
+}
+
+.overview-header__title,
+.overview-panel__title,
+.overview-modal__title,
+.overview-modal__section-title,
+.overview-workbench__detail-title,
+.overview-detail-workbench__title,
+.overview-metric-menu__section-title,
+.overview-metric-group__title {
+  color: var(--overview-dashboard-title) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+}
+
+.overview-header__title,
+.overview-panel__title,
+.overview-workbench__detail-title,
+.overview-detail-workbench__title {
+  position: relative;
+  padding-left: 14px !important;
+}
+
+.overview-header__title::before,
+.overview-panel__title::before,
+.overview-workbench__detail-title::before,
+.overview-detail-workbench__title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.18em;
+  width: 3px;
+  height: 1.05em;
+  border-radius: 999px;
+  background: var(--overview-dashboard-accent);
+}
+
+.overview-header__title {
+  font-size: 20px !important;
+  line-height: 28px !important;
+}
+
+.overview-header__meta-value {
+  color: var(--overview-dashboard-title) !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+}
+
+.overview-header__meta-label,
+.overview-toolbar__label,
+.overview-page .shared-date-picker__label,
+.overview-table__count,
+.overview-table__secondary,
+.overview-modal__hint,
+.overview-metric-card span,
+.overview-diagnosis__meta-item span,
+.overview-trend__card span,
+.overview-inline-note,
+.overview-pagination__summary,
+.overview-pagination__status,
+.overview-state-panel__text,
+.overview-loading-panel__text,
+.overview-workbench__material-meta,
+.overview-workbench__material-score-label,
+.overview-detail-workbench__subtitle,
+.overview-delivery-monitoring__metric-card-label,
+.overview-delivery-monitoring__metric-card-meta span {
+  color: var(--overview-dashboard-muted) !important;
+}
+
+.overview-input,
+.overview-select,
+.overview-filter-select__trigger,
+.overview-primary-button,
+.overview-secondary-button,
+.overview-link-button,
+.overview-trend__pill,
+.overview-delivery-monitoring__period-button,
+.overview-page .shared-date-picker__trigger,
+.overview-page--table .overview-input,
+.overview-page--table .overview-select,
+.overview-page--table .overview-toolbar .shared-date-picker__trigger,
+.overview-page--table .overview-toolbar__actions .overview-link-button,
+.overview-page--table .overview-toolbar__actions .overview-primary-button,
+.overview-page--workbench .overview-input,
+.overview-page--workbench .overview-filter-select__trigger,
+.overview-page--workbench .overview-toolbar .shared-date-picker__trigger,
+.overview-page--workbench .overview-toolbar__actions .overview-link-button,
+.overview-page--workbench .overview-toolbar__actions .overview-primary-button {
+  min-height: 36px !important;
+  border: 1px solid var(--overview-dashboard-border-control) !important;
+  border-radius: 8px !important;
+  background: var(--overview-dashboard-surface) !important;
+  color: var(--overview-dashboard-text) !important;
+  font-size: 13px !important;
+  box-shadow: none !important;
+}
+
+.overview-input::placeholder,
+.overview-page--workbench .overview-input::placeholder {
+  color: #98a2b3 !important;
+}
+
+.overview-input:hover,
+.overview-select:hover,
+.overview-filter-select__trigger:hover,
+.overview-page .shared-date-picker__trigger:hover,
+.overview-input:focus,
+.overview-select:focus,
+.overview-select:focus-visible,
+.overview-filter-select__trigger:focus-visible,
+.overview-primary-button:focus-visible,
+.overview-secondary-button:focus-visible,
+.overview-link-button:focus-visible,
+.overview-trend__pill:focus-visible,
+.overview-delivery-monitoring__period-button:focus-visible,
+.overview-page .shared-date-picker__trigger:focus-visible,
+.overview-page .shared-date-picker__trigger.is-active,
+.overview-page--workbench .overview-input:hover,
+.overview-page--workbench .overview-filter-select__trigger:hover,
+.overview-page--workbench .overview-toolbar .shared-date-picker__trigger:hover,
+.overview-page--workbench .overview-input:focus,
+.overview-page--workbench .overview-filter-select__trigger:focus-visible,
+.overview-page--workbench .overview-toolbar .shared-date-picker__trigger:focus-visible,
+.overview-page--workbench .overview-toolbar .shared-date-picker__trigger.is-active {
+  border-color: var(--overview-dashboard-accent) !important;
+  background: #fffdf9 !important;
+  box-shadow: 0 0 0 3px rgba(181, 138, 74, 0.14) !important;
+  outline: none !important;
+}
+
+.overview-primary-button,
+.overview-page--workbench .overview-toolbar__actions .overview-primary-button {
+  border-color: var(--overview-dashboard-primary) !important;
+  background: var(--overview-dashboard-primary) !important;
+  color: #ffffff !important;
+  font-weight: 650 !important;
+}
+
+.overview-primary-button:hover:not(:disabled),
+.overview-page--workbench .overview-toolbar__actions .overview-primary-button:hover:not(:disabled) {
+  border-color: var(--overview-dashboard-primary-hover) !important;
+  background: var(--overview-dashboard-primary-hover) !important;
+  color: #ffffff !important;
+}
+
+.overview-link-button,
+.overview-secondary-button,
+.overview-trend__pill,
+.overview-page--workbench .overview-toolbar__actions .overview-link-button {
+  background: var(--overview-dashboard-surface) !important;
+  color: var(--overview-dashboard-text) !important;
+}
+
+.overview-link-button:hover:not(:disabled),
+.overview-secondary-button:hover:not(:disabled),
+.overview-trend__pill:hover,
+.overview-page--workbench .overview-toolbar__actions .overview-link-button:hover:not(:disabled) {
+  border-color: var(--overview-dashboard-accent) !important;
+  background: #fffdf9 !important;
+  color: var(--overview-dashboard-accent-ink) !important;
+  transform: none !important;
+}
+
+.overview-page--table .overview-toolbar,
+.overview-page--workbench .overview-toolbar {
+  gap: 10px 14px !important;
+  border-color: var(--overview-dashboard-border) !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  box-shadow: var(--overview-dashboard-shadow) !important;
+}
+
+.overview-page--workbench .overview-toolbar__label,
+.overview-page--workbench .shared-date-picker__label {
+  color: var(--overview-dashboard-muted) !important;
+}
+
+.overview-page--workbench .overview-filter-select__arrow,
+.overview-page--workbench .overview-toolbar .shared-date-picker__arrow,
+.overview-filter-select__arrow,
+.overview-page .shared-date-picker__arrow {
+  color: #8a7a66 !important;
+}
+
+.overview-panel__header--materials,
+.overview-workbench__sidebar-header,
+.overview-workbench__sidebar-footer,
+.overview-detail-workbench__sidebar-header,
+.overview-modal__header,
+.overview-modal__footer {
+  border-color: var(--overview-dashboard-border-soft) !important;
+  background: var(--overview-dashboard-surface) !important;
+}
+
+.overview-table-wrap,
+.overview-modal__table-wrap,
+.overview-metric-menu,
+.overview-filter-select__menu,
+.overview-page .shared-date-picker__popover,
+.overview-trend__chart,
+.overview-delivery-monitoring__chart,
+.overview-delivery-monitoring__empty-chart,
+.overview-delivery-monitoring__plan-table-wrap {
+  border: 1px solid var(--overview-dashboard-border) !important;
+  border-radius: 8px !important;
+  background: var(--overview-dashboard-surface) !important;
+  box-shadow: none !important;
+}
+
+.overview-metric-menu,
+.overview-filter-select__menu,
+.overview-page .shared-date-picker__popover,
+.overview-modal {
+  box-shadow: var(--overview-dashboard-shadow-popover) !important;
+}
+
+.overview-filter-select__menu,
+.overview-page--workbench .overview-filter-select__menu {
+  right: auto !important;
+  left: 0 !important;
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  padding: 6px !important;
+  border-color: var(--overview-dashboard-border) !important;
+  background: var(--overview-dashboard-surface) !important;
+}
+
+.overview-filter-select__option,
+.overview-page--workbench .overview-filter-select__option {
+  min-height: 34px !important;
+  border: 1px solid transparent !important;
+  border-radius: 6px !important;
+  background: var(--overview-dashboard-surface) !important;
+  color: var(--overview-dashboard-text) !important;
+}
+
+.overview-filter-select__option:hover,
+.overview-filter-select__option.is-selected,
+.overview-page--workbench .overview-filter-select__option:hover,
+.overview-page--workbench .overview-filter-select__option.is-selected {
+  border-color: var(--overview-dashboard-border-soft) !important;
+  background: var(--overview-dashboard-accent-soft) !important;
+  color: var(--overview-dashboard-accent-ink) !important;
+}
+
+.overview-table th,
+.overview-detail-table th,
+.overview-modal table th,
+.overview-table thead .is-sticky-left,
+.overview-table thead .is-sticky-right {
+  border-bottom-color: #e4d9c8 !important;
+  background: var(--overview-dashboard-table-head) !important;
+  color: #344054 !important;
+}
+
+.overview-table td,
+.overview-detail-table td,
+.overview-modal table td,
+.overview-table .is-sticky-left,
+.overview-table .is-sticky-right {
+  border-bottom-color: var(--overview-dashboard-border-soft) !important;
+  background: var(--overview-dashboard-surface) !important;
+  color: var(--overview-dashboard-title) !important;
+}
+
+.overview-table .is-sticky-left {
+  box-shadow: inset -1px 0 0 var(--overview-dashboard-border-soft) !important;
+}
+
+.overview-table .is-sticky-right {
+  box-shadow: inset 1px 0 0 var(--overview-dashboard-border-soft) !important;
+}
+
+.overview-table tbody tr:hover td,
+.overview-table tbody tr:hover .is-sticky-left,
+.overview-table tbody tr:hover .is-sticky-right {
+  background: var(--overview-dashboard-surface-muted) !important;
+}
+
+.overview-table tbody tr.is-selected td,
+.overview-table tbody tr.is-selected .is-sticky-left,
+.overview-table tbody tr.is-selected .is-sticky-right {
+  background: var(--overview-dashboard-accent-soft) !important;
+  color: var(--overview-dashboard-accent-ink) !important;
+}
+
+.overview-table__primary,
+.overview-table__delivery-line,
+.overview-table__material-score,
+.overview-metric-selected__label,
+.overview-workbench__material-title,
+.overview-workbench__score-value,
+.overview-detail-workbench__score-value,
+.overview-delivery-monitoring__metric-card-value,
+.overview-delivery-monitoring__metric-card-meta strong {
+  color: var(--overview-dashboard-title) !important;
+}
+
+.overview-table__title-button:hover .overview-table__primary,
+.overview-table__title-button:focus-visible .overview-table__primary,
+.overview-table__copy-state,
+.overview-table__sort-btn:hover,
+.overview-metric-menu__summary strong {
+  color: var(--overview-dashboard-accent-ink) !important;
+}
+
+.overview-table__sort-triangle.is-up.is-active {
+  border-bottom-color: var(--overview-dashboard-accent) !important;
+}
+
+.overview-table__sort-triangle.is-down.is-active {
+  border-top-color: var(--overview-dashboard-accent) !important;
+}
+
+.overview-pagination--materials {
+  border-top-color: var(--overview-dashboard-border-soft) !important;
+  background: var(--overview-dashboard-surface) !important;
+}
+
+.overview-metric-menu__badge,
+.overview-metric-selected__index,
+.overview-table__icon-btn,
+.overview-metric-menu__item,
+.overview-metric-option,
+.overview-metric-selected__item,
+.overview-metric-group,
+.overview-modal__section,
+.overview-history-summary.overview-modal__section,
+.overview-delivery-monitoring.overview-modal__section,
+.overview-workbench__material-item,
+.overview-delivery-monitoring__card-button,
+.overview-delivery-monitoring__period-button {
+  border-color: var(--overview-dashboard-border) !important;
+  border-radius: 8px !important;
+  background: var(--overview-dashboard-surface) !important;
+  color: var(--overview-dashboard-text) !important;
+  box-shadow: none !important;
+}
+
+.overview-metric-menu__badge,
+.overview-metric-selected__index {
+  border: 1px solid var(--overview-dashboard-accent-line) !important;
+  background: var(--overview-dashboard-accent-soft) !important;
+  color: var(--overview-dashboard-accent-ink) !important;
+}
+
+.overview-metric-menu__item:hover,
+.overview-metric-menu__item.is-active,
+.overview-metric-menu__custom-row.is-active .overview-metric-menu__item,
+.overview-metric-option:hover,
+.overview-metric-option.is-checked,
+.overview-metric-selected__item:hover,
+.overview-trend__pill.is-active,
+.overview-delivery-monitoring__period-button:hover,
+.overview-delivery-monitoring__period-button.is-active,
+.overview-delivery-monitoring__metric-card.is-chartable:hover,
+.overview-delivery-monitoring__metric-card.is-selected,
+.overview-delivery-monitoring__card-button:hover,
+.overview-delivery-monitoring__card-button.is-selected,
+.overview-workbench__material-item:hover,
+.overview-workbench__material-item.is-active {
+  border-color: var(--overview-dashboard-accent-line) !important;
+  background: var(--overview-dashboard-accent-soft) !important;
+  color: var(--overview-dashboard-accent-ink) !important;
+}
+
+.overview-workbench__material-item.is-active {
+  box-shadow: inset 3px 0 0 var(--overview-dashboard-accent) !important;
+}
+
+.overview-delivery-monitoring__metric-card {
+  transform: translateY(0) !important;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease !important;
+}
+
+.overview-delivery-monitoring__metric-card.is-chartable:hover,
+.overview-delivery-monitoring__metric-card.is-selected {
+  box-shadow: var(--overview-dashboard-shadow-lift) !important;
+  transform: translateY(-1px) !important;
+}
+
+.overview-state-panel--error,
+.overview-delivery-monitoring__plan-state.is-error {
+  border-color: #eadbc5 !important;
+  background: #fffaf0 !important;
+  color: var(--overview-dashboard-danger) !important;
+}
+
+.overview-page .shared-date-picker__calendar-panel,
+.overview-page .shared-date-picker__calendar-nav,
+.overview-page .shared-date-picker__input {
+  border-color: var(--overview-dashboard-border) !important;
+  border-radius: 8px !important;
+  background: var(--overview-dashboard-surface) !important;
+  color: var(--overview-dashboard-text) !important;
+}
+
+.overview-page .shared-date-picker__calendar-day {
+  border-radius: 6px !important;
+  color: var(--overview-dashboard-text) !important;
+}
+
+.overview-page .shared-date-picker__calendar-day:hover:not(:disabled),
+.overview-page .shared-date-picker__calendar-day--range {
+  background: var(--overview-dashboard-accent-soft) !important;
+  color: var(--overview-dashboard-accent-ink) !important;
+}
+
+.overview-page .shared-date-picker__calendar-day--active {
+  border-color: var(--overview-dashboard-primary) !important;
+  background: var(--overview-dashboard-primary) !important;
+  color: #ffffff !important;
+}
+
+/* Match the overview date picker to the dashboard date popover treatment. */
+.overview-page .shared-date-picker__popover {
+  top: calc(100% + 6px) !important;
+  width: min(560px, calc(100vw - 24px)) !important;
+  padding: 12px !important;
+  border: 1px solid var(--overview-dashboard-border) !important;
+  border-radius: 10px !important;
+  background: #ffffff !important;
+  color: var(--overview-dashboard-text) !important;
+  box-shadow: 0 18px 44px rgba(16, 24, 40, 0.14) !important;
+}
+
+.overview-page .shared-date-picker__panel {
+  gap: 10px !important;
+  background: #ffffff !important;
+}
+
+.overview-page .shared-date-picker__header {
+  gap: 3px !important;
+}
+
+.overview-page .shared-date-picker__title {
+  color: var(--overview-dashboard-title) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+.overview-page .shared-date-picker__subtitle,
+.overview-page .shared-date-picker__input-label,
+.overview-page .shared-date-picker__calendar-weekday {
+  color: var(--overview-dashboard-muted) !important;
+}
+
+.overview-page .shared-date-picker__inputs {
+  gap: 8px !important;
+}
+
+.overview-page .shared-date-picker__input-card {
+  gap: 4px !important;
+}
+
+.overview-page .shared-date-picker__input {
+  min-height: 34px !important;
+  border: 1px solid var(--overview-dashboard-border-control) !important;
+  border-radius: 8px !important;
+  background: #ffffff !important;
+  color: var(--overview-dashboard-text) !important;
+  box-shadow: none !important;
+}
+
+.overview-page .shared-date-picker__input:hover,
+.overview-page .shared-date-picker__input:focus {
+  border-color: var(--overview-dashboard-accent-line) !important;
+  background: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(181, 138, 74, 0.14) !important;
+  outline: none !important;
+}
+
+.overview-page .shared-date-picker__calendar-grid {
+  gap: 8px !important;
+}
+
+.overview-page .shared-date-picker__calendar-panel {
+  padding: 8px !important;
+  border: 1px solid var(--overview-dashboard-border-soft) !important;
+  border-radius: 8px !important;
+  background: #ffffff !important;
+}
+
+.overview-page .shared-date-picker__calendar-header {
+  gap: 6px !important;
+  margin-bottom: 8px !important;
+}
+
+.overview-page .shared-date-picker__calendar-title {
+  color: var(--overview-dashboard-title) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+.overview-page .shared-date-picker__calendar-nav {
+  width: 24px !important;
+  height: 24px !important;
+  border: 1px solid var(--overview-dashboard-border-soft) !important;
+  border-radius: 6px !important;
+  background: #ffffff !important;
+  color: var(--overview-dashboard-muted) !important;
+  box-shadow: none !important;
+}
+
+.overview-page .shared-date-picker__calendar-nav:hover {
+  border-color: var(--overview-dashboard-accent-line) !important;
+  background: var(--overview-dashboard-accent-soft) !important;
+  color: var(--overview-dashboard-accent-ink) !important;
+}
+
+.overview-page .shared-date-picker__calendar-weekdays,
+.overview-page .shared-date-picker__calendar-days {
+  gap: 3px !important;
+}
+
+.overview-page .shared-date-picker__calendar-day {
+  min-height: 26px !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  color: var(--overview-dashboard-text) !important;
+}
+
+.overview-page .shared-date-picker__calendar-day--muted,
+.overview-page .shared-date-picker__calendar-day:disabled {
+  color: #c8ced8 !important;
+}
+
+.overview-page .shared-date-picker__calendar-day:hover:not(:disabled),
+.overview-page .shared-date-picker__calendar-day--range {
+  border-color: transparent !important;
+  background: var(--overview-dashboard-accent-soft) !important;
+  color: var(--overview-dashboard-accent-ink) !important;
+}
+
+.overview-page .shared-date-picker__calendar-day--active,
+.overview-page .shared-date-picker__calendar-day--active:hover:not(:disabled) {
+  border-color: var(--overview-dashboard-primary) !important;
+  background: var(--overview-dashboard-primary) !important;
+  color: #ffffff !important;
+}
+
+.overview-page .shared-date-picker__footer {
+  gap: 8px !important;
+  padding-top: 2px !important;
+}
+
+.overview-page .shared-date-picker__footer .overview-link-button,
+.overview-page .shared-date-picker__footer .overview-primary-button {
+  min-height: 34px !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+.overview-page .shared-date-picker__footer .overview-link-button {
+  border: 1px solid var(--overview-dashboard-border) !important;
+  background: #ffffff !important;
+  color: var(--overview-dashboard-text) !important;
+}
+
+.overview-page .shared-date-picker__footer .overview-link-button:hover {
+  border-color: var(--overview-dashboard-accent-line) !important;
+  background: var(--overview-dashboard-accent-soft) !important;
+  color: var(--overview-dashboard-accent-ink) !important;
+}
+
+.overview-page .shared-date-picker__footer .overview-primary-button {
+  border-color: var(--overview-dashboard-primary) !important;
+  background: var(--overview-dashboard-primary) !important;
+  color: #ffffff !important;
+}
+
+.overview-page .shared-date-picker__footer .overview-primary-button:hover:not(:disabled) {
+  border-color: var(--overview-dashboard-primary-hover) !important;
+  background: var(--overview-dashboard-primary-hover) !important;
+  color: #ffffff !important;
+}
+
+.overview-page .overview-toolbar__date-range .shared-date-picker__popover--dashboard {
+  right: 0 !important;
+  left: auto !important;
+  width: min(690px, calc(100vw - 24px)) !important;
+  min-width: min(690px, calc(100vw - 24px)) !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+.overview-page .overview-toolbar__date-range .shared-date-picker__panel--dashboard {
+  display: grid !important;
+  grid-template-columns: 104px minmax(0, 1fr) !important;
+  gap: 0 !important;
+  min-height: 316px !important;
+}
+
+.overview-page .overview-toolbar__date-range .shared-date-picker__panel--dashboard > .shared-date-picker__header,
+.overview-page .overview-toolbar__date-range .shared-date-picker__panel--dashboard > .shared-date-picker__inputs,
+.overview-page .overview-toolbar__date-range .shared-date-picker__panel--dashboard > .shared-date-picker__calendar-grid,
+.overview-page .overview-toolbar__date-range .shared-date-picker__panel--dashboard > .shared-date-picker__footer {
+  display: none !important;
+}
+
+.overview-page .overview-toolbar__date-range .shared-date-picker__quick-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  padding: 12px 10px !important;
+  border-right: 1px solid var(--overview-dashboard-border-soft) !important;
+  background: #ffffff !important;
+}
+
+.overview-page .overview-toolbar__date-range .shared-date-picker__quick-list .shared-date-picker__title {
+  margin-bottom: 0 !important;
+  color: var(--overview-dashboard-title) !important;
+}
+
+.overview-page .overview-toolbar__date-range .shared-date-picker__quick-list .shared-date-picker__subtitle {
+  margin-bottom: 6px !important;
+  color: var(--overview-dashboard-muted) !important;
+  font-size: 11px !important;
+  line-height: 1.4 !important;
+}
+
+.overview-page .overview-toolbar__date-range .shared-date-picker__quick-button {
+  min-height: 31px !important;
+  padding: 0 10px !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  background: #ffffff !important;
+  color: var(--overview-dashboard-text) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  text-align: left !important;
+  box-shadow: none !important;
+}
+
+.overview-page .overview-toolbar__date-range .shared-date-picker__quick-button:hover,
+.overview-page .overview-toolbar__date-range .shared-date-picker__quick-button.is-active {
+  border-color: var(--overview-dashboard-accent-soft) !important;
+  background: var(--overview-dashboard-accent-soft) !important;
+  color: var(--overview-dashboard-accent-ink) !important;
+}
+
+.overview-page .overview-toolbar__date-range .shared-date-picker__calendar-content {
+  display: flex !important;
+  min-width: 0 !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  padding: 14px !important;
+  background: #ffffff !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+.overview-page .overview-toolbar__date-range .shared-date-picker__calendar-content .shared-date-picker__calendar-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+
+.overview-page .overview-toolbar__date-range .shared-date-picker__calendar-content .shared-date-picker__calendar-panel {
+  min-width: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+}
+
+.overview-page .overview-toolbar__date-range .shared-date-picker__calendar-content .shared-date-picker__calendar-header {
+  display: grid !important;
+  grid-template-columns: 28px minmax(0, 1fr) 28px !important;
+  margin-bottom: 8px !important;
+}
+
+.overview-page .overview-toolbar__date-range .shared-date-picker__calendar-content .shared-date-picker__calendar-nav {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 8px !important;
+}
+
+.overview-page .overview-toolbar__date-range .shared-date-picker__calendar-content .shared-date-picker__calendar-title {
+  font-size: 14px !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+
+.overview-page .overview-toolbar__date-range .shared-date-picker__calendar-content .shared-date-picker__calendar-weekdays,
+.overview-page .overview-toolbar__date-range .shared-date-picker__calendar-content .shared-date-picker__calendar-days {
+  gap: 4px !important;
+}
+
+.overview-page .overview-toolbar__date-range .shared-date-picker__calendar-content .shared-date-picker__calendar-day {
+  min-height: 28px !important;
+  font-size: 13px !important;
+}
+
+.overview-page .overview-toolbar__date-range .shared-date-picker__calendar-content .shared-date-picker__footer {
+  margin-top: 2px !important;
+}
+
+.overview-page .overview-toolbar__date-range .shared-date-picker__calendar-content .overview-link-button,
+.overview-page .overview-toolbar__date-range .shared-date-picker__calendar-content .overview-primary-button {
+  min-width: 52px !important;
+  min-height: 32px !important;
+}
+
+.overview-page .overview-toolbar__date-range .shared-date-picker__calendar-content .overview-primary-button {
+  border-color: var(--overview-dashboard-accent) !important;
+  background: var(--overview-dashboard-accent) !important;
+}
+
+.overview-page .overview-toolbar__date-range .shared-date-picker__calendar-content .overview-primary-button:hover:not(:disabled) {
+  border-color: var(--overview-dashboard-accent-hover) !important;
+  background: var(--overview-dashboard-accent-hover) !important;
+}
+
+.overview-page .overview-toolbar__date-range .shared-date-picker__calendar-content .overview-link-button,
+.overview-page .overview-toolbar__date-range .shared-date-picker__calendar-content .overview-primary-button {
+  font-size: 0 !important;
+}
+
+.overview-page .overview-toolbar__date-range .shared-date-picker__calendar-content .overview-link-button::before {
+  content: "\53d6\6d88";
+  font-size: 13px !important;
+}
+
+.overview-page .overview-toolbar__date-range .shared-date-picker__calendar-content .overview-primary-button::before {
+  content: "\5e94\7528";
+  font-size: 13px !important;
+}
+
+/* Keep overview filters content-sized instead of stretching every select across the row. */
+.overview-page .overview-toolbar {
+  grid-template-columns: minmax(0, max-content) minmax(max-content, auto) !important;
+  justify-content: space-between !important;
+}
+
+.overview-page .overview-toolbar__group--left {
+  grid-template-columns: 190px 190px 190px 320px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  justify-content: start !important;
+}
+
+.overview-page .overview-toolbar__field:not(.overview-toolbar__field--keyword) {
+  width: 190px !important;
+}
+
+.overview-page .overview-toolbar__field--keyword {
+  width: 320px !important;
+}
+
+@media (max-width: 1440px) {
+  .overview-page .overview-toolbar__group--left {
+    grid-template-columns: 170px 170px 170px minmax(260px, 1fr) !important;
+  }
+
+  .overview-page .overview-toolbar__field:not(.overview-toolbar__field--keyword) {
+    width: 170px !important;
+  }
+
+  .overview-page .overview-toolbar__field--keyword {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 1120px) {
+  .overview-page .overview-toolbar {
+    grid-template-columns: 1fr !important;
+  }
+
+  .overview-page .overview-toolbar__group--left {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .overview-page .overview-toolbar__field:not(.overview-toolbar__field--keyword),
+  .overview-page .overview-toolbar__field--keyword {
+    width: 100% !important;
+  }
+}
+
+/* Sync the overview workbench internals with the dashboard visual language. */
+.overview-page .overview-workbench {
+  grid-template-columns: clamp(260px, 15vw, 288px) minmax(0, 1fr) !important;
+  border-color: var(--overview-dashboard-border) !important;
+  background: var(--overview-dashboard-surface) !important;
+  box-shadow: var(--overview-dashboard-shadow) !important;
+}
+
+.overview-page .overview-workbench__sidebar {
+  border-right: 1px solid var(--overview-dashboard-border-soft) !important;
+  background: var(--overview-dashboard-surface) !important;
+  box-shadow: none !important;
+}
+
+.overview-page .overview-workbench__sidebar-list {
+  gap: 8px !important;
+  padding: 12px 12px 10px !important;
+}
+
+.overview-page .overview-workbench__material-item {
+  min-height: 72px !important;
+  padding: 10px 11px !important;
+  border: 1px solid var(--overview-dashboard-border) !important;
+  border-radius: 8px !important;
+  background: var(--overview-dashboard-surface) !important;
+  color: var(--overview-dashboard-text) !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    box-shadow 0.18s ease !important;
+}
+
+.overview-page .overview-workbench__material-item:hover {
+  border-color: var(--overview-dashboard-accent-line) !important;
+  background: #fffdf9 !important;
+  box-shadow: 0 6px 14px rgba(16, 24, 40, 0.045) !important;
+}
+
+.overview-page .overview-workbench__material-item.is-active {
+  border-color: var(--overview-dashboard-accent-line) !important;
+  background: #fffaf2 !important;
+  box-shadow:
+    inset 3px 0 0 var(--overview-dashboard-accent),
+    0 6px 16px rgba(181, 138, 74, 0.11) !important;
+}
+
+.overview-page .overview-workbench__material-title,
+.overview-page .overview-workbench__material-item.is-high-risk .overview-workbench__material-title,
+.overview-page .overview-workbench__material-item.is-high-risk:hover .overview-workbench__material-title,
+.overview-page .overview-workbench__material-item.is-high-risk.is-active .overview-workbench__material-title {
+  color: var(--overview-dashboard-title) !important;
+  font-size: 13px !important;
+  line-height: 1.42 !important;
+  font-weight: 700 !important;
+}
+
+.overview-page .overview-workbench__material-score {
+  color: var(--overview-dashboard-title) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
+
+.overview-page .overview-workbench__material-item.is-high-risk .overview-workbench__material-score,
+.overview-page .overview-workbench__material-item.is-high-risk:hover .overview-workbench__material-score,
+.overview-page .overview-workbench__material-item.is-high-risk.is-active .overview-workbench__material-score {
+  color: var(--overview-dashboard-danger) !important;
+}
+
+.overview-page .overview-workbench__sidebar-footer {
+  gap: 8px !important;
+  padding: 10px 12px 12px !important;
+  border-top: 1px solid var(--overview-dashboard-border-soft) !important;
+  background: var(--overview-dashboard-surface) !important;
+}
+
+.overview-page .overview-workbench__sidebar-footer .overview-pagination__status {
+  min-height: 34px !important;
+  border: 1px solid var(--overview-dashboard-border-soft) !important;
+  border-radius: 8px !important;
+  background: var(--overview-dashboard-surface-muted) !important;
+  color: var(--overview-dashboard-muted) !important;
+}
+
+.overview-page .overview-workbench__detail {
+  background: var(--overview-dashboard-surface) !important;
+}
+
+.overview-page .overview-workbench__detail-header {
+  grid-template-columns: minmax(0, 1fr) auto auto !important;
+  padding: 14px 16px !important;
+  border-bottom: 1px solid var(--overview-dashboard-border-soft) !important;
+  background: var(--overview-dashboard-surface) !important;
+  box-shadow: none !important;
+}
+
+.overview-page .overview-workbench__detail-title {
+  color: var(--overview-dashboard-title) !important;
+  font-size: 18px !important;
+  line-height: 1.3 !important;
+  font-weight: 700 !important;
+}
+
+.overview-page .overview-workbench__detail-meta {
+  gap: 10px 14px !important;
+  padding: 7px 11px !important;
+  border: 1px solid var(--overview-dashboard-border-soft) !important;
+  border-radius: 8px !important;
+  background: var(--overview-dashboard-surface) !important;
+  box-shadow: none !important;
+}
+
+.overview-page .overview-workbench__detail-meta-label {
+  color: var(--overview-dashboard-muted) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+.overview-page .overview-workbench__detail-meta-value {
+  color: var(--overview-dashboard-title) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
+
+.overview-page .overview-workbench__detail-header-side .overview-link-button {
+  min-height: 32px !important;
+  padding: 0 12px !important;
+  border-radius: 8px !important;
+}
+
+.overview-page .overview-workbench__detail-content {
+  gap: 14px !important;
+  padding: 14px 18px 18px !important;
+  background: var(--overview-dashboard-surface) !important;
+}
+
+.overview-page .overview-history-summary.overview-modal__section,
+.overview-page .overview-delivery-monitoring.overview-modal__section {
+  padding: 14px !important;
+  border: 1px solid var(--overview-dashboard-border) !important;
+  border-radius: 8px !important;
+  background: var(--overview-dashboard-surface) !important;
+  box-shadow: none !important;
+}
+
+.overview-page .overview-history-summary__chain-grid {
+  gap: 8px !important;
+}
+
+.overview-page .overview-history-summary__summary-bar {
+  border: 1px solid var(--overview-dashboard-border-soft) !important;
+  border-radius: 8px !important;
+  background: var(--overview-dashboard-surface-muted) !important;
+  box-shadow: none !important;
+}
+
+.overview-page .overview-history-summary__chain-module {
+  min-height: 78px !important;
+  gap: 5px !important;
+  padding: 8px 10px !important;
+  border: 1px solid var(--overview-dashboard-border-soft) !important;
+  border-radius: 8px !important;
+  background: var(--overview-dashboard-surface) !important;
+  box-shadow: none !important;
+}
+
+.overview-page .overview-history-summary__chain-head span,
+.overview-page .overview-history-summary__chain-aux span {
+  color: var(--overview-dashboard-muted) !important;
+}
+
+.overview-page .overview-history-summary__chain-primary-value {
+  color: var(--overview-dashboard-title) !important;
+  font-size: 15px !important;
+}
+
+.overview-page .overview-history-summary__chain-aux strong {
+  color: var(--overview-dashboard-title) !important;
+}
+
+.overview-page .overview-delivery-monitoring > .overview-panel__header {
+  align-items: flex-start !important;
+  gap: 12px !important;
+  padding-bottom: 12px !important;
+  border-bottom: 1px solid var(--overview-dashboard-border-soft) !important;
+}
+
+.overview-page .overview-delivery-monitoring__header-side {
+  gap: 8px 10px !important;
+}
+
+.overview-page .overview-delivery-monitoring__header-meta {
+  gap: 6px 12px !important;
+  color: var(--overview-dashboard-muted) !important;
+}
+
+.overview-page .overview-delivery-monitoring__period-button {
+  min-height: 32px !important;
+  padding: 0 11px !important;
+  border: 1px solid var(--overview-dashboard-border) !important;
+  border-radius: 8px !important;
+  background: var(--overview-dashboard-surface) !important;
+  color: var(--overview-dashboard-text) !important;
+  box-shadow: none !important;
+}
+
+.overview-page .overview-delivery-monitoring__period-button:hover,
+.overview-page .overview-delivery-monitoring__period-button.is-active {
+  border-color: var(--overview-dashboard-accent-line) !important;
+  background: var(--overview-dashboard-accent-soft) !important;
+  color: var(--overview-dashboard-accent-ink) !important;
+  box-shadow: none !important;
+}
+
+.overview-page .overview-delivery-monitoring__date-picker {
+  width: 248px !important;
+}
+
+.overview-page--workbench .overview-delivery-monitoring__date-picker > .shared-date-picker > .shared-date-picker__label {
+  display: none !important;
+}
+
+.overview-page .overview-delivery-monitoring__date-picker .shared-date-picker__trigger {
+  min-height: 32px !important;
+  border-color: var(--overview-dashboard-border) !important;
+  border-radius: 8px !important;
+  background: var(--overview-dashboard-surface) !important;
+  color: var(--overview-dashboard-text) !important;
+  box-shadow: none !important;
+}
+
+.overview-page .overview-delivery-monitoring__date-picker .shared-date-picker__trigger:hover,
+.overview-page .overview-delivery-monitoring__date-picker .shared-date-picker__trigger.is-active,
+.overview-page .overview-delivery-monitoring__date-picker .shared-date-picker__trigger:focus-visible {
+  border-color: var(--overview-dashboard-accent-line) !important;
+  background: #fffdf9 !important;
+  box-shadow: 0 0 0 3px rgba(181, 138, 74, 0.14) !important;
+}
+
+.overview-page .overview-delivery-monitoring__date-picker .shared-date-picker__popover {
+  right: 0 !important;
+  left: auto !important;
+  width: min(560px, calc(100vw - 24px)) !important;
+  z-index: 80 !important;
+}
+
+.overview-page--workbench .overview-delivery-monitoring__date-picker .shared-date-picker__popover--dashboard {
+  right: 0 !important;
+  left: auto !important;
+  width: min(636px, calc(100vw - 24px)) !important;
+  min-width: min(636px, calc(100vw - 24px)) !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  z-index: 120 !important;
+}
+
+.overview-page--workbench .overview-delivery-monitoring__date-picker .shared-date-picker__panel--dashboard {
+  display: grid !important;
+  grid-template-columns: 100px minmax(0, 1fr) !important;
+  gap: 0 !important;
+  min-height: 298px !important;
+  background: #ffffff !important;
+}
+
+.overview-page--workbench .overview-delivery-monitoring__date-picker .shared-date-picker__panel--dashboard > .shared-date-picker__header,
+.overview-page--workbench .overview-delivery-monitoring__date-picker .shared-date-picker__panel--dashboard > .shared-date-picker__inputs,
+.overview-page--workbench .overview-delivery-monitoring__date-picker .shared-date-picker__panel--dashboard > .shared-date-picker__calendar-grid,
+.overview-page--workbench .overview-delivery-monitoring__date-picker .shared-date-picker__panel--dashboard > .shared-date-picker__footer {
+  display: none !important;
+}
+
+.overview-page--workbench .overview-delivery-monitoring__date-picker .shared-date-picker__quick-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  padding: 12px 9px !important;
+  border-right: 1px solid var(--overview-dashboard-border-soft) !important;
+  background: #ffffff !important;
+}
+
+.overview-page--workbench .overview-delivery-monitoring__date-picker .shared-date-picker__quick-list .shared-date-picker__title {
+  margin-bottom: 0 !important;
+  color: var(--overview-dashboard-title) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+.overview-page--workbench .overview-delivery-monitoring__date-picker .shared-date-picker__quick-list .shared-date-picker__subtitle {
+  margin-bottom: 5px !important;
+  color: var(--overview-dashboard-muted) !important;
+  font-size: 11px !important;
+  line-height: 1.4 !important;
+}
+
+.overview-page--workbench .overview-delivery-monitoring__date-picker .shared-date-picker__quick-button {
+  min-height: 29px !important;
+  padding: 0 9px !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  background: #ffffff !important;
+  color: var(--overview-dashboard-text) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-align: left !important;
+  box-shadow: none !important;
+}
+
+.overview-page--workbench .overview-delivery-monitoring__date-picker .shared-date-picker__quick-button:hover,
+.overview-page--workbench .overview-delivery-monitoring__date-picker .shared-date-picker__quick-button.is-active {
+  border-color: var(--overview-dashboard-accent-soft) !important;
+  background: var(--overview-dashboard-accent-soft) !important;
+  color: var(--overview-dashboard-accent-ink) !important;
+}
+
+.overview-page--workbench .overview-delivery-monitoring__date-picker .shared-date-picker__calendar-content {
+  display: flex !important;
+  min-width: 0 !important;
+  flex-direction: column !important;
+  gap: 9px !important;
+  padding: 13px !important;
+  background: #ffffff !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+.overview-page--workbench .overview-delivery-monitoring__date-picker .shared-date-picker__calendar-content .shared-date-picker__calendar-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+
+.overview-page--workbench .overview-delivery-monitoring__date-picker .shared-date-picker__calendar-content .shared-date-picker__calendar-panel {
+  min-width: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: #ffffff !important;
+}
+
+.overview-page--workbench .overview-delivery-monitoring__date-picker .shared-date-picker__calendar-content .shared-date-picker__calendar-header {
+  display: grid !important;
+  grid-template-columns: 26px minmax(0, 1fr) 26px !important;
+  margin-bottom: 7px !important;
+}
+
+.overview-page--workbench .overview-delivery-monitoring__date-picker .shared-date-picker__calendar-content .shared-date-picker__calendar-nav {
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 8px !important;
+}
+
+.overview-page--workbench .overview-delivery-monitoring__date-picker .shared-date-picker__calendar-content .shared-date-picker__calendar-title {
+  color: var(--overview-dashboard-title) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+
+.overview-page--workbench .overview-delivery-monitoring__date-picker .shared-date-picker__calendar-content .shared-date-picker__calendar-weekdays,
+.overview-page--workbench .overview-delivery-monitoring__date-picker .shared-date-picker__calendar-content .shared-date-picker__calendar-days {
+  gap: 4px !important;
+}
+
+.overview-page--workbench .overview-delivery-monitoring__date-picker .shared-date-picker__calendar-content .shared-date-picker__calendar-day {
+  min-height: 26px !important;
+  font-size: 12px !important;
+}
+
+.overview-page--workbench .overview-delivery-monitoring__date-picker .shared-date-picker__calendar-content .shared-date-picker__footer {
+  margin-top: 1px !important;
+}
+
+.overview-page--workbench .overview-delivery-monitoring__date-picker .shared-date-picker__calendar-content .overview-link-button,
+.overview-page--workbench .overview-delivery-monitoring__date-picker .shared-date-picker__calendar-content .overview-primary-button {
+  min-width: 52px !important;
+  min-height: 32px !important;
+  font-size: 0 !important;
+}
+
+.overview-page--workbench .overview-delivery-monitoring__date-picker .shared-date-picker__calendar-content .overview-primary-button {
+  border-color: var(--overview-dashboard-accent) !important;
+  background: var(--overview-dashboard-accent) !important;
+}
+
+.overview-page--workbench .overview-delivery-monitoring__date-picker .shared-date-picker__calendar-content .overview-primary-button:hover:not(:disabled) {
+  border-color: var(--overview-dashboard-accent-hover) !important;
+  background: var(--overview-dashboard-accent-hover) !important;
+}
+
+.overview-page--workbench .overview-delivery-monitoring__date-picker .shared-date-picker__calendar-content .overview-link-button::before {
+  content: "\53d6\6d88";
+  font-size: 13px !important;
+}
+
+.overview-page--workbench .overview-delivery-monitoring__date-picker .shared-date-picker__calendar-content .overview-primary-button::before {
+  content: "\5e94\7528";
+  font-size: 13px !important;
+}
+
+.overview-page .overview-delivery-monitoring__metric-grid {
+  gap: 8px !important;
+}
+
+.overview-page .overview-delivery-monitoring__metric-card {
+  min-height: 98px !important;
+  gap: 6px !important;
+  padding: 9px 10px !important;
+  border: 1px solid var(--overview-dashboard-border) !important;
+  border-radius: 8px !important;
+  background: var(--overview-dashboard-surface) !important;
+  box-shadow: none !important;
+}
+
+.overview-page .overview-delivery-monitoring__metric-card.is-chartable:hover {
+  border-color: var(--overview-dashboard-accent-line) !important;
+  background: #fffdf9 !important;
+  box-shadow: 0 6px 14px rgba(16, 24, 40, 0.045) !important;
+}
+
+.overview-page .overview-delivery-monitoring__metric-card.is-selected {
+  border-color: var(--overview-dashboard-accent-line) !important;
+  background: var(--overview-dashboard-accent-soft) !important;
+  box-shadow: inset 3px 0 0 var(--overview-dashboard-accent) !important;
+}
+
+.overview-page .overview-delivery-monitoring__metric-card-label,
+.overview-page .overview-delivery-monitoring__metric-card span {
+  color: var(--overview-dashboard-muted) !important;
+}
+
+.overview-page .overview-delivery-monitoring__metric-card-value,
+.overview-page .overview-delivery-monitoring__metric-card strong {
+  color: var(--overview-dashboard-title) !important;
+}
+
+.overview-page .overview-delivery-monitoring__metric-card-meta {
+  padding-top: 5px !important;
+  border-top: 1px solid var(--overview-dashboard-border-soft) !important;
+}
+
+.overview-page .overview-delivery-monitoring__trend-panel {
+  gap: 10px !important;
+  padding: 10px !important;
+  border: 1px solid var(--overview-dashboard-border) !important;
+  border-radius: 8px !important;
+  background: var(--overview-dashboard-surface) !important;
+  box-shadow: none !important;
+}
+
+.overview-page .overview-delivery-monitoring__chart,
+.overview-page .overview-delivery-monitoring__empty-chart {
+  border: 1px solid var(--overview-dashboard-border-soft) !important;
+  border-radius: 8px !important;
+  background: var(--overview-dashboard-surface) !important;
+  box-shadow: none !important;
+}
+
+.overview-page .overview-delivery-monitoring__chart {
+  height: 330px !important;
+  padding: 10px 12px !important;
+}
+
+.overview-page .overview-delivery-monitoring__chart-grid-line {
+  stroke: var(--overview-dashboard-border-soft) !important;
+}
+
+.overview-page .overview-delivery-monitoring__chart-hover-line {
+  stroke: #98a2b3 !important;
+}
+
+.overview-page .overview-delivery-monitoring__chart-labels {
+  color: var(--overview-dashboard-muted) !important;
+}
+
+.overview-page .overview-delivery-monitoring__tooltip {
+  border: 1px solid var(--overview-dashboard-border) !important;
+  border-radius: 8px !important;
+  background: rgba(255, 255, 255, 0.98) !important;
+  box-shadow: var(--overview-dashboard-shadow-popover) !important;
+}
+
+.overview-page .overview-delivery-monitoring__plan-state,
+.overview-page .overview-delivery-monitoring__plan-summary div,
+.overview-page .overview-delivery-monitoring__plan-table-wrap {
+  border-color: var(--overview-dashboard-border) !important;
+  border-radius: 8px !important;
+  background: var(--overview-dashboard-surface) !important;
+}
+
+.overview-page .overview-workbench__sidebar-list,
+.overview-page .overview-workbench__detail-content,
+.overview-page .overview-delivery-monitoring__chart,
+.overview-page .overview-delivery-monitoring__plan-table-wrap {
+  scrollbar-color: #d8cdbd transparent !important;
+  scrollbar-width: thin !important;
+}
+
+.overview-page .overview-workbench__sidebar-list::-webkit-scrollbar,
+.overview-page .overview-workbench__detail-content::-webkit-scrollbar,
+.overview-page .overview-delivery-monitoring__chart::-webkit-scrollbar,
+.overview-page .overview-delivery-monitoring__plan-table-wrap::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.overview-page .overview-workbench__sidebar-list::-webkit-scrollbar-track,
+.overview-page .overview-workbench__detail-content::-webkit-scrollbar-track,
+.overview-page .overview-delivery-monitoring__chart::-webkit-scrollbar-track,
+.overview-page .overview-delivery-monitoring__plan-table-wrap::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.overview-page .overview-workbench__sidebar-list::-webkit-scrollbar-thumb,
+.overview-page .overview-workbench__detail-content::-webkit-scrollbar-thumb,
+.overview-page .overview-delivery-monitoring__chart::-webkit-scrollbar-thumb,
+.overview-page .overview-delivery-monitoring__plan-table-wrap::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-color: #d8cdbd;
+  background-clip: padding-box;
+}
+
+.overview-modal__backdrop {
+  background: rgba(16, 24, 40, 0.34) !important;
+  backdrop-filter: blur(1px);
+}
+
+.overview-modal__eyebrow {
+  display: none !important;
+}
+
+@media (max-width: 640px) {
+  .admin-shell__main:has(.overview-page) {
+    padding: 16px !important;
+  }
+
+  .overview-header,
+  .overview-toolbar,
+  .overview-panel,
+  .overview-loading-panel,
+  .overview-page--table .overview-toolbar,
+  .overview-page--workbench .overview-toolbar {
+    padding: 10px !important;
+  }
+}
+
+/* Final overview approval pass: modal layering, workbench density, and scroll details. */
+.overview-modal__mask,
+.overview-modal__backdrop {
+  z-index: 0 !important;
+}
+
+.overview-modal-layer,
+.overview-modal-layer--workbench {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2400 !important;
+  border-radius: 0 !important;
+  overflow: hidden !important;
+}
+
+.overview-modal {
+  z-index: 1 !important;
+}
+
+.overview-page .overview-toolbar {
+  gap: 12px 20px !important;
+}
+
+.overview-page .overview-toolbar__group--left {
+  gap: 10px 12px !important;
+  padding-right: 18px !important;
+  border-right: 1px solid var(--overview-dashboard-border-soft) !important;
+}
+
+.overview-page .overview-toolbar__group--right {
+  gap: 10px 12px !important;
+  padding-left: 2px !important;
+  justify-content: end !important;
+}
+
+.overview-page .overview-history-summary__chain-grid,
+.overview-page .overview-delivery-monitoring__metric-grid {
+  overflow-x: visible !important;
+  overflow-y: hidden !important;
+  padding-bottom: 0 !important;
+  scrollbar-color: rgba(216, 205, 189, 0.72) transparent !important;
+  scrollbar-width: thin !important;
+}
+
+.overview-page .overview-history-summary__chain-grid {
+  grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+}
+
+.overview-page .overview-delivery-monitoring__metric-grid {
+  grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+}
+
+.overview-page .overview-history-summary__chain-grid::-webkit-scrollbar,
+.overview-page .overview-delivery-monitoring__metric-grid::-webkit-scrollbar,
+.overview-modal__table-wrap::-webkit-scrollbar {
+  width: 8px;
+  height: 6px;
+}
+
+.overview-page .overview-history-summary__chain-grid::-webkit-scrollbar-track,
+.overview-page .overview-delivery-monitoring__metric-grid::-webkit-scrollbar-track,
+.overview-modal__table-wrap::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.overview-page .overview-history-summary__chain-grid::-webkit-scrollbar-thumb,
+.overview-page .overview-delivery-monitoring__metric-grid::-webkit-scrollbar-thumb,
+.overview-modal__table-wrap::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-color: rgba(216, 205, 189, 0.72);
+  background-clip: padding-box;
+}
+
+@media (max-width: 1360px) {
+  .overview-page .overview-history-summary__chain-grid,
+  .overview-page .overview-delivery-monitoring__metric-grid {
+    overflow-x: auto !important;
+    padding-bottom: 3px !important;
+  }
+
+  .overview-page .overview-history-summary__chain-grid {
+    grid-template-columns: repeat(8, minmax(128px, 1fr)) !important;
+  }
+
+  .overview-page .overview-delivery-monitoring__metric-grid {
+    grid-template-columns: repeat(8, minmax(132px, 1fr)) !important;
+  }
+}
+
+.overview-page .overview-history-summary__chain-module,
+.overview-page .overview-delivery-monitoring__metric-card {
+  min-width: 0 !important;
+}
+
+.overview-page .overview-history-summary__chain-primary-value,
+.overview-page .overview-history-summary__chain-aux span,
+.overview-page .overview-history-summary__chain-aux strong,
+.overview-page .overview-delivery-monitoring__metric-card-label,
+.overview-page .overview-delivery-monitoring__metric-card-value,
+.overview-page .overview-delivery-monitoring__metric-card-meta span,
+.overview-page .overview-delivery-monitoring__metric-card-meta strong {
+  overflow: hidden !important;
+  overflow-wrap: normal !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+}
+
+.overview-page--workbench .overview-delivery-monitoring__date-picker .shared-date-picker__popover--dashboard {
+  width: min(608px, calc(100vw - 24px)) !important;
+  min-width: min(608px, calc(100vw - 24px)) !important;
+}
+
+.overview-page--workbench .overview-delivery-monitoring__date-picker .shared-date-picker__panel--dashboard {
+  grid-template-columns: 90px minmax(0, 1fr) !important;
+  min-height: 274px !important;
+}
+
+.overview-page--workbench .overview-delivery-monitoring__date-picker .shared-date-picker__quick-list {
+  padding: 10px 8px !important;
+}
+
+.overview-page--workbench .overview-delivery-monitoring__date-picker .shared-date-picker__quick-button {
+  min-height: 27px !important;
+  padding: 0 8px !important;
+  font-size: 12px !important;
+}
+
+.overview-page--workbench .overview-delivery-monitoring__date-picker .shared-date-picker__calendar-content {
+  gap: 8px !important;
+  padding: 11px 12px !important;
+}
+
+.overview-page--workbench .overview-delivery-monitoring__date-picker .shared-date-picker__calendar-content .shared-date-picker__calendar-grid {
+  gap: 10px !important;
+}
+
+.overview-page--workbench .overview-delivery-monitoring__date-picker .shared-date-picker__calendar-content .shared-date-picker__calendar-header {
+  grid-template-columns: 24px minmax(0, 1fr) 24px !important;
+  margin-bottom: 6px !important;
+}
+
+.overview-page--workbench .overview-delivery-monitoring__date-picker .shared-date-picker__calendar-content .shared-date-picker__calendar-nav {
+  width: 24px !important;
+  height: 24px !important;
+}
+
+.overview-page--workbench .overview-delivery-monitoring__date-picker .shared-date-picker__calendar-content .shared-date-picker__calendar-weekdays,
+.overview-page--workbench .overview-delivery-monitoring__date-picker .shared-date-picker__calendar-content .shared-date-picker__calendar-days {
+  gap: 3px !important;
+}
+
+.overview-page--workbench .overview-delivery-monitoring__date-picker .shared-date-picker__calendar-content .shared-date-picker__calendar-day {
+  min-height: 24px !important;
+  font-size: 12px !important;
+}
+
+.overview-page .overview-workbench__detail-meta {
+  border-color: var(--overview-dashboard-border-soft) !important;
+  background: #fffefd !important;
+  box-shadow: inset 3px 0 0 rgba(181, 138, 74, 0.18) !important;
+}
+
+.overview-page .overview-delivery-monitoring__metric-card.is-selected {
+  border-color: rgba(181, 138, 74, 0.42) !important;
+  background: #fffefd !important;
+  color: var(--overview-dashboard-text) !important;
+  box-shadow: inset 3px 0 0 rgba(181, 138, 74, 0.72) !important;
+}
+
+.overview-page .overview-delivery-monitoring__metric-card.is-chartable:hover {
+  border-color: rgba(181, 138, 74, 0.34) !important;
+  background: #fffdf9 !important;
+  color: var(--overview-dashboard-text) !important;
+  box-shadow: inset 3px 0 0 rgba(181, 138, 74, 0.34) !important;
+}
+
+.overview-modal__table-wrap,
+.overview-table-scroll,
+.overview-table__scroll {
+  scrollbar-color: #d8cdbd transparent !important;
+  scrollbar-width: thin !important;
+}
+
+.overview-table .is-sticky-left {
+  box-shadow: 1px 0 0 var(--overview-dashboard-border-soft) !important;
+}
+
+.overview-table .is-sticky-right {
+  box-shadow: -1px 0 0 var(--overview-dashboard-border-soft) !important;
+}
+
+/* Keep the history summary edge clean: one divider, no clipped card borders. */
+.overview-page .overview-history-summary.overview-modal__section {
+  gap: 10px !important;
+  overflow: visible !important;
+}
+
+.overview-page .overview-history-summary > .overview-panel__header {
+  margin-bottom: 0 !important;
+  padding-bottom: 10px !important;
+  border-bottom: 1px solid var(--overview-dashboard-border-soft) !important;
+}
+
+.overview-page .overview-history-summary__chain-grid {
+  overflow-y: visible !important;
+}
+
+.overview-page .overview-history-summary__chain-module {
+  background-clip: padding-box !important;
+}
+
+.overview-page .overview-history-summary__chain-primary {
+  background: #ffffff !important;
+  line-height: 1 !important;
+}
+
+.overview-page .overview-history-summary__chain-primary-value {
+  display: block !important;
+  overflow: visible !important;
+  padding: 1px 0 2px !important;
+  background: #ffffff !important;
+  line-height: 1.24 !important;
+  text-overflow: clip !important;
+}
+
+/* Final overview polish pass: numeric clarity, lighter hover, and card state refinement. */
+.overview-page .overview-table td,
+.overview-page .overview-table__material-score,
+.overview-page .overview-workbench__material-score,
+.overview-page .overview-workbench__detail-meta-value,
+.overview-page .overview-history-summary__chain-primary-value,
+.overview-page .overview-history-summary__chain-aux strong,
+.overview-page .overview-delivery-monitoring__metric-card-value,
+.overview-page .overview-delivery-monitoring__metric-card-meta strong {
+  font-feature-settings: "tnum" 1, "lnum" 1 !important;
+  font-variant-numeric: tabular-nums lining-nums !important;
+  text-rendering: geometricPrecision !important;
+}
+
+.overview-page .overview-table th,
+.overview-page .overview-table thead .is-sticky-left,
+.overview-page .overview-table thead .is-sticky-right {
+  background: linear-gradient(180deg, #fffdf9 0%, var(--overview-dashboard-table-head) 100%) !important;
+}
+
+.overview-page .overview-table tbody tr:hover td,
+.overview-page .overview-table tbody tr:hover .is-sticky-left,
+.overview-page .overview-table tbody tr:hover .is-sticky-right {
+  background: #fffdf9 !important;
+}
+
+.overview-page .overview-table tbody tr.is-selected td,
+.overview-page .overview-table tbody tr.is-selected .is-sticky-left,
+.overview-page .overview-table tbody tr.is-selected .is-sticky-right {
+  background: #fff8eb !important;
+  color: var(--overview-dashboard-title) !important;
+}
+
+.overview-page .overview-table tbody tr.is-selected .is-sticky-left {
+  box-shadow: inset 3px 0 0 var(--overview-dashboard-accent), 1px 0 0 var(--overview-dashboard-border-soft) !important;
+}
+
+.overview-page .overview-history-summary__chain-module {
+  padding: 9px 10px 8px !important;
+  border-color: #eadfce !important;
+}
+
+.overview-page .overview-history-summary__chain-head {
+  margin-bottom: 1px !important;
+}
+
+.overview-page .overview-history-summary__chain-primary-value {
+  color: #0b1220 !important;
+  font-size: 15.5px !important;
+  font-weight: 750 !important;
+}
+
+.overview-page .overview-history-summary__chain-aux {
+  line-height: 1.36 !important;
+}
+
+.overview-page .overview-delivery-monitoring__metric-card {
+  border-color: #eadfce !important;
+  transition:
+    border-color 0.16s ease,
+    background-color 0.16s ease,
+    box-shadow 0.16s ease !important;
+}
+
+.overview-page .overview-delivery-monitoring__metric-card.is-chartable:hover {
+  border-color: rgba(181, 138, 74, 0.36) !important;
+  background: #fffdf9 !important;
+  box-shadow:
+    inset 3px 0 0 rgba(181, 138, 74, 0.34),
+    0 6px 14px rgba(16, 24, 40, 0.045) !important;
+}
+
+.overview-page .overview-delivery-monitoring__metric-card.is-selected {
+  border-color: rgba(181, 138, 74, 0.48) !important;
+  background: #fff8eb !important;
+  box-shadow:
+    inset 3px 0 0 var(--overview-dashboard-accent),
+    0 6px 16px rgba(181, 138, 74, 0.10) !important;
+}
+
+.overview-page .overview-workbench__detail-meta {
+  background: #fffdf9 !important;
+}
+
+.overview-page .overview-table-wrap,
+.overview-page .overview-table-wrap--materials,
+.overview-page .overview-panel__body--materials {
+  scrollbar-color: rgba(216, 205, 189, 0.78) transparent !important;
+  scrollbar-width: thin !important;
+}
+
+.overview-page .overview-table-wrap::-webkit-scrollbar,
+.overview-page .overview-table-wrap--materials::-webkit-scrollbar,
+.overview-page .overview-panel__body--materials::-webkit-scrollbar {
+  width: 8px;
+  height: 7px;
+}
+
+.overview-page .overview-table-wrap::-webkit-scrollbar-track,
+.overview-page .overview-table-wrap--materials::-webkit-scrollbar-track,
+.overview-page .overview-panel__body--materials::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.overview-page .overview-table-wrap::-webkit-scrollbar-thumb,
+.overview-page .overview-table-wrap--materials::-webkit-scrollbar-thumb,
+.overview-page .overview-panel__body--materials::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-color: rgba(216, 205, 189, 0.78);
+  background-clip: padding-box;
+}
+
+@media (max-width: 1500px) {
+  .overview-page--table .overview-toolbar {
+    grid-template-columns: 1fr !important;
+  }
+
+  .overview-page--table .overview-toolbar__group--left {
+    grid-template-columns: 168px 168px 168px minmax(260px, 1fr) !important;
+  }
+
+  .overview-page--table .overview-toolbar__group--right {
+    justify-content: end !important;
+  }
+}
+
+@media (max-width: 1180px) {
+  .overview-page--table .overview-toolbar__group--left {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .overview-page--table .overview-toolbar__field:not(.overview-toolbar__field--keyword),
+  .overview-page--table .overview-toolbar__field--keyword {
+    width: 100% !important;
+  }
+}

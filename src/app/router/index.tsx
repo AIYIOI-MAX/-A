@@ -1,11 +1,14 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import MainLayout from '../layouts/MainLayout'
-import DashboardPage from '../../pages/dashboard'
-import OverviewPage from '../../pages/overview'
-import MaterialLibraryPage from '../../pages/material-library'
-import MaterialRecommendationsPage from '../../pages/material-recommendations'
-import KpiProgressPage from '../../pages/kpi-progress'
-import AccountOperationsPage from '../../pages/account-operations'
+import DashboardPage from '../../pages/dashboard/index'
+import OverviewPage from '../../pages/overview/index'
+import MaterialLibraryPage from '../../pages/material-library/index'
+import MaterialRecommendationsPage from '../../pages/material-recommendations/index'
+import MaterialRecommendationDiagnosisPage from '../../pages/material-recommendations/MaterialRecommendationDiagnosisPage'
+import KpiProgressPage from '../../pages/kpi-progress/index'
+import KpiTargetsPage from '../../pages/kpi-targets/index'
+import AccountOperationsPage from '../../pages/account-operations/index'
+import DataImportPage from '../../pages/data-import/index'
 
 function AppRouter() {
   return (
@@ -20,6 +23,12 @@ function AppRouter() {
             path="/material-recommendations"
             element={<MaterialRecommendationsPage />}
           />
+          <Route
+            path="/material-recommendations/:entryId"
+            element={<MaterialRecommendationDiagnosisPage />}
+          />
+          <Route path="/data-import" element={<DataImportPage />} />
+          <Route path="/kpi-targets" element={<KpiTargetsPage />} />
           <Route path="/kpi-progress" element={<KpiProgressPage />} />
           <Route path="/account-operations" element={<AccountOperationsPage />} />
         </Route>

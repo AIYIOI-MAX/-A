@@ -4,6 +4,7 @@ from __future__ import annotations
 from typing import List, Tuple
 
 import pandas as pd
+from sqlalchemy import text
 from sqlalchemy.engine import Engine
 
 try:
@@ -11,7 +12,9 @@ try:
         add_audit_columns,
         ensure_columns,
         get_engine_from_env,
+        get_table_columns_metadata_map,
         get_logger,
+        invalidate_cached_table_columns_metadata,
         log_dataframe_summary,
         project_dataframe_to_table_columns,
         read_table,
@@ -24,7 +27,9 @@ except ImportError:
         add_audit_columns,
         ensure_columns,
         get_engine_from_env,
+        get_table_columns_metadata_map,
         get_logger,
+        invalidate_cached_table_columns_metadata,
         log_dataframe_summary,
         project_dataframe_to_table_columns,
         read_table,
@@ -149,7 +154,54 @@ def _build_profile_visit_match_result(profiles: pd.DataFrame, visits: pd.DataFra
     merged = merged.merge(matched_counts, on="profile_source_row_id", how="left")
     merged["matched_visit_count_on_profile"] = merged["matched_visit_count_on_profile"].fillna(0).astype(int)
 
+    # Keep exact row ids from the string-safe bridge columns instead of merge-promoted floats.
+    if "profile_source_row_id" in merged.columns:
+        merged["id_profile"] = pd.to_numeric(merged["profile_source_row_id"], errors="coerce").astype("Int64")
+    if "visit_source_row_id" in merged.columns:
+        merged["id_visit"] = pd.to_numeric(merged["visit_source_row_id"], errors="coerce").astype("Int64")
+
     return merged
+
+
+def ensure_profile_visit_match_id_schema(
+    engine: Engine,
+    logger,
+) -> None:
+    table_columns = get_table_columns_metadata_map(engine=engine, table_name=TARGET_TABLE)
+    alter_statements: list[str] = []
+    altered_columns: list[dict[str, str]] = []
+
+    for column_name in ("id_profile", "id_visit"):
+        column_meta = table_columns.get(column_name)
+        if not column_meta:
+            continue
+
+        current_type_name = column_meta["type"].__class__.__name__.upper()
+        if current_type_name == "BIGINT":
+            continue
+
+        nullable_sql = "NULL" if bool(column_meta.get("nullable", True)) else "NOT NULL"
+        alter_statements.append(
+            f"MODIFY COLUMN `{column_name}` BIGINT {nullable_sql}"
+        )
+        altered_columns.append(
+            {
+                "column_name": column_name,
+                "from_type": str(column_meta["type"]),
+                "to_type": "BIGINT",
+            }
+        )
+
+    if not alter_statements:
+        return
+
+    with engine.begin() as conn:
+        conn.execute(text(f"ALTER TABLE `{TARGET_TABLE}` " + ", ".join(alter_statements)))
+    invalidate_cached_table_columns_metadata(engine=engine, table_name=TARGET_TABLE)
+    logger.info(
+        "Adjusted profile_visit_match_result id columns to BIGINT: %s",
+        {"table_name": TARGET_TABLE, "altered_columns": altered_columns},
+    )
 
 
 def build_profile_visit_match_result(engine: Engine) -> pd.DataFrame:
@@ -222,6 +274,7 @@ def build_profile_visit_match_result(engine: Engine) -> pd.DataFrame:
 def save_profile_visit_match_result(engine: Engine) -> pd.DataFrame:
     logger = get_logger("match_profile_visit")
     df = build_profile_visit_match_result(engine)
+    ensure_profile_visit_match_id_schema(engine=engine, logger=logger)
 
     validate_dataframe_columns_against_table(
         engine=engine,

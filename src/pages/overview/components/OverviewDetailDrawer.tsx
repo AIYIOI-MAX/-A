@@ -1,10 +1,8 @@
 import { useEffect, useMemo, useState, type MouseEvent, type PointerEvent } from 'react'
 import DateRangePicker from '../../../shared/date/DateRangePicker'
 import OverviewMetricSelector from './OverviewMetricSelector'
-import OverviewStatusBadge, {
-  getStatusTone,
-  getTagTone,
-} from './OverviewStatusBadge'
+import OverviewStatusBadge from './OverviewStatusBadge'
+import { getStatusTone, getTagTone } from './overviewStatusTone'
 import { useOverviewMetricSchemes } from '../hooks/useOverviewMetricSchemes'
 import { fetchOverviewMaterialPlanDetail } from '../services/materialService'
 import type {
@@ -130,40 +128,40 @@ const DELIVERY_MONITORING_PERIOD_OPTIONS = [
 ] as const
 
 const DELIVERY_MONITORING_METRIC_OPTIONS: DeliveryMonitoringMetricOption[] = [
-  { key: 'spend', label: '花费', type: 'currency', color: '#e60023' },
-  { key: 'impressions', label: '曝光', type: 'count', color: '#103c25' },
-  { key: 'cpm', label: '千曝成本', type: 'currency', color: '#6845ab' },
-  { key: 'clicks', label: '点击', type: 'count', color: '#62625b' },
-  { key: 'ctr', label: '点击率', type: 'percent', color: '#7e238b' },
-  { key: 'conversionRate', label: '转化率', type: 'percent', color: '#9e0a0a' },
-  { key: 'clickCost', label: '点击成本', type: 'currency', color: '#33332e' },
-  { key: 'threeSecondRate', label: '3秒停留率', type: 'percent', color: '#435ee5' },
-  { key: 'completePlayRate', label: '完播率', type: 'percent', color: '#617bff' },
-  { key: 'messageEntry', label: '私信进线', type: 'count', color: '#103c25' },
-  { key: 'entryRate', label: '进线率', type: 'percent', color: '#0b2819' },
-  { key: 'costPerEntry', label: '进线成本', type: 'currency', color: '#33332e' },
-  { key: 'messageOpen', label: '私信开口', type: 'count', color: '#62625b' },
-  { key: 'openRate', label: '开口率', type: 'percent', color: '#91918c' },
-  { key: 'costPerOpen', label: '开口成本', type: 'currency', color: '#33332e' },
-  { key: 'messageLead', label: '私信留资', type: 'count', color: '#103c25' },
-  { key: 'leadRate', label: '留资率', type: 'percent', color: '#0b2819' },
-  { key: 'costPerMessageLead', label: '留资成本', type: 'currency', color: '#33332e' },
-  { key: 'totalLead', label: '总线索', type: 'count', color: '#62625b' },
-  { key: 'costPerLead', label: '线索成本', type: 'currency', color: '#33332e' },
-  { key: 'newLead', label: '新客线索', type: 'count', color: '#103c25' },
-  { key: 'validLead', label: '有效线索', type: 'count', color: '#435ee5' },
-  { key: 'validRate', label: '有效率', type: 'percent', color: '#6845ab' },
-  { key: 'costPerValidLead', label: '有效成本', type: 'currency', color: '#33332e' },
-  { key: 'duplicateLead', label: '线索重单', type: 'count', color: '#91918c' },
-  { key: 'duplicateRate', label: '重单率', type: 'percent', color: '#62625b' },
-  { key: 'invalidLead', label: '无效线索', type: 'count', color: '#9e0a0a' },
-  { key: 'invalidRate', label: '无效率', type: 'percent', color: '#e60023' },
-  { key: 'profileCreate', label: '建档数量', type: 'count', color: '#103c25' },
-  { key: 'profileRate', label: '建档率', type: 'percent', color: '#0b2819' },
-  { key: 'profileCost', label: '建档成本', type: 'currency', color: '#33332e' },
-  { key: 'addV', label: '加微数量', type: 'count', color: '#435ee5' },
-  { key: 'addVRate', label: '加V率', type: 'percent', color: '#6845ab' },
-  { key: 'costPerAddV', label: '加V成本', type: 'currency', color: '#33332e' },
+  { key: 'spend', label: '花费', type: 'currency', color: '#e5484d' },
+  { key: 'impressions', label: '曝光', type: 'count', color: '#12a170' },
+  { key: 'cpm', label: '千曝成本', type: 'currency', color: '#176bff' },
+  { key: 'clicks', label: '点击', type: 'count', color: '#4e5f7a' },
+  { key: 'ctr', label: '点击率', type: 'percent', color: '#2b7fff' },
+  { key: 'conversionRate', label: '转化率', type: 'percent', color: '#e5484d' },
+  { key: 'clickCost', label: '点击成本', type: 'currency', color: '#4e5f7a' },
+  { key: 'threeSecondRate', label: '3秒停留率', type: 'percent', color: '#176bff' },
+  { key: 'completePlayRate', label: '完播率', type: 'percent', color: '#2b7fff' },
+  { key: 'messageEntry', label: '私信进线', type: 'count', color: '#12a170' },
+  { key: 'entryRate', label: '进线率', type: 'percent', color: '#12a170' },
+  { key: 'costPerEntry', label: '进线成本', type: 'currency', color: '#4e5f7a' },
+  { key: 'messageOpen', label: '私信开口', type: 'count', color: '#4e5f7a' },
+  { key: 'openRate', label: '开口率', type: 'percent', color: '#a8b3c4' },
+  { key: 'costPerOpen', label: '开口成本', type: 'currency', color: '#4e5f7a' },
+  { key: 'messageLead', label: '私信留资', type: 'count', color: '#12a170' },
+  { key: 'leadRate', label: '留资率', type: 'percent', color: '#12a170' },
+  { key: 'costPerMessageLead', label: '留资成本', type: 'currency', color: '#4e5f7a' },
+  { key: 'totalLead', label: '总线索', type: 'count', color: '#4e5f7a' },
+  { key: 'costPerLead', label: '线索成本', type: 'currency', color: '#4e5f7a' },
+  { key: 'newLead', label: '新客线索', type: 'count', color: '#12a170' },
+  { key: 'validLead', label: '有效线索', type: 'count', color: '#176bff' },
+  { key: 'validRate', label: '有效率', type: 'percent', color: '#176bff' },
+  { key: 'costPerValidLead', label: '有效成本', type: 'currency', color: '#4e5f7a' },
+  { key: 'duplicateLead', label: '线索重单', type: 'count', color: '#a8b3c4' },
+  { key: 'duplicateRate', label: '重单率', type: 'percent', color: '#4e5f7a' },
+  { key: 'invalidLead', label: '无效线索', type: 'count', color: '#e5484d' },
+  { key: 'invalidRate', label: '无效率', type: 'percent', color: '#e5484d' },
+  { key: 'profileCreate', label: '建档数量', type: 'count', color: '#12a170' },
+  { key: 'profileRate', label: '建档率', type: 'percent', color: '#12a170' },
+  { key: 'profileCost', label: '建档成本', type: 'currency', color: '#4e5f7a' },
+  { key: 'addV', label: '加微数量', type: 'count', color: '#176bff' },
+  { key: 'addVRate', label: '加V率', type: 'percent', color: '#176bff' },
+  { key: 'costPerAddV', label: '加V成本', type: 'currency', color: '#4e5f7a' },
 ]
 
 const DELIVERY_MONITORING_CARD_GROUP_ORDER = [
@@ -757,41 +755,6 @@ function filterDeliveryMonitoringRowsByDateRange(
   })
 }
 
-function hasDeliveryMonitoringActivity(row: OverviewDeliveryMonitoringTrendPoint) {
-  return [
-    row.spend,
-    row.impressions,
-    row.clicks,
-    row.messageEntry,
-    row.messageOpen,
-    row.messageLead,
-  ].some((value) => (getHistoricalNumber(value) ?? 0) > 0)
-}
-
-function filterRecentContinuousDeliveryRows(
-  rows: OverviewDeliveryMonitoringTrendPoint[],
-) {
-  const latestActiveIndex = [...rows]
-    .reverse()
-    .findIndex((row) => hasDeliveryMonitoringActivity(row))
-
-  if (latestActiveIndex < 0) {
-    return rows
-  }
-
-  const endIndex = rows.length - 1 - latestActiveIndex
-  let startIndex = endIndex
-
-  while (
-    startIndex > 0
-    && hasDeliveryMonitoringActivity(rows[startIndex - 1])
-  ) {
-    startIndex -= 1
-  }
-
-  return rows.slice(startIndex, endIndex + 1)
-}
-
 const DELIVERY_MONITORING_ADDITIVE_AVERAGE_KEYS = new Set<string>([
   'spend',
   'impressions',
@@ -1196,9 +1159,6 @@ function OverviewDetailDrawer({
   const materialLatestDeliveryDate = normalizeDeliveryMonitoringDate(
     material?.deliveryMonitoring.latestDeliveryDate,
   ) || getLatestDeliveryMonitoringTrendDate(deliveryMonitoringTrend ?? [])
-  const materialCurrentRoundStartDate = normalizeDeliveryMonitoringDate(
-    material?.deliveryMonitoring.currentRoundStartDate,
-  )
   const deliveryMonitoringFullRangeRows = useMemo(
     () => filterDeliveryMonitoringRowsByDateRange(
       deliveryMonitoringTrend ?? [],
@@ -1211,38 +1171,9 @@ function OverviewDetailDrawer({
       materialLatestDeliveryDate,
     ],
   )
-  const deliveryMonitoringCurrentRoundRows = useMemo(
-    () => {
-      if (materialCurrentRoundStartDate) {
-        return filterDeliveryMonitoringRowsByDateRange(
-          deliveryMonitoringFullRangeRows,
-          materialCurrentRoundStartDate,
-          materialLatestDeliveryDate,
-        )
-      }
-
-      const rowsBeforeLatestDeliveryDate = materialLatestDeliveryDate
-        ? filterDeliveryMonitoringRowsByDateRange(
-            deliveryMonitoringFullRangeRows,
-            '',
-            materialLatestDeliveryDate,
-          )
-        : deliveryMonitoringFullRangeRows
-
-      return filterRecentContinuousDeliveryRows(rowsBeforeLatestDeliveryDate)
-    },
-    [
-      deliveryMonitoringFullRangeRows,
-      materialCurrentRoundStartDate,
-      materialLatestDeliveryDate,
-    ],
-  )
   const effectiveMaterialFirstDeliveryDate =
     materialFirstDeliveryDate
     || getEarliestDeliveryMonitoringTrendDate(deliveryMonitoringFullRangeRows)
-  const effectiveMaterialCurrentRoundStartDate =
-    materialCurrentRoundStartDate
-    || getEarliestDeliveryMonitoringTrendDate(deliveryMonitoringCurrentRoundRows)
   const effectiveMaterialLatestDeliveryDate =
     materialLatestDeliveryDate
     || getLatestDeliveryMonitoringTrendDate(deliveryMonitoringFullRangeRows)
@@ -1888,7 +1819,7 @@ function OverviewDetailDrawer({
                 <div className="overview-delivery-monitoring__header-side">
                   <div className="overview-delivery-monitoring__header-meta">
                     <span>
-                      本轮起始日：{formatDate(effectiveMaterialCurrentRoundStartDate)}
+                      最早日期：{formatDate(effectiveMaterialFirstDeliveryDate)}
                     </span>
                     <span>
                       最近投放日：{formatDate(effectiveMaterialLatestDeliveryDate)}
@@ -1922,11 +1853,12 @@ function OverviewDetailDrawer({
                         label="监测区间"
                         startDate={deliveryMonitoringRangeStartDate}
                         endDate={deliveryMonitoringRangeEndDate}
+                        variant="dashboard"
                         onApply={(value) => {
                           const nextRange = resolveDeliveryMonitoringDateRange(
                             value.startDate,
                             value.endDate,
-                            effectiveMaterialCurrentRoundStartDate,
+                            effectiveMaterialFirstDeliveryDate,
                             effectiveMaterialLatestDeliveryDate,
                           )
                           updateDeliveryMonitoringUiState((current) => ({

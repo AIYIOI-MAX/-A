@@ -1,0 +1,170 @@
+.material-recommendations-page {
+  --mr-focus-border: rgba(183, 137, 70, 0.68);
+  --mr-focus-shadow: 0 16px 34px rgba(121, 83, 31, 0.14), 0 0 0 4px rgba(183, 137, 70, 0.12);
+  --mr-card-gap: 12px;
+}
+
+.material-recommendations-workspace {
+  gap: 18px;
+}
+
+.material-recommendations-panel,
+.material-recommendations-evidence {
+  padding: 16px;
+}
+
+.material-recommendations-list-panel {
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.material-recommendations-list {
+  gap: var(--mr-card-gap);
+  padding-top: 14px;
+}
+
+.material-recommendations-item {
+  min-height: 86px;
+  padding: 14px 14px 14px 16px;
+  border: 1px solid rgba(238, 230, 219, 0.82);
+  border-radius: var(--mr-radius);
+  background: rgba(255, 253, 250, 0.72);
+  opacity: 0.74;
+  box-shadow: 0 8px 18px rgba(43, 37, 32, 0.035);
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    background-color 0.16s ease,
+    opacity 0.16s ease;
+}
+
+.material-recommendations-item:last-child {
+  border-bottom: 1px solid rgba(238, 230, 219, 0.82);
+}
+
+.material-recommendations-item:not(.is-selected) .material-recommendations-item__main span,
+.material-recommendations-item:not(.is-selected) .material-recommendations-item__metrics,
+.material-recommendations-item:not(.is-selected) .material-recommendations-soft-badge {
+  color: var(--mr-muted);
+}
+
+.material-recommendations-item:not(.is-selected) .material-recommendations-action-badge {
+  filter: saturate(0.72);
+}
+
+.material-recommendations-item:hover {
+  border-color: var(--mr-border);
+  background: var(--mr-surface);
+  opacity: 0.9;
+  box-shadow: 0 12px 24px rgba(43, 37, 32, 0.07);
+}
+
+.material-recommendations-item.is-selected {
+  border-color: var(--mr-focus-border);
+  background: var(--mr-surface);
+  opacity: 1;
+  box-shadow: var(--mr-focus-shadow);
+}
+
+.material-recommendations-item.is-selected::before {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: -1px;
+  width: 4px;
+  border-radius: 0 999px 999px 0;
+  background: var(--mr-accent);
+  content: "";
+}
+
+.material-recommendations-item.is-selected .material-recommendations-item__main strong {
+  color: var(--mr-title);
+}
+
+.material-recommendations-item.is-selected .material-recommendations-item__metrics span {
+  color: var(--mr-muted-strong);
+}
+
+.material-recommendations-evidence {
+  border-color: var(--mr-focus-border);
+  background: var(--mr-surface);
+  box-shadow: var(--mr-focus-shadow);
+}
+
+.material-recommendations-evidence__header {
+  padding: 2px 0 16px;
+}
+
+.material-recommendations-evidence__body {
+  padding: 0;
+}
+
+.material-recommendations-evidence__quick-metrics {
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.material-recommendations-evidence__quick-metrics span,
+.material-recommendations-evidence__metrics span,
+.material-recommendations-profile-grid div,
+.material-recommendations-evidence__related,
+.material-recommendations-evidence__section--split > div {
+  padding: 12px;
+  border-radius: var(--mr-radius);
+  background: var(--mr-surface);
+  box-shadow: 0 7px 18px rgba(43, 37, 32, 0.04);
+}
+
+.material-recommendations-decision-card {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid rgba(183, 137, 70, 0.3);
+  border-left-width: 4px;
+  border-radius: var(--mr-radius);
+  box-shadow: 0 12px 26px rgba(121, 83, 31, 0.09);
+}
+
+.material-recommendations-evidence-tabs {
+  gap: 10px;
+  margin-top: 16px;
+  padding: 6px;
+  border: 1px solid var(--mr-border-soft);
+  border-radius: var(--mr-radius);
+  background: var(--mr-surface-soft);
+}
+
+.material-recommendations-evidence-tab {
+  min-height: 32px;
+  border-bottom: 0;
+  border-radius: var(--mr-radius-sm);
+  padding: 0 10px;
+}
+
+.material-recommendations-evidence-tab.is-active {
+  background: var(--mr-surface);
+  box-shadow: inset 0 0 0 1px var(--mr-focus-border);
+}
+
+.material-recommendations-evidence__section {
+  margin-top: 12px;
+  padding: 14px 0 0;
+}
+
+.material-recommendations-review-points {
+  gap: 8px;
+}
+
+.material-recommendations-review-points li {
+  padding: 8px 0 8px 20px;
+}
+
+@media (max-width: 720px) {
+  .material-recommendations-panel,
+  .material-recommendations-evidence {
+    padding: 12px;
+  }
+
+  .material-recommendations-item {
+    min-height: 0;
+    padding: 12px;
+  }
+}

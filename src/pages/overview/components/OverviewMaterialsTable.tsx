@@ -20,10 +20,8 @@ import {
   isOverviewMetricKey,
 } from '../utils/metricCatalog'
 import OverviewMetricSelector from './OverviewMetricSelector'
-import OverviewStatusBadge, {
-  getStatusTone,
-  getTagTone,
-} from './OverviewStatusBadge'
+import OverviewStatusBadge from './OverviewStatusBadge'
+import { getStatusTone, getTagTone } from './overviewStatusTone'
 
 type OverviewMaterialsTableProps = {
   materials: OverviewMaterialRecord[]

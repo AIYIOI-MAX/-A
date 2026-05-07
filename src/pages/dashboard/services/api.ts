@@ -2,6 +2,7 @@ import {
   dashboardGetMockDetailData,
   dashboardGetMockSummaryData,
 } from '../data/mock'
+import { buildApiUrl } from '../../../shared/api/runtime'
 import type {
   DashboardComparePeriodState,
   DashboardDateRange,
@@ -18,8 +19,6 @@ import type {
   DashboardTypeOption,
 } from '../types'
 
-const DASHBOARD_API_BASE_URL =
-  import.meta.env.VITE_DASHBOARD_API_BASE_URL ?? 'http://127.0.0.1:8000'
 const DASHBOARD_ALLOW_MOCK_FALLBACK =
   import.meta.env.VITE_DASHBOARD_ENABLE_MOCK === 'true'
 
@@ -60,15 +59,7 @@ interface DashboardDetailResult {
 }
 
 function dashboardBuildUrl(path: string, params: Record<string, string | undefined>) {
-  const url = new URL(path, DASHBOARD_API_BASE_URL)
-
-  Object.entries(params).forEach(([key, value]) => {
-    if (value) {
-      url.searchParams.set(key, value)
-    }
-  })
-
-  return url.toString()
+  return buildApiUrl(path, params)
 }
 
 function dashboardBuildCompareParams(comparePeriod: DashboardComparePeriodState) {
@@ -336,4 +327,4 @@ export async function fetchDashboardDetail(
   }
 }
 
-export { DASHBOARD_ALLOW_MOCK_FALLBACK, DASHBOARD_API_BASE_URL }
+export { DASHBOARD_ALLOW_MOCK_FALLBACK }

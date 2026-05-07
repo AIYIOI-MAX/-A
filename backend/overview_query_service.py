@@ -21,6 +21,7 @@ PAGE_OVERVIEW_MATERIAL_DAILY_FACT_TABLE = "page_overview_material_daily_fact"
 PAGE_OVERVIEW_MATERIAL_ID_DAILY_FACT_TABLE = "page_overview_material_id_daily_fact"
 PAGE_OVERVIEW_MATERIAL_PLAN_DAILY_FACT_TABLE = "page_overview_material_plan_daily_fact"
 PAGE_OVERVIEW_MATERIAL_SNAPSHOT_TABLE = "page_overview_material_snapshot"
+PAGE_MATERIAL_MANUAL_CLASSIFICATION_TABLE = "page_material_manual_classification"
 
 REQUIRED_OVERVIEW_TABLES = [
     PAGE_OVERVIEW_MATERIAL_DAILY_FACT_TABLE,
@@ -38,6 +39,12 @@ OVERVIEW_MATERIALS_CACHE_TTL_SECONDS = 300.0
 OVERVIEW_DETAIL_CACHE_TTL_SECONDS = 300.0
 OVERVIEW_READ_MODEL_VERSION_CACHE_TTL_SECONDS = 5.0
 DELIVERY_MONITORING_DEFAULT_DAYS = 7
+
+OVERVIEW_MANUAL_METADATA_FIELD_COLUMN_MAP = {
+    "manualType": "manualType",
+    "copywriterName": "copywriterName",
+    "editorName": "editorName",
+}
 
 STABLE_VARIATION_THRESHOLD = 0.15
 DECLINE_RESULT_THRESHOLD = -0.20
@@ -2111,7 +2118,8 @@ def build_recent_active_score_ctes(
                 ) AS recentActiveNewCustomerVisit,
                 COUNT(
                     DISTINCT CASE
-                        WHEN v.is_first_visit_revenue_flag = 1 THEN v.visit_source_row_id
+                        WHEN v.is_first_visit_revenue_flag = 1
+                         AND COALESCE(v.received_amount_num, 0) > 0 THEN v.visit_source_row_id
                         ELSE NULL
                     END
                 ) AS recentActiveNewCustomerDeal,
@@ -2209,13 +2217,15 @@ def build_score_scope_metric_ctes(
                 ) AS scoreRepeatVisit,
                 COUNT(
                     DISTINCT CASE
-                        WHEN v.is_first_visit_revenue_flag = 1 THEN v.visit_source_row_id
+                        WHEN v.is_first_visit_revenue_flag = 1
+                         AND COALESCE(v.received_amount_num, 0) > 0 THEN v.visit_source_row_id
                         ELSE NULL
                     END
                 ) AS scoreFirstDeal,
                 COUNT(
                     DISTINCT CASE
-                        WHEN v.is_return_visit_revenue_flag = 1 THEN v.visit_source_row_id
+                        WHEN v.is_return_visit_revenue_flag = 1
+                         AND COALESCE(v.received_amount_num, 0) > 0 THEN v.visit_source_row_id
                         ELSE NULL
                     END
                 ) AS scoreRepeatDeal,
@@ -2542,13 +2552,15 @@ def build_overview_materials_summary_query(params: dict[str, Any]) -> str:
                 ) AS repeatVisit,
                 COUNT(
                     DISTINCT CASE
-                        WHEN v.is_first_visit_revenue_flag = 1 THEN v.visit_source_row_id
+                        WHEN v.is_first_visit_revenue_flag = 1
+                         AND COALESCE(v.received_amount_num, 0) > 0 THEN v.visit_source_row_id
                         ELSE NULL
                     END
                 ) AS firstDeal,
                 COUNT(
                     DISTINCT CASE
-                        WHEN v.is_return_visit_revenue_flag = 1 THEN v.visit_source_row_id
+                        WHEN v.is_return_visit_revenue_flag = 1
+                         AND COALESCE(v.received_amount_num, 0) > 0 THEN v.visit_source_row_id
                         ELSE NULL
                     END
                 ) AS repeatDeal,
@@ -2657,6 +2669,7 @@ def build_overview_materials_summary_query(params: dict[str, Any]) -> str:
                 COUNT(
                     DISTINCT CASE
                         WHEN v.is_first_visit_revenue_flag = 1
+                         AND COALESCE(v.received_amount_num, 0) > 0
                          AND DATE(v.visit_date_std) >= :recent_start_date
                          AND DATE(v.visit_date_std) <= :recent_end_date
                             THEN v.visit_source_row_id
@@ -2666,6 +2679,7 @@ def build_overview_materials_summary_query(params: dict[str, Any]) -> str:
                 COUNT(
                     DISTINCT CASE
                         WHEN v.is_first_visit_revenue_flag = 1
+                         AND COALESCE(v.received_amount_num, 0) > 0
                          AND DATE(v.visit_date_std) >= :previous_start_date
                          AND DATE(v.visit_date_std) <= :previous_end_date
                             THEN v.visit_source_row_id
@@ -3034,13 +3048,15 @@ def build_overview_material_detail_summary_query(params: dict[str, Any]) -> str:
                 ) AS repeatVisit,
                 COUNT(
                     DISTINCT CASE
-                        WHEN v.is_first_visit_revenue_flag = 1 THEN v.visit_source_row_id
+                        WHEN v.is_first_visit_revenue_flag = 1
+                         AND COALESCE(v.received_amount_num, 0) > 0 THEN v.visit_source_row_id
                         ELSE NULL
                     END
                 ) AS firstDeal,
                 COUNT(
                     DISTINCT CASE
-                        WHEN v.is_return_visit_revenue_flag = 1 THEN v.visit_source_row_id
+                        WHEN v.is_return_visit_revenue_flag = 1
+                         AND COALESCE(v.received_amount_num, 0) > 0 THEN v.visit_source_row_id
                         ELSE NULL
                     END
                 ) AS repeatDeal,
@@ -3149,6 +3165,7 @@ def build_overview_material_detail_summary_query(params: dict[str, Any]) -> str:
                 COUNT(
                     DISTINCT CASE
                         WHEN v.is_first_visit_revenue_flag = 1
+                         AND COALESCE(v.received_amount_num, 0) > 0
                          AND DATE(v.visit_date_std) >= :recent_start_date
                          AND DATE(v.visit_date_std) <= :recent_end_date
                             THEN v.visit_source_row_id
@@ -3158,6 +3175,7 @@ def build_overview_material_detail_summary_query(params: dict[str, Any]) -> str:
                 COUNT(
                     DISTINCT CASE
                         WHEN v.is_first_visit_revenue_flag = 1
+                         AND COALESCE(v.received_amount_num, 0) > 0
                          AND DATE(v.visit_date_std) >= :previous_start_date
                          AND DATE(v.visit_date_std) <= :previous_end_date
                             THEN v.visit_source_row_id
@@ -3509,13 +3527,15 @@ def build_overview_material_delivery_monitoring_query(params: dict[str, Any]) ->
                 ) AS repeatVisit,
                 COUNT(
                     DISTINCT CASE
-                        WHEN v.is_first_visit_revenue_flag = 1 THEN v.visit_source_row_id
+                        WHEN v.is_first_visit_revenue_flag = 1
+                         AND COALESCE(v.received_amount_num, 0) > 0 THEN v.visit_source_row_id
                         ELSE NULL
                     END
                 ) AS firstDeal,
                 COUNT(
                     DISTINCT CASE
-                        WHEN v.is_return_visit_revenue_flag = 1 THEN v.visit_source_row_id
+                        WHEN v.is_return_visit_revenue_flag = 1
+                         AND COALESCE(v.received_amount_num, 0) > 0 THEN v.visit_source_row_id
                         ELSE NULL
                     END
                 ) AS repeatDeal,
@@ -3615,14 +3635,54 @@ def build_overview_material_plan_detail_query(
     ads_ad_id_expression = (
         "COALESCE(NULLIF(TRIM(a.ad_id_std), ''), NULLIF(TRIM(a.ad_id), ''))"
     )
-    ads_project_id_expression = build_project_id_expression("a")
     plan_id_expression = build_plan_id_expression("a")
     plan_name_expression = build_plan_name_expression("a")
+    lead_name_source_expression = build_canonical_name_source_expression("l")
+    lead_material_name_expression = f"""
+                COALESCE(
+                    NULLIF({build_canonical_cleanup_expression(lead_name_source_expression)}, ''),
+                    {lead_name_source_expression}
+                )
+    """
     lead_ad_id_expression = (
         "COALESCE(NULLIF(TRIM(l.ad_id_std), ''), NULLIF(TRIM(l.ad_id), ''))"
     )
-    lead_plan_id_expression = (
-        "COALESCE(NULLIF(TRIM(l.ad_plan_id_std), ''), NULLIF(TRIM(l.ad_plan_id), ''))"
+    lead_tag_expression = "COALESCE(NULLIF(TRIM(l.lead_tag), ''), '')"
+    lead_tag_upper_expression = f"UPPER({lead_tag_expression})"
+    lead_invalid_flag_expression = (
+        "CASE WHEN "
+        "COALESCE(l.is_invalid_lead, 0) = 1 "
+        f"OR INSTR({lead_tag_upper_expression}, 'E-') > 0 "
+        f"OR INSTR({lead_tag_expression}, '\u65e0\u6548') > 0 "
+        f"OR INSTR({lead_tag_expression}, '\u9a9a\u6270') > 0 "
+        "THEN 1 ELSE 0 END"
+    )
+    lead_duplicate_flag_expression = (
+        "CASE WHEN "
+        "COALESCE(l.is_duplicate_lead, 0) = 1 "
+        f"OR INSTR({lead_tag_upper_expression}, 'D-') > 0 "
+        f"OR INSTR({lead_tag_expression}, '\u91cd\u5355') > 0 "
+        f"OR INSTR({lead_tag_expression}, '\u91cd\u590d\u63d0\u4ea4') > 0 "
+        f"OR INSTR({lead_tag_expression}, '\u8001\u5ba2') > 0 "
+        "THEN 1 ELSE 0 END"
+    )
+    lead_new_flag_expression = (
+        "CASE WHEN "
+        "COALESCE(l.is_new_customer_lead, 0) = 1 "
+        f"OR INSTR({lead_tag_upper_expression}, 'A-') > 0 "
+        f"OR INSTR({lead_tag_expression}, '\u65b0\u5ba2') > 0 "
+        "THEN 1 ELSE 0 END"
+    )
+    lead_valid_flag_expression = (
+        "CASE WHEN "
+        "COALESCE(l.is_valid_lead, 0) = 1 "
+        "THEN 1 "
+        f"WHEN ({lead_invalid_flag_expression}) = 1 "
+        "THEN 0 "
+        f"WHEN INSTR({lead_tag_upper_expression}, 'Y-') > 0 "
+        f"OR INSTR({lead_tag_expression}, '\u6709\u6548') > 0 "
+        f"OR INSTR({lead_tag_expression}, '\u6709\u610f\u5411') > 0 "
+        "THEN 1 ELSE 0 END"
     )
     plan_key_expression = (
         f"COALESCE("
@@ -3704,8 +3764,7 @@ def build_overview_material_plan_detail_query(
                 {plan_key_expression} AS planKey,
                 {plan_id_expression} AS planId,
                 {plan_name_expression} AS planName,
-                {ads_ad_id_expression} AS adsAdId,
-                {ads_project_id_expression} AS adsProjectId
+                {ads_ad_id_expression} AS adsAdId
             FROM {ADS_TABLE} a
             WHERE {build_ads_filter_clause(
                 'a',
@@ -3722,13 +3781,14 @@ def build_overview_material_plan_detail_query(
                 l.lead_source_row_id AS leadSourceRowId,
                 l.lead_id_std AS businessObjectId,
                 {lead_ad_id_expression} AS leadAdId,
-                {lead_plan_id_expression} AS leadPlanId,
-                l.is_new_customer_lead,
-                l.is_duplicate_lead,
-                l.is_invalid_lead,
-                l.is_valid_lead
+                {lead_material_name_expression} AS leadMaterialNameKey,
+                {lead_new_flag_expression} AS is_new_customer_lead,
+                {lead_duplicate_flag_expression} AS is_duplicate_lead,
+                {lead_invalid_flag_expression} AS is_invalid_lead,
+                {lead_valid_flag_expression} AS is_valid_lead
             FROM {LEADS_TABLE} l
             WHERE l.lead_date_std = :plan_detail_date
+              AND {lead_material_name_expression} = :canonical_material_name
         ),
         lead_plan_candidates AS (
             SELECT
@@ -3749,47 +3809,14 @@ def build_overview_material_plan_detail_query(
                     WHEN lsr.leadAdId IS NOT NULL
                      AND lsr.leadAdId = mprm.adsAdId
                         THEN 2
-                    WHEN lsr.leadPlanId IS NOT NULL
-                     AND lsr.leadPlanId = mprm.adsProjectId
-                     AND mprm.statDay = :plan_detail_date
-                        THEN 3
-                    ELSE 4
+                    ELSE 3
                 END AS matchPriority,
                 ABS(DATEDIFF(mprm.statDay, :plan_detail_date)) AS dateDistance,
                 mprm.statDay AS matchedStatDay
             FROM lead_source_rows lsr
             JOIN material_plan_row_map mprm
-              ON (
-                    lsr.leadAdId IS NOT NULL
-                AND lsr.leadAdId = mprm.adsAdId
-              )
-              OR (
-                    lsr.leadPlanId IS NOT NULL
-                AND lsr.leadPlanId = mprm.adsProjectId
-              )
-            UNION ALL
-            SELECT
-                lsr.leadSourceRowId,
-                lsr.businessObjectId,
-                lsr.is_new_customer_lead,
-                lsr.is_duplicate_lead,
-                lsr.is_invalid_lead,
-                lsr.is_valid_lead,
-                mprm.planKey,
-                mprm.planId,
-                mprm.planName,
-                CASE
-                    WHEN mprm.statDay = :plan_detail_date THEN 5
-                    ELSE 6
-                END AS matchPriority,
-                ABS(DATEDIFF(mprm.statDay, :plan_detail_date)) AS dateDistance,
-                mprm.statDay AS matchedStatDay
-            FROM creative_attr ca
-            JOIN material_plan_row_map mprm
-              ON mprm.ads_delivery_row_key = ca.matched_ads_delivery_row_key
-            JOIN lead_source_rows lsr
-              ON lsr.businessObjectId = ca.business_object_id
-            WHERE ca.business_object_type = 'LEAD'
+              ON lsr.leadAdId IS NOT NULL
+             AND lsr.leadAdId = mprm.adsAdId
         ),
         lead_plan_map AS (
             SELECT
@@ -3858,7 +3885,7 @@ def build_overview_material_plan_detail_query(
                 COALESCE(ca.clicks, 0) AS clicks,
                 COALESCE(ca.messageEntry, 0) AS messageEntry,
                 COALESCE(ca.messageOpen, 0) AS messageOpen,
-                COALESCE(dl.messageLead, 0) AS messageLead,
+                COALESCE(ca.messageLead, dl.messageLead, 0) AS messageLead,
                 COALESCE(dl.newLead, 0) AS newLead,
                 COALESCE(dl.oldLead, 0) AS oldLead,
                 COALESCE(dl.invalidLead, 0) AS invalidLead,
@@ -3955,7 +3982,8 @@ def build_overview_material_detail_trend_query(params: dict[str, Any]) -> str:
                 DATE(v.visit_date_std) AS statDay,
                 COUNT(
                     DISTINCT CASE
-                        WHEN v.is_first_visit_revenue_flag = 1 THEN v.visit_source_row_id
+                        WHEN v.is_first_visit_revenue_flag = 1
+                         AND COALESCE(v.received_amount_num, 0) > 0 THEN v.visit_source_row_id
                         ELSE NULL
                     END
                 ) AS newCustomerDeal,
@@ -4086,7 +4114,8 @@ def build_overview_material_detail_rows_query(params: dict[str, Any]) -> str:
                 ) AS newCustomerVisit,
                 COUNT(
                     DISTINCT CASE
-                        WHEN v.is_first_visit_revenue_flag = 1 THEN v.visit_source_row_id
+                        WHEN v.is_first_visit_revenue_flag = 1
+                         AND COALESCE(v.received_amount_num, 0) > 0 THEN v.visit_source_row_id
                         ELSE NULL
                     END
                 ) AS newCustomerDeal,
@@ -4593,6 +4622,111 @@ def _query_overview_material_plan_counts(
     }
 
 
+def _query_overview_material_delivery_dates(
+    engine: Engine,
+    params: dict[str, Any],
+    candidate_materials: list[str],
+) -> dict[str, dict[str, str | None]]:
+    if not candidate_materials:
+        return {}
+
+    filter_sql = _build_overview_read_model_filter_sql(
+        "d",
+        selected_type=str(params["selected_type"]),
+        selected_module=str(params["selected_module"]),
+    )
+    query = f"""
+        WITH active_delivery AS (
+            SELECT
+                d.canonicalMaterialName,
+                d.statDay
+            FROM {PAGE_OVERVIEW_MATERIAL_DAILY_FACT_TABLE} d
+            WHERE d.canonicalMaterialName IN :candidate_materials
+              AND COALESCE(d.adsRowCount, 0) > 0
+              {filter_sql}
+        ),
+        active_delivery_with_breaks AS (
+            SELECT
+                canonicalMaterialName,
+                statDay,
+                CASE
+                    WHEN LAG(statDay) OVER (
+                        PARTITION BY canonicalMaterialName
+                        ORDER BY statDay
+                    ) = DATE_SUB(statDay, INTERVAL 1 DAY)
+                        THEN 0
+                    ELSE 1
+                END AS roundStartFlag
+            FROM active_delivery
+        ),
+        active_delivery_groups AS (
+            SELECT
+                canonicalMaterialName,
+                statDay,
+                SUM(roundStartFlag) OVER (
+                    PARTITION BY canonicalMaterialName
+                    ORDER BY statDay
+                    ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+                ) AS roundId
+            FROM active_delivery_with_breaks
+        ),
+        latest_active_delivery AS (
+            SELECT
+                canonicalMaterialName,
+                MAX(statDay) AS latestDeliveryDate
+            FROM active_delivery
+            GROUP BY canonicalMaterialName
+        ),
+        latest_active_round AS (
+            SELECT
+                adg.canonicalMaterialName,
+                adg.roundId
+            FROM active_delivery_groups adg
+            JOIN latest_active_delivery lad
+              ON lad.canonicalMaterialName = adg.canonicalMaterialName
+             AND lad.latestDeliveryDate = adg.statDay
+        ),
+        current_round_bounds AS (
+            SELECT
+                adg.canonicalMaterialName,
+                MIN(adg.statDay) AS currentRoundStartDate
+            FROM active_delivery_groups adg
+            JOIN latest_active_round lar
+              ON lar.canonicalMaterialName = adg.canonicalMaterialName
+             AND lar.roundId = adg.roundId
+            GROUP BY adg.canonicalMaterialName
+        )
+        SELECT
+            ad.canonicalMaterialName,
+            MIN(ad.statDay) AS firstOnlineDate,
+            MAX(ad.statDay) AS lastOnlineDate,
+            crb.currentRoundStartDate AS currentRoundStartDate
+        FROM active_delivery ad
+        LEFT JOIN current_round_bounds crb
+          ON crb.canonicalMaterialName = ad.canonicalMaterialName
+        GROUP BY ad.canonicalMaterialName, crb.currentRoundStartDate
+    """
+    rows = _execute_overview_sql_mappings(
+        engine,
+        query,
+        {
+            "candidate_materials": candidate_materials,
+            "selected_type": params["selected_type"],
+            "selected_module": params["selected_module"],
+        },
+        expanding_param_names=("candidate_materials",),
+    )
+    return {
+        str(row["canonicalMaterialName"]): {
+            "firstOnlineDate": serialize_value(row.get("firstOnlineDate")),
+            "lastOnlineDate": serialize_value(row.get("lastOnlineDate")),
+            "currentRoundStartDate": serialize_value(row.get("currentRoundStartDate")),
+        }
+        for row in rows
+        if row.get("canonicalMaterialName")
+    }
+
+
 def _query_overview_material_snapshots(
     engine: Engine,
     *,
@@ -4745,6 +4879,8 @@ def _build_material_response(
         "moduleName": row["moduleName"],
         "firstOnlineDate": serialize_value(row["firstOnlineDate"]),
         "lastOnlineDate": serialize_value(row["lastOnlineDate"]),
+        "currentRoundStartDate": serialize_value(row.get("currentRoundStartDate")),
+        "historicalPlanCount": to_int(row.get("historicalPlanCount")),
         "status": lifecycle["status"],
         "tag": lifecycle["tag"],
         "tagHoverReason": lifecycle["tagHoverReason"],
@@ -4960,6 +5096,14 @@ def execute_overview_materials_query(
     material_plan_map = _query_overview_material_plan_counts(engine, params, candidate_materials)
     material_plan_seconds = monotonic() - material_plan_start
 
+    material_delivery_start = monotonic()
+    material_delivery_map = _query_overview_material_delivery_dates(
+        engine,
+        params=params,
+        candidate_materials=candidate_materials,
+    )
+    material_delivery_seconds = monotonic() - material_delivery_start
+
     snapshot_start = monotonic()
     snapshot_map = _query_overview_material_snapshots(
         engine,
@@ -4990,6 +5134,16 @@ def execute_overview_materials_query(
         summary_row["historicalPlanCount"] = to_int(
             material_plan_map.get(canonical_material_name)
         )
+        delivery_dates = material_delivery_map.get(canonical_material_name, {})
+        summary_row["firstOnlineDate"] = (
+            summary_row.get("firstOnlineDate")
+            or delivery_dates.get("firstOnlineDate")
+        )
+        summary_row["lastOnlineDate"] = (
+            summary_row.get("lastOnlineDate")
+            or delivery_dates.get("lastOnlineDate")
+        )
+        summary_row["currentRoundStartDate"] = delivery_dates.get("currentRoundStartDate")
         lifecycle = derive_lifecycle(
             summary_row,
             reference_date=str(params["reference_date"]),
@@ -5007,7 +5161,7 @@ def execute_overview_materials_query(
         material_id_rows=len(material_id_map),
         material_plan_seconds=material_plan_seconds,
         material_plan_rows=len(material_plan_map),
-        snapshot_seconds=snapshot_seconds,
+        snapshot_seconds=snapshot_seconds + material_delivery_seconds,
         snapshot_rows=len(snapshot_map),
         aggregate_seconds=aggregate_seconds,
         material_count=len(materials),
@@ -5305,17 +5459,24 @@ def build_delivery_monitoring_plan_detail_payload(
         stable_plan_identifier = normalize_optional_text(
             row.get(STABLE_PLAN_IDENTIFIER_COLUMN)
         )
+        plan_group_identifier = (
+            stable_plan_identifier
+            or normalize_optional_text(row.get("planGroupKey"))
+            or normalize_optional_text(row.get("planKey"))
+            or normalize_optional_text(row.get("planId"))
+            or normalize_optional_text(row.get("planName"))
+        )
         total_spend += spend
         total_previous_spend += previous_spend
-        if stable_plan_identifier:
-            counted_plan_identifiers.add(stable_plan_identifier)
+        if plan_group_identifier:
+            counted_plan_identifiers.add(plan_group_identifier)
             if has_spend:
-                active_plan_identifiers.add(stable_plan_identifier)
+                active_plan_identifiers.add(plan_group_identifier)
 
         plans.append(
             {
                 STABLE_PLAN_IDENTIFIER_COLUMN: stable_plan_identifier,
-                "planGroupKey": row.get("planGroupKey"),
+                "planGroupKey": row.get("planGroupKey") or row.get("planKey") or plan_group_identifier,
                 "planId": row["planId"] or "",
                 "planName": row["planName"] or "",
                 "hasSpend": has_spend,
@@ -5799,6 +5960,71 @@ def execute_overview_material_detail_query(
     }
 
 
+def _get_overview_manual_metadata(
+    engine: Engine,
+    canonical_material_name: str,
+) -> dict[str, str | None]:
+    empty_metadata: dict[str, str | None] = {
+        field_name: None for field_name in OVERVIEW_MANUAL_METADATA_FIELD_COLUMN_MAP
+    }
+
+    try:
+        inspector = inspect(engine)
+        existing_tables = set(inspector.get_table_names())
+        if PAGE_MATERIAL_MANUAL_CLASSIFICATION_TABLE not in existing_tables:
+            return empty_metadata
+
+        existing_columns = {
+            str(column.get("name") or "")
+            for column in inspector.get_columns(PAGE_MATERIAL_MANUAL_CLASSIFICATION_TABLE)
+        }
+        selected_columns = [
+            (
+                f"`{column_name}` AS `{field_name}`"
+                if column_name in existing_columns
+                else f"NULL AS `{field_name}`"
+            )
+            for field_name, column_name in OVERVIEW_MANUAL_METADATA_FIELD_COLUMN_MAP.items()
+        ]
+        statement = text(
+            f"""
+            SELECT {", ".join(selected_columns)}
+            FROM `{PAGE_MATERIAL_MANUAL_CLASSIFICATION_TABLE}`
+            WHERE canonicalMaterialName = :canonicalMaterialName
+            LIMIT 1
+            """
+        )
+        with engine.connect() as connection:
+            row = connection.execute(
+                statement,
+                {"canonicalMaterialName": canonical_material_name},
+            ).mappings().first()
+    except SQLAlchemyError:
+        return empty_metadata
+
+    if row is None:
+        return empty_metadata
+
+    return {
+        field_name: normalize_optional_text(row.get(field_name))
+        for field_name in OVERVIEW_MANUAL_METADATA_FIELD_COLUMN_MAP
+    }
+
+
+def _attach_overview_manual_metadata(
+    engine: Engine,
+    detail: dict[str, Any],
+) -> dict[str, Any]:
+    enriched_detail = deepcopy(detail)
+    enriched_detail.update(
+        _get_overview_manual_metadata(
+            engine,
+            canonical_material_name=str(enriched_detail.get("canonicalMaterialName") or ""),
+        )
+    )
+    return enriched_detail
+
+
 def get_table_column_names(engine: Engine, table_name: str) -> set[str]:
     inspector = inspect(engine)
     return {column["name"] for column in inspector.get_columns(table_name)}
@@ -5808,17 +6034,11 @@ def execute_overview_material_plan_detail_query(
     engine: Engine,
     params: dict[str, Any],
 ) -> dict[str, Any]:
-    plan_df = _load_overview_read_model_dataframe(
+    ads_columns = get_table_column_names(engine, ADS_TABLE)
+    rows = _execute_overview_sql_mappings(
         engine,
-        PAGE_OVERVIEW_MATERIAL_PLAN_DAILY_FACT_TABLE,
-        selected_type=str(params["selected_type"]),
-        selected_module=str(params["selected_module"]),
-        canonical_material_name=str(params["canonical_material_name"]),
-    )
-    rows = _build_plan_detail_rows_from_read_models(
-        plan_df,
-        detail_date=parse_iso_date(str(params["plan_detail_date"]), "date"),
-        previous_date=parse_iso_date(str(params["plan_previous_date"]), "previousDate"),
+        build_overview_material_plan_detail_query(params, ads_columns),
+        params,
     )
 
     return build_delivery_monitoring_plan_detail_payload(
@@ -5904,11 +6124,11 @@ def get_overview_material_detail(
     cache_key = build_overview_material_detail_cache_key(params, read_model_version)
     cached_detail = get_cached_overview_material_detail(cache_key)
     if cached_detail is not None:
-        return cached_detail
+        return _attach_overview_manual_metadata(engine, cached_detail)
 
     detail = execute_overview_material_detail_query(engine, params)
     set_cached_overview_material_detail(cache_key, detail)
-    return detail
+    return _attach_overview_manual_metadata(engine, detail)
 
 
 def get_overview_material_plan_detail(

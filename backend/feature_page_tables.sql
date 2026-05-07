@@ -59,3 +59,39 @@ CREATE TABLE `page_account_operation_daily_fact` (
   KEY `idx_account_operation_day_account` (`statDay`, `accountName`(191)),
   KEY `idx_account_operation_account_event` (`accountName`(191), `eventType`, `statDay`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `page_data_import_job` (
+  `job_id` VARCHAR(32) NOT NULL,
+  `import_mode` VARCHAR(16) NOT NULL,
+  `status` VARCHAR(32) NOT NULL,
+  `etl_step` VARCHAR(128) NULL,
+  `etl_message` TEXT NULL,
+  `error_code` VARCHAR(128) NULL,
+  `error_message` TEXT NULL,
+  `requested_file_count` INT NOT NULL DEFAULT 0,
+  `created_at` DATETIME NOT NULL,
+  `started_at` DATETIME NULL,
+  `finished_at` DATETIME NULL,
+  PRIMARY KEY (`job_id`),
+  KEY `idx_page_data_import_job_status_created_at` (`status`, `created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `page_data_import_job_file` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `job_id` VARCHAR(32) NOT NULL,
+  `file_key` VARCHAR(64) NOT NULL,
+  `source_label` VARCHAR(128) NOT NULL,
+  `source_table` VARCHAR(128) NOT NULL,
+  `original_name` VARCHAR(255) NOT NULL,
+  `status` VARCHAR(32) NOT NULL,
+  `row_count` INT NOT NULL DEFAULT 0,
+  `inserted_row_count` INT NOT NULL DEFAULT 0,
+  `skipped_row_count` INT NOT NULL DEFAULT 0,
+  `deleted_row_count` INT NOT NULL DEFAULT 0,
+  `message` TEXT NULL,
+  `created_at` DATETIME NOT NULL,
+  `updated_at` DATETIME NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_page_data_import_job_file_job_key` (`job_id`, `file_key`),
+  KEY `idx_page_data_import_job_file_job_id` (`job_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

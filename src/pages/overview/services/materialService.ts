@@ -1,6 +1,8 @@
 import { ALL_FILTER_VALUE } from '../constants'
+import { buildApiUrl } from '../../../shared/api/runtime'
 import type {
   OverviewApiResponse,
+  OverviewFilterTypeOption,
   OverviewDeliveryMonitoring,
   OverviewDeliveryMonitoringPlanDetail,
   OverviewDeliveryMonitoringPlanDetailItem,
@@ -18,11 +20,6 @@ import type {
   OverviewScoreBreakdownItem,
   OverviewTrendPoint,
 } from '../types'
-
-const OVERVIEW_API_BASE_URL =
-  import.meta.env.VITE_OVERVIEW_API_BASE_URL
-  ?? import.meta.env.VITE_DASHBOARD_API_BASE_URL
-  ?? 'http://127.0.0.1:8000'
 
 type OverviewErrorPayload<T> = OverviewApiResponse<T> & {
   errorCode?: string
@@ -487,6 +484,18 @@ function normalizeMaterialDetail(
 
   return {
     ...baseRecord,
+    manualType:
+      typeof detail.manualType === 'string' && detail.manualType.trim()
+        ? detail.manualType.trim()
+        : null,
+    copywriterName:
+      typeof detail.copywriterName === 'string' && detail.copywriterName.trim()
+        ? detail.copywriterName.trim()
+        : null,
+    editorName:
+      typeof detail.editorName === 'string' && detail.editorName.trim()
+        ? detail.editorName.trim()
+        : null,
     actualOnlineDays: Number(detail.actualOnlineDays ?? 0),
     historicalPlanCount: Number(detail.historicalPlanCount ?? 0),
     historicalMaterialIdCount: Number(
@@ -557,15 +566,7 @@ function buildOverviewUrl(
   path: string,
   params: Record<string, string | undefined>,
 ) {
-  const url = new URL(path, OVERVIEW_API_BASE_URL)
-
-  Object.entries(params).forEach(([key, value]) => {
-    if (value) {
-      url.searchParams.set(key, value)
-    }
-  })
-
-  return url.toString()
+  return buildApiUrl(path, params)
 }
 
 async function requestOverviewApi<T>(url: string): Promise<T> {
@@ -634,7 +635,10 @@ async function requestOverviewApi<T>(url: string): Promise<T> {
 }
 
 export async function fetchOverviewMaterials(
-  filters: OverviewFilters,
+  filters: Pick<
+    OverviewFilters,
+    'startDate' | 'endDate' | 'judgmentDate' | 'selectedType' | 'selectedModule' | 'keyword'
+  >,
 ): Promise<OverviewMaterialRecord[]> {
   const url = buildOverviewUrl('/api/overview/materials', {
     startDate: filters.startDate,
@@ -649,6 +653,36 @@ export async function fetchOverviewMaterials(
   return Array.isArray(data)
     ? data.map((item) => normalizeMaterialRecord(item))
     : []
+}
+
+export async function fetchOverviewFilterOptions(
+  filters: Pick<OverviewFilters, 'startDate' | 'endDate'>,
+): Promise<OverviewFilterTypeOption[]> {
+  const data = await requestOverviewApi<{
+    typeOptions?: Array<{
+      value?: string
+      label?: string
+      modules?: Array<{ value?: string; label?: string }>
+    }>
+  }>(
+    buildOverviewUrl('/api/dashboard/meta', {
+      startDate: filters.startDate,
+      endDate: filters.endDate,
+    }),
+  )
+
+  const rawTypeOptions = Array.isArray(data?.typeOptions) ? data.typeOptions : []
+
+  return rawTypeOptions.map((item) => ({
+    value: String(item?.value ?? ALL_FILTER_VALUE),
+    label: String(item?.label ?? item?.value ?? ALL_FILTER_VALUE),
+    modules: Array.isArray(item?.modules)
+      ? item.modules.map((moduleItem) => ({
+          value: String(moduleItem?.value ?? ALL_FILTER_VALUE),
+          label: String(moduleItem?.label ?? moduleItem?.value ?? ALL_FILTER_VALUE),
+        }))
+      : [],
+  }))
 }
 
 export async function fetchOverviewMaterialDetail(
@@ -692,5 +726,3 @@ export async function fetchOverviewMaterialPlanDetail(
 
   return normalizeDeliveryMonitoringPlanDetail(data)
 }
-
-export { OVERVIEW_API_BASE_URL }

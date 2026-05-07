@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   DASHBOARD_DEFAULT_METRIC_KEYS,
   DASHBOARD_EMPTY_TYPE_OPTIONS,
@@ -22,19 +22,10 @@ import type {
   DashboardTypeOption,
 } from '../types'
 
-function dashboardGetTodayString(): string {
-  const now = new Date()
-  const year = now.getFullYear()
-  const month = String(now.getMonth() + 1).padStart(2, '0')
-  const day = String(now.getDate()).padStart(2, '0')
-  return `${year}-${month}-${day}`
-}
-
-function dashboardGetMonthStartString(): string {
-  const now = new Date()
-  const year = now.getFullYear()
-  const month = String(now.getMonth() + 1).padStart(2, '0')
-  return `${year}-${month}-01`
+const DASHBOARD_DEFAULT_DATE_RANGE: DashboardDateRange = {
+  quickValue: 'custom',
+  startDate: '2026-04-01',
+  endDate: '2026-04-30',
 }
 
 function dashboardGetPreviousMonthValue(): string {
@@ -59,10 +50,9 @@ export function useDashboardState() {
     DASHBOARD_EMPTY_TYPE_OPTIONS,
   )
   const [dateRange, setDateRange] = useState<DashboardDateRange>({
-    quickValue: 'thisMonth',
-    startDate: dashboardGetMonthStartString(),
-    endDate: dashboardGetTodayString(),
+    ...DASHBOARD_DEFAULT_DATE_RANGE,
   })
+  const initialMetaDateRangeRef = useRef(dateRange)
   const [selectedSummaryMetrics, setSelectedSummaryMetrics] = useState<
     DashboardMetricKey[]
   >(DASHBOARD_DEFAULT_METRIC_KEYS)
@@ -104,7 +94,7 @@ export function useDashboardState() {
 
     async function loadMeta() {
       try {
-        const result = await fetchDashboardMeta(dateRange)
+        const result = await fetchDashboardMeta(initialMetaDateRangeRef.current)
 
         if (!active) {
           return
@@ -204,9 +194,7 @@ export function useDashboardState() {
         }
 
         setSummaryError(dashboardGetErrorMessage(error))
-        if (summaryCards.length === 0) {
-          setSummaryCards([])
-        }
+        setSummaryCards((current) => (current.length === 0 ? [] : current))
       } finally {
         if (active) {
           setSummaryLoading(false)
@@ -264,9 +252,7 @@ export function useDashboardState() {
         }
 
         setDetailError(dashboardGetErrorMessage(error))
-        if (detailBlocks.length === 0) {
-          setDetailBlocks([])
-        }
+        setDetailBlocks((current) => (current.length === 0 ? [] : current))
       } finally {
         if (active) {
           setDetailLoading(false)
